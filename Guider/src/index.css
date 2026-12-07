@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FBF9F6;
+  --foreground: #1B1C1A;
+  color-scheme: light;
+
+  /* Custom Colors */
+  --brand-primary: #006B5A;
+  --brand-primary-ink: #002425;
+  --brand-primary-container: #86F3D8;
+  --brand-secondary: #14967F;
+  --brand-deep: #0B3B3C;
+  --brand-footer: #0B4044;
+  --brand-gold: #F4B446;
+  --brand-surface: #FBF9F6;
+  --brand-card: #FFFFFF;
+  --brand-muted: #F5F3F0;
+  --brand-muted2: #EFEEEB;
+  --brand-ink: #1B1C1A;
+  --brand-ink-soft: #404848;
+  --brand-ink-muted: #7AA5A6;
+  --brand-outline: #C0C8C8;
+  --brand-danger: #BA1A1A;
+
+  /* Icon tokens */
+  --icon-stroke: 2;
+  --icon-stroke-strong: 2.25;
+
+  /* Custom Shadows */
+  --shadow-brand: 0 4px 6px -1px rgba(0, 107, 90, 0.2);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  /* shadcn variables */
+  --radius: 0.75rem;
+  --card: #FFFFFF;
+  --card-foreground: #1B1C1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B1C1A;
+  --primary: #006B5A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F3F0;
+  --secondary-foreground: #1B1C1A;
+  --muted: #F5F3F0;
+  --muted-foreground: #7AA5A6;
+  --accent: #86F3D8;
+  --accent-foreground: #002425;
+  --destructive: #BA1A1A;
+  --border: #EFEEEB;
+  --input: #C0C8C8;
+  --ring: #006B5A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+
+  /* Extend Colors */
+  --color-primary-ink: var(--brand-primary-ink);
+  --color-primary-container: var(--brand-primary-container);
+  --color-teal: var(--brand-secondary);
+  --color-deep: var(--brand-deep);
+  --color-footer: var(--brand-footer);
+  --color-gold: var(--brand-gold);
+  --color-surface: var(--brand-surface);
+  --color-muted2: var(--brand-muted2);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-ink-muted: var(--brand-ink-muted);
+  --color-outline: var(--brand-outline);
+  --color-danger: var(--brand-danger);
+
+  /* shadcn theme tokens */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Shared Lucide icon sizing. Color is intentionally inherited from text-* classes. */
+@layer utilities {
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    stroke-width: var(--icon-stroke);
+  }
+
+  .icon-sm {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .icon-lg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .icon-xl {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .icon-strong {
+    stroke-width: var(--icon-stroke-strong);
+  }
+}
+
+/* The Guider palette is light only, so there is no .dark block yet.
+   When the design gets a dark theme, add it here with the same token names. */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Override Webkit Autofill Styling globally injected by browsers (e.g. Chrome) */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    transition:
+      background-color 99999s ease-in-out 0s,
+      color 99999s ease-in-out 0s;
+  }
+
+  /* Hide native browser password reveal eye icons (Edge/Chrome) */
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear {
+    display: none;
+  }
+}
