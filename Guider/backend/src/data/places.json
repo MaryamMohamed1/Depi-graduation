@@ -1,0 +1,594 @@
+[
+  {
+    "id": "c1",
+    "name": "Khan el-Khalili Bazaar",
+    "city": "Cairo",
+    "tags": [
+      "shopping",
+      "food",
+      "culture"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2.5,
+    "popularity": 5,
+    "lat": 30.0478,
+    "lng": 31.2625
+  },
+  {
+    "id": "c2",
+    "name": "Al-Muizz Street",
+    "city": "Cairo",
+    "tags": [
+      "history",
+      "culture",
+      "photography"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 4,
+    "lat": 30.051,
+    "lng": 31.262
+  },
+  {
+    "id": "c3",
+    "name": "Citadel of Saladin",
+    "city": "Cairo",
+    "tags": [
+      "history",
+      "views",
+      "culture"
+    ],
+    "priceLevel": 2,
+    "visitHours": 2.5,
+    "popularity": 4,
+    "lat": 30.0287,
+    "lng": 31.261
+  },
+  {
+    "id": "c4",
+    "name": "Coptic Cairo",
+    "city": "Cairo",
+    "tags": [
+      "history",
+      "religion",
+      "culture"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 3,
+    "lat": 30.0058,
+    "lng": 31.23
+  },
+  {
+    "id": "c5",
+    "name": "Koshary Food Tour",
+    "city": "Cairo",
+    "tags": [
+      "food",
+      "culture"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1.5,
+    "popularity": 3,
+    "lat": 30.0444,
+    "lng": 31.2357
+  },
+  {
+    "id": "c6",
+    "name": "Al-Azhar Park",
+    "city": "Cairo",
+    "tags": [
+      "nature",
+      "relaxing",
+      "views"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 3,
+    "lat": 30.0408,
+    "lng": 31.264
+  },
+  {
+    "id": "g1",
+    "name": "Pyramids of Giza & Sphinx",
+    "city": "Giza",
+    "tags": [
+      "history",
+      "photography",
+      "iconic"
+    ],
+    "priceLevel": 3,
+    "visitHours": 4,
+    "popularity": 5,
+    "lat": 29.9792,
+    "lng": 31.1342
+  },
+  {
+    "id": "g2",
+    "name": "Grand Egyptian Museum",
+    "city": "Giza",
+    "tags": [
+      "history",
+      "museum",
+      "culture"
+    ],
+    "priceLevel": 3,
+    "visitHours": 4,
+    "popularity": 5,
+    "lat": 29.9947,
+    "lng": 31.1181
+  },
+  {
+    "id": "g3",
+    "name": "Saqqara (Step Pyramid)",
+    "city": "Giza",
+    "tags": [
+      "history",
+      "photography"
+    ],
+    "priceLevel": 2,
+    "visitHours": 3,
+    "popularity": 3,
+    "lat": 29.8713,
+    "lng": 31.2165
+  },
+  {
+    "id": "l1",
+    "name": "Karnak Temple",
+    "city": "Luxor",
+    "tags": [
+      "history",
+      "photography",
+      "iconic"
+    ],
+    "priceLevel": 2,
+    "visitHours": 3,
+    "popularity": 5,
+    "lat": 25.7188,
+    "lng": 32.6573
+  },
+  {
+    "id": "l2",
+    "name": "Luxor Temple",
+    "city": "Luxor",
+    "tags": [
+      "history",
+      "photography",
+      "night"
+    ],
+    "priceLevel": 2,
+    "visitHours": 1.5,
+    "popularity": 4,
+    "lat": 25.6995,
+    "lng": 32.6391
+  },
+  {
+    "id": "l3",
+    "name": "Valley of the Kings",
+    "city": "Luxor",
+    "tags": [
+      "history",
+      "iconic",
+      "adventure"
+    ],
+    "priceLevel": 3,
+    "visitHours": 3,
+    "popularity": 5,
+    "lat": 25.7402,
+    "lng": 32.6014
+  },
+  {
+    "id": "l4",
+    "name": "Hatshepsut Temple",
+    "city": "Luxor",
+    "tags": [
+      "history",
+      "photography",
+      "views"
+    ],
+    "priceLevel": 2,
+    "visitHours": 1.5,
+    "popularity": 4,
+    "lat": 25.7383,
+    "lng": 32.6065
+  },
+  {
+    "id": "l5",
+    "name": "Hot Air Balloon at Sunrise",
+    "city": "Luxor",
+    "tags": [
+      "adventure",
+      "views",
+      "photography"
+    ],
+    "priceLevel": 3,
+    "visitHours": 3,
+    "popularity": 4,
+    "lat": 25.72,
+    "lng": 32.6
+  },
+  {
+    "id": "l6",
+    "name": "Luxor Museum",
+    "city": "Luxor",
+    "tags": [
+      "museum",
+      "history",
+      "relaxing"
+    ],
+    "priceLevel": 2,
+    "visitHours": 1.5,
+    "popularity": 3,
+    "lat": 25.705,
+    "lng": 32.639
+  },
+  {
+    "id": "a1",
+    "name": "Philae Temple",
+    "city": "Aswan",
+    "tags": [
+      "history",
+      "photography",
+      "views"
+    ],
+    "priceLevel": 2,
+    "visitHours": 2,
+    "popularity": 5,
+    "lat": 24.0256,
+    "lng": 32.8841
+  },
+  {
+    "id": "a2",
+    "name": "Nubian Village Visit",
+    "city": "Aswan",
+    "tags": [
+      "culture",
+      "food",
+      "photography"
+    ],
+    "priceLevel": 2,
+    "visitHours": 3,
+    "popularity": 4,
+    "lat": 24.07,
+    "lng": 32.88
+  },
+  {
+    "id": "a3",
+    "name": "Unfinished Obelisk",
+    "city": "Aswan",
+    "tags": [
+      "history"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1,
+    "popularity": 2,
+    "lat": 24.077,
+    "lng": 32.889
+  },
+  {
+    "id": "a4",
+    "name": "Felucca Ride around Elephantine",
+    "city": "Aswan",
+    "tags": [
+      "relaxing",
+      "nature",
+      "views"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 4,
+    "lat": 24.089,
+    "lng": 32.887
+  },
+  {
+    "id": "a5",
+    "name": "Aswan High Dam",
+    "city": "Aswan",
+    "tags": [
+      "views",
+      "history"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1,
+    "popularity": 2,
+    "lat": 23.97,
+    "lng": 32.877
+  },
+  {
+    "id": "c7",
+    "name": "Cairo Tower",
+    "city": "Cairo",
+    "tags": [
+      "views",
+      "night",
+      "photography"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1.5,
+    "popularity": 3,
+    "lat": 30.0459,
+    "lng": 31.2243
+  },
+  {
+    "id": "x1",
+    "name": "Bibliotheca Alexandrina",
+    "city": "Alexandria",
+    "tags": [
+      "museum",
+      "culture",
+      "history"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 4,
+    "lat": 31.2089,
+    "lng": 29.9092
+  },
+  {
+    "id": "x2",
+    "name": "Citadel of Qaitbay",
+    "city": "Alexandria",
+    "tags": [
+      "history",
+      "views",
+      "photography"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1.5,
+    "popularity": 4,
+    "lat": 31.2139,
+    "lng": 29.8856
+  },
+  {
+    "id": "x3",
+    "name": "Montaza Gardens",
+    "city": "Alexandria",
+    "tags": [
+      "nature",
+      "relaxing",
+      "beach"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2.5,
+    "popularity": 3,
+    "lat": 31.2884,
+    "lng": 30.0153
+  },
+  {
+    "id": "x4",
+    "name": "Pompey's Pillar & Serapeum",
+    "city": "Alexandria",
+    "tags": [
+      "history",
+      "photography"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1,
+    "popularity": 2,
+    "lat": 31.1829,
+    "lng": 29.8964
+  },
+  {
+    "id": "x5",
+    "name": "Catacombs of Kom el-Shoqafa",
+    "city": "Alexandria",
+    "tags": [
+      "history",
+      "adventure"
+    ],
+    "priceLevel": 2,
+    "visitHours": 1.5,
+    "popularity": 3,
+    "lat": 31.1771,
+    "lng": 29.8935
+  },
+  {
+    "id": "x6",
+    "name": "Seafood Dinner on the Eastern Harbour",
+    "city": "Alexandria",
+    "tags": [
+      "food",
+      "views",
+      "night"
+    ],
+    "priceLevel": 2,
+    "visitHours": 2,
+    "popularity": 4,
+    "lat": 31.205,
+    "lng": 29.912
+  },
+  {
+    "id": "s1",
+    "name": "Ras Mohammed National Park",
+    "city": "Sharm el-Sheikh",
+    "tags": [
+      "nature",
+      "diving",
+      "beach"
+    ],
+    "priceLevel": 3,
+    "visitHours": 6,
+    "popularity": 5,
+    "lat": 27.7333,
+    "lng": 34.25
+  },
+  {
+    "id": "s2",
+    "name": "Naama Bay Promenade",
+    "city": "Sharm el-Sheikh",
+    "tags": [
+      "food",
+      "night",
+      "shopping"
+    ],
+    "priceLevel": 2,
+    "visitHours": 3,
+    "popularity": 4,
+    "lat": 27.9158,
+    "lng": 34.33
+  },
+  {
+    "id": "s3",
+    "name": "Mount Sinai Sunrise Hike",
+    "city": "Sharm el-Sheikh",
+    "tags": [
+      "adventure",
+      "views",
+      "religion"
+    ],
+    "priceLevel": 2,
+    "visitHours": 6,
+    "popularity": 5,
+    "lat": 28.5392,
+    "lng": 33.975
+  },
+  {
+    "id": "s4",
+    "name": "Saint Catherine's Monastery",
+    "city": "Sharm el-Sheikh",
+    "tags": [
+      "history",
+      "religion",
+      "culture"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 4,
+    "lat": 28.5561,
+    "lng": 33.976
+  },
+  {
+    "id": "s5",
+    "name": "Snorkeling Trip to Tiran Island",
+    "city": "Sharm el-Sheikh",
+    "tags": [
+      "beach",
+      "diving",
+      "relaxing"
+    ],
+    "priceLevel": 3,
+    "visitHours": 6,
+    "popularity": 4,
+    "lat": 27.9333,
+    "lng": 34.5667
+  },
+  {
+    "id": "h1",
+    "name": "Giftun Island Boat Trip",
+    "city": "Hurghada",
+    "tags": [
+      "beach",
+      "relaxing",
+      "diving"
+    ],
+    "priceLevel": 2,
+    "visitHours": 6,
+    "popularity": 5,
+    "lat": 27.1833,
+    "lng": 33.9333
+  },
+  {
+    "id": "h2",
+    "name": "Hurghada Marina Promenade",
+    "city": "Hurghada",
+    "tags": [
+      "food",
+      "night",
+      "relaxing"
+    ],
+    "priceLevel": 2,
+    "visitHours": 2.5,
+    "popularity": 3,
+    "lat": 27.23,
+    "lng": 33.84
+  },
+  {
+    "id": "h3",
+    "name": "Red Sea Scuba Diving Day",
+    "city": "Hurghada",
+    "tags": [
+      "diving",
+      "adventure",
+      "nature"
+    ],
+    "priceLevel": 3,
+    "visitHours": 5,
+    "popularity": 4,
+    "lat": 27.25,
+    "lng": 33.83
+  },
+  {
+    "id": "h4",
+    "name": "Desert Quad Bike Safari",
+    "city": "Hurghada",
+    "tags": [
+      "adventure",
+      "desert",
+      "views"
+    ],
+    "priceLevel": 2,
+    "visitHours": 4,
+    "popularity": 4,
+    "lat": 27.1,
+    "lng": 33.7
+  },
+  {
+    "id": "w1",
+    "name": "Shali Fortress",
+    "city": "Siwa",
+    "tags": [
+      "history",
+      "photography",
+      "culture"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1.5,
+    "popularity": 4,
+    "lat": 29.203,
+    "lng": 25.519
+  },
+  {
+    "id": "w2",
+    "name": "Cleopatra's Spring",
+    "city": "Siwa",
+    "tags": [
+      "relaxing",
+      "nature"
+    ],
+    "priceLevel": 1,
+    "visitHours": 2,
+    "popularity": 3,
+    "lat": 29.2027,
+    "lng": 25.5236
+  },
+  {
+    "id": "w3",
+    "name": "Temple of the Oracle",
+    "city": "Siwa",
+    "tags": [
+      "history",
+      "religion",
+      "views"
+    ],
+    "priceLevel": 1,
+    "visitHours": 1.5,
+    "popularity": 3,
+    "lat": 29.1975,
+    "lng": 25.5489
+  },
+  {
+    "id": "w4",
+    "name": "Great Sand Sea Dune Safari",
+    "city": "Siwa",
+    "tags": [
+      "desert",
+      "adventure",
+      "photography"
+    ],
+    "priceLevel": 3,
+    "visitHours": 5,
+    "popularity": 5,
+    "lat": 29.1,
+    "lng": 25.6
+  }
+]
