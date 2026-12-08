@@ -107,9 +107,9 @@ export default function Login() {
               <label className="flex items-center gap-2 text-ink-soft">
                 <input type="checkbox" className="h-4 w-4 accent-primary" /> Remember me
               </label>
-              <button type="button" className="font-semibold text-primary">
+              <Link to="/forgot-password" className="font-semibold text-primary">
                 Forgot Password?
-              </button>
+              </Link>
             </div>
 
             {error && <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs font-semibold text-danger">{error}</p>}
