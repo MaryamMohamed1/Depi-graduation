@@ -77,7 +77,7 @@ export default function Signup() {
               <span className="mb-1 block text-xs font-semibold text-ink-soft">Full Name</span>
               <input
                 type="text"
-                placeholder="Mariam Soliman"
+                placeholder="Username"
                 className="input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
