@@ -7,7 +7,6 @@
   --foreground: #1B1C1A;
   color-scheme: light;
 
-  /* Custom Colors */
   --brand-primary: #006B5A;
   --brand-primary-ink: #002425;
   --brand-primary-container: #86F3D8;
@@ -25,16 +24,13 @@
   --brand-outline: #C0C8C8;
   --brand-danger: #BA1A1A;
 
-  /* Icon tokens */
   --icon-stroke: 2;
   --icon-stroke-strong: 2.25;
 
-  /* Custom Shadows */
   --shadow-brand: 0 4px 6px -1px rgba(0, 107, 90, 0.2);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 
-  /* shadcn variables */
   --radius: 0.75rem;
   --card: #FFFFFF;
   --card-foreground: #1B1C1A;
@@ -60,7 +56,6 @@
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-script: var(--font-caveat), cursive;
 
-  /* Extend Colors */
   --color-primary-ink: var(--brand-primary-ink);
   --color-primary-container: var(--brand-primary-container);
   --color-teal: var(--brand-secondary);
@@ -75,7 +70,6 @@
   --color-outline: var(--brand-outline);
   --color-danger: var(--brand-danger);
 
-  /* shadcn theme tokens */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -107,58 +101,98 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Shared Lucide icon sizing. Color is intentionally inherited from text-* classes. */
 @layer utilities {
-  .icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    flex-shrink: 0;
-    stroke-width: var(--icon-stroke);
-  }
-
-  .icon-sm {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .icon-lg {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .icon-xl {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .icon-strong {
-    stroke-width: var(--icon-stroke-strong);
-  }
+  .icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; stroke-width: var(--icon-stroke); }
+  .icon-sm { width: 1rem; height: 1rem; }
+  .icon-lg { width: 1.5rem; height: 1.5rem; }
+  .icon-xl { width: 2rem; height: 2rem; }
+  .icon-strong { stroke-width: var(--icon-stroke-strong); }
 }
 
-/* The Guider palette is light only, so there is no .dark block yet.
-   When the design gets a dark theme, add it here with the same token names. */
-
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  /* Override Webkit Autofill Styling globally injected by browsers (e.g. Chrome) */
+  * { @apply border-border outline-ring/50; }
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
   input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
     -webkit-text-fill-color: var(--foreground) !important;
-    transition:
-      background-color 99999s ease-in-out 0s,
-      color 99999s ease-in-out 0s;
+    transition: background-color 99999s ease-in-out 0s, color 99999s ease-in-out 0s;
+  }
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear { display: none; }
+}
+
+/* ------------------------------------------------------------------
+   Fonts behind the --font-sans / --font-script tokens above.
+   The team app sets --font-jakarta and --font-caveat from next/font;
+   this copy loads the same two families from Google Fonts in index.html.
+   If you paste this file into the team app, drop these two lines.
+   ------------------------------------------------------------------ */
+:root {
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-caveat: 'Caveat';
+}
+
+/* Shadows from the design system, so the pages can use shadow-card,
+   shadow-hover and shadow-brand like any other Tailwind class. */
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-hover {
+  box-shadow: var(--shadow-hover);
+}
+@utility shadow-brand {
+  box-shadow: var(--shadow-brand);
+}
+
+/* Shared pieces reused across the pages */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-ink;
+    box-shadow: var(--shadow-brand);
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-full border border-outline bg-card px-4 py-2 text-sm font-semibold text-primary-ink transition hover:border-primary hover:text-primary;
+  }
+  .btn-soft {
+    @apply inline-flex items-center gap-2 rounded-lg bg-muted px-4 py-2 text-sm font-bold text-ink transition hover:bg-muted2;
+  }
+  .card {
+    @apply rounded-xl border border-muted2 bg-card;
+    box-shadow: var(--shadow-card);
+  }
+  .input {
+    @apply w-full rounded-lg border border-outline bg-card px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-primary;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em];
   }
 
-  /* Hide native browser password reveal eye icons (Edge/Chrome) */
-  input[type='password']::-ms-reveal,
-  input[type='password']::-ms-clear {
-    display: none;
+  /* Material Symbols icon helper */
+  .msym {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
   }
+  .msym-fill {
+    font-variation-settings: 'FILL' 1;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
