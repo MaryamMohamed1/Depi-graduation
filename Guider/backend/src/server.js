@@ -1,5 +1,6 @@
 import "dotenv/config"
 import express from "express"
+import mongoose from "mongoose"
 import cors from "cors"
 import helmet from "helmet"
 import cookieParser from "cookie-parser"
@@ -7,7 +8,6 @@ import planRoutes from "./routes/planning.js"
 import authRoutes from "./routes/authentication.js"
 
 const app = express()
-const PORT = process.env.PORT || 3036
 
 app.use(helmet())
 app.use(cors())
@@ -21,6 +21,14 @@ app.get("/api/health", (req, res) => {
 app.use("/api/planning", planRoutes);
 app.use("/api/auth", authRoutes);
 
+try {
+  await mongoose.connect(process.env.CONNECTION_STRING);
+} catch (error) {
+  console.error("Error connecting to MongoDB:", error);
+  process.exit(1);
+}
+
+const PORT = process.env.PORT || 3036
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`)
 })
