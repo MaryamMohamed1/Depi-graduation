@@ -1,5 +1,6 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
+import registerUser from "../auth/register.js";
 
 const router = Router();
 
@@ -13,8 +14,8 @@ router.post("/login", limiter, (req, res) => {
     // TODO: Handle login logic here
 });
 
-router.post("/register", limiter, (req, res) => {
-    // TODO: Handle registration logic
+router.post("/register", limiter, async (req, res) => {
+    await registerUser(req, res);
 });
 
 router.post("/logout", limiter, (req, res) => {

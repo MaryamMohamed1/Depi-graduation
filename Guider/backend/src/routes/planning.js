@@ -1,6 +1,6 @@
 import { Router } from "express";
 import fs from "fs"
-import { planTrip } from "../planner.js"
+import { planTrip } from "../planning/planner.js"
 import rateLimit from "express-rate-limit";
 
 const places = JSON.parse(fs.readFileSync("./src/data/places.json", "utf-8"))
