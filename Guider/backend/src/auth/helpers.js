@@ -10,7 +10,6 @@ export function hash(token) {
 }
 
 // MAIL
-
 const transporter = process.env.SMTP_HOST ? nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: process.env.SMTP_PORT,
@@ -22,6 +21,10 @@ const transporter = process.env.SMTP_HOST ? nodemailer.createTransport({
 }) : null;
 
 export async function sendEmail(to, subject, html) {
+    if(process.env.NODE_ENV === "development") {
+        console.log(`Sending email to ${to}: ${subject}\n\n${html}`);
+    }
+
     if (!transporter) {
         console.error("SMTP transporter is not configured.");
         return;

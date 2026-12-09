@@ -1,4 +1,4 @@
-import { getRandomToken, sendEmail } from "./helpers.js";
+import { getRandomToken, sendEmail, hash } from "./helpers.js";
 import User from "../models/user.js";
 import bcrypt from "bcryptjs";
 
@@ -11,11 +11,11 @@ const registerUser = async (req, res) => {
       .json({ message: "Username, email, and password are required." });
   }
 
-  const alreadyExists = await User.findOne({ email: email.toLowerCase() });
+  const alreadyExists = await User.findOne({ $or: [{ email: email.toLowerCase() }, { username }]});
   if (alreadyExists) {
     return res
       .status(400)
-      .json({ message: "User with this email already exists." });
+      .json({ message: "User with this email or username already exists." });
   }
 
   const verifyToken = getRandomToken();
@@ -25,7 +25,7 @@ const registerUser = async (req, res) => {
     email: email.toLowerCase(),
     password: await bcrypt.hash(password, 10),
     isVerified: false,
-    verifyTokenHash: verifyToken,
+    verifyTokenHash: hash(verifyToken),
     verifyTokenExpires: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
   });
 
