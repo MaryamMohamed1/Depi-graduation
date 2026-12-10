@@ -1,87 +1,255 @@
-import { Link, useLocation } from 'react-router-dom'
-import { navLinks } from '../data/places.js'
-import { isLoggedIn } from '../lib/api.js'
 
-// Top navigation bar, shared by every page.
-export default function Navbar() {
-  const { pathname } = useLocation()
-  // Simple client-side login flag: set on login / sign up, cleared on sign out.
-  const loggedIn = isLoggedIn()
+import { Button } from './ui/Button';
+
+const guiderLogo = new URL(
+  '../assets/brand/Guider-logo.png',
+  import.meta.url
+).href;
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'explore', label: 'Explore' },
+  { id: 'tour-guides', label: 'Tour Guides' },
+  { id: 'trips', label: 'Trips' },
+  { id: 'ai-planner', label: 'AI Trip Planner' },
+  { id: 'about', label: 'About' },
+];
+
+const THEME_OPTIONS = [
+  { id: 'light', label: 'Light', icon: 'light_mode' },
+  { id: 'dark', label: 'Dark', icon: 'dark_mode' },
+  { id: 'system', label: 'System', icon: 'desktop_windows' },
+];
+
+export function Navbar({
+  activePage,
+  onNavigate,
+  isLoggedIn,
+  user,
+  wishlistCount,
+  onAccountClick,
+  onOpenAuth,
+  theme,
+  onThemeChange,
+}) {
+  const cycleTheme = () => {
+    const order = ['light', 'dark', 'system'];
+    const next = order[(order.indexOf(theme) + 1) % order.length];
+    onThemeChange(next);
+  };
+
+  const activeThemeOption =
+    THEME_OPTIONS.find((t) => t.id === theme) || THEME_OPTIONS[2];
+
+  const firstName = (user?.name || 'Nadia').split(' ')[0];
+
+  const isNavItemActive = (itemId) => {
+    if (activePage === itemId) return true;
+
+    if (
+      itemId === 'explore' &&
+      activePage === 'destination-details'
+    ) {
+      return true;
+    }
+
+    if (
+      itemId === 'tour-guides' &&
+      ['guide-profile', 'guide-booking'].includes(activePage)
+    ) {
+      return true;
+    }
+
+    if (
+      itemId === 'trips' &&
+      ['trip-details', 'trip-booking'].includes(activePage)
+    ) {
+      return true;
+    }
+
+    return false;
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-muted2 bg-white/95 backdrop-blur">
-      <div className="container-page flex h-[72px] items-center justify-between gap-4">
-        {/* Logo */}
-        <Link to="/home" className="flex items-center gap-2">
-          {/* the team's logo mark, cropped from their brand sheet */}
-          <img src="img/logo-mark.png" alt="Guider logo" className="h-10 w-auto" />
-          <span className="text-xl font-extrabold tracking-tight text-primary-ink">Guider</span>
-        </Link>
+    <header className="sticky top-0 z-30 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
 
-        {/* Links */}
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => {
-            const active = pathname === link.to
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-xl h-18 flex items-center justify-between gap-4 lg:gap-6 py-gutter-md">
+
+        {/* Logo */}
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="flex items-center gap-2 text-primary dark:text-brand-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary rounded shrink-0 cursor-pointer"
+        >
+          <span
+            role="img"
+            aria-label="Guider Logo"
+            className="block w-10 h-10 shrink-0 bg-current"
+            style={{
+              maskImage: `url("${guiderLogo}")`,
+              WebkitMaskImage: `url("${guiderLogo}")`,
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+              maskPosition: 'center',
+              WebkitMaskPosition: 'center',
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+            }}
+          />
+
+          <span className="font-headline text-headline-sm text-current whitespace-nowrap">
+            Guider
+          </span>
+        </button>
+
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden lg:flex items-center gap-gutter-lg"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = isNavItemActive(item.id);
+
             return (
-              <Link
-                key={link.label}
-                to={link.to}
-                className={
-                  active
-                    ? 'rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white'
-                    : 'rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-muted'
-                }
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`font-label text-label-lg py-2 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary rounded-sm ${
+                  isActive
+                    ? 'text-primary dark:text-brand-sky border-b-2 border-primary dark:border-brand-sky'
+                    : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky border-b-2 border-transparent'
+                }`}
               >
-                {link.label}
-              </Link>
-            )
+                {item.label}
+              </button>
+            );
           })}
         </nav>
 
-        {/* Right side */}
-        <div className="flex items-center gap-2">
-          <button className="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-muted sm:flex" aria-label="Search">
-            <span className="msym text-ink-soft">search</span>
-          </button>
-          <Link to="/saved" className="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-muted sm:flex" aria-label="Saved">
-            <span className="msym text-ink-soft">favorite</span>
-          </Link>
-          <button className="relative hidden h-9 w-9 items-center justify-center rounded-full hover:bg-muted sm:flex" aria-label="Notifications">
-            <span className="msym text-ink-soft">notifications</span>
-            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-gold" />
-          </button>
-          <div className="ml-1 hidden items-center gap-1 rounded-full bg-muted px-2 py-1 text-[10px] font-bold text-ink-soft sm:flex">
-            <span className="rounded-full bg-card px-2 py-0.5">EN</span>
-            <span className="px-1">عربي</span>
+        {/* Right Actions */}
+        <div className="flex items-center gap-gutter-sm shrink-0">
+
+          {/* Desktop Theme Switcher */}
+          <div
+            role="group"
+            aria-label="Theme Mode Selector"
+            className="hidden sm:flex items-center gap-1 bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant rounded-full p-1"
+          >
+            {THEME_OPTIONS.map((opt) => {
+              const active = theme === opt.id;
+
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  data-theme={opt.id}
+                  aria-pressed={active}
+                  onClick={() => onThemeChange(opt.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm whitespace-nowrap transition-colors duration-state-change cursor-pointer ${
+                    active
+                      ? 'bg-primary dark:bg-brand-sky dark:hover:bg-brand-azure text-on-primary dark:text-dark-on-primary'
+                      : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface'
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-body-md"
+                    aria-hidden="true"
+                  >
+                    {opt.icon}
+                  </span>
+
+                  <span className="hidden xl:inline">
+                    {opt.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          {loggedIn ? (
-            /* logged in: just the profile avatar */
-            <Link to="/profile" className="ml-1">
-              <img
-                src="img/avatar.jpg"
-                alt="Your profile"
-                className="h-9 w-9 rounded-full object-cover ring-2 ring-primary-container"
-              />
-            </Link>
+
+          {/* Mobile Theme Button */}
+          <button
+            type="button"
+            onClick={cycleTheme}
+            aria-label={`Switch theme (current: ${activeThemeOption.label})`}
+            className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface cursor-pointer"
+          >
+            <span
+              className="material-symbols-outlined text-title-md"
+              aria-hidden="true"
+            >
+              {activeThemeOption.icon}
+            </span>
+          </button>
+
+          {/* Account / Authentication */}
+          {isLoggedIn ? (
+            <Button
+              id="account-btn"
+              variant="outline"
+              size="md"
+              onClick={onAccountClick}
+            >
+              <span
+                className="material-symbols-outlined text-headline-sm text-secondary dark:text-dark-secondary"
+                aria-hidden="true"
+              >
+                account_circle
+              </span>
+
+              <span id="account-label" className="whitespace-nowrap">
+                {firstName} • My Account
+                {wishlistCount > 0 ? ` (${wishlistCount})` : ''}
+              </span>
+            </Button>
           ) : (
-            /* logged out: log in and sign up live here */
-            <>
-              <Link
-                to="/login"
-                className="rounded-full px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-muted"
+            <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => onOpenAuth('login')}
               >
-                Log in
-              </Link>
-              <Link
-                to="/signup"
-                className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-ink"
+                Log In
+              </Button>
+
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => onOpenAuth('signup')}
               >
-                Sign up
-              </Link>
-            </>
+                Sign Up
+              </Button>
+            </div>
           )}
         </div>
       </div>
+
+      {/* Mobile Navigation */}
+      <nav
+        aria-label="Mobile navigation"
+        className="lg:hidden border-t border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest px-4 flex items-center justify-between gap-2 overflow-x-auto"
+      >
+        {NAV_ITEMS.map((item) => {
+          const isActive = isNavItemActive(item.id);
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onNavigate(item.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`font-label text-label-md py-2.5 px-2 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer ${
+                isActive
+                  ? 'text-primary dark:text-brand-sky border-b-2 border-primary dark:border-brand-sky'
+                  : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
     </header>
-  )
+  );
 }

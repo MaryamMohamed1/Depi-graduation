@@ -1,77 +1,235 @@
-import { Link } from 'react-router-dom'
-import { BUILD } from '../lib/version.js'
 
-const columns = [
-  {
-    title: 'Highlights',
-    links: ['Iconic Pyramids', 'Oasis Safaris', 'AI Trip Planner', 'Authentic Experiences'],
-  },
-  {
-    title: 'Experiences',
-    links: ['Nile Private Felucca', 'Nubian Culture & Cuisine', 'Bedouin Mountain Dinners', 'Certified Egyptologist Guides'],
-  },
-  {
-    title: 'Support & Vision',
-    links: ['Egypt Vision 2030', 'Eco-Tourism Standards', 'Emergency Helplines', 'Privacy & Terms'],
-  },
-]
+const guiderLogo = new URL(
+  '../assets/brand/Guider-logo.png',
+  import.meta.url
+).href;
 
-// Footer with the newsletter box and the link columns from the design.
-export default function Footer() {
+export function Footer({ onNavigate, onExploreCategory, onNotify }) {
+  const handleShare = async () => {
+    try {
+      if (navigator.clipboard && window.location?.href) {
+        await navigator.clipboard.writeText(window.location.href);
+        onNotify('Link copied to clipboard');
+      } else {
+        onNotify('Share Guider with fellow travelers');
+      }
+    } catch {
+      onNotify('Share Guider with fellow travelers');
+    }
+  };
+
   return (
-    <footer className="mt-20 bg-footer text-white">
-      <div className="container-page py-14">
-        {/* Newsletter */}
-        <div className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h3 className="text-2xl font-extrabold">Stay Updated</h3>
-            <p className="mt-1 max-w-md text-sm text-white/70">
-              Get secret itinerary drops, seasonal Nile discounts, and local festival invites directly.
-            </p>
-          </div>
-          <form className="flex w-full max-w-md items-center gap-2 rounded-full bg-white/10 p-1.5">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="w-full bg-transparent px-4 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none"
-            />
-            <button className="rounded-full bg-primary-container px-5 py-2 text-sm font-bold text-primary-ink">
-              Subscribe
-            </button>
-          </form>
-        </div>
+    <footer className="bg-primary dark:bg-dark-surface-container-lowest text-on-primary dark:text-dark-on-surface border-t border-transparent dark:border-dark-outline-variant mt-auto transition-colors duration-state-change">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-xl py-section-sm">
 
-        <div className="grid gap-10 py-10 md:grid-cols-4">
-          <div>
-            <img src="img/logo-lockup-white.png" alt="Guider" className="h-16 w-auto" />
-            <p className="mt-4 text-sm leading-relaxed text-white/70">
-              Discover Beyond the Known. Empowering sustainable exploration and smart itineraries across Egypt's
-              iconic treasures and community gems.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-on-primary/15 dark:border-dark-outline-variant">
 
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h4 className="eyebrow text-primary-container">{col.title}</h4>
-              <ul className="mt-4 space-y-2 text-sm text-white/70">
-                {col.links.map((item) => (
-                  <li key={item}>
-                    <Link to="/home" className="hover:text-white">
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {/* Brand Section */}
+          <div className="md:col-span-4 flex flex-col gap-gutter-sm">
+
+            {/* Guider Logo */}
+            <div className="flex items-center gap-gutter-sm text-on-primary dark:text-brand-sky">
+
+              <span
+                role="img"
+                aria-label="Guider Logo"
+                className="block w-10 h-10 shrink-0 bg-current"
+                style={{
+                  maskImage: `url("${guiderLogo}")`,
+                  WebkitMaskImage: `url("${guiderLogo}")`,
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskPosition: 'center',
+                  WebkitMaskPosition: 'center',
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                }}
+              />
+
+              <span className="font-headline text-headline-sm text-current whitespace-nowrap">
+                Guider
+              </span>
             </div>
-          ))}
+
+            <p className="font-body text-body-md text-on-primary/80 dark:text-dark-on-surface-variant max-w-sm">
+              Helping curious travelers discover Egypt&apos;s iconic monuments, hidden gems, and trusted local guides.
+            </p>
+
+            {/* Social Actions */}
+            <div className="flex items-center gap-gutter-sm pt-gutter-xs">
+
+              <button
+                type="button"
+                onClick={() => onNotify('Follow @guider.egypt for daily destination highlights')}
+                aria-label="Guider photography highlights"
+                className="w-9 h-9 rounded-full bg-on-primary/10 dark:bg-dark-surface-container hover:bg-on-primary/20 dark:hover:bg-dark-surface-container-high flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  photo_camera
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                aria-label="Share Guider"
+                className="w-9 h-9 rounded-full bg-on-primary/10 dark:bg-dark-surface-container hover:bg-on-primary/20 dark:hover:bg-dark-surface-container-high flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  share
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                aria-label="Contact Guider"
+                className="w-9 h-9 rounded-full bg-on-primary/10 dark:bg-dark-surface-container hover:bg-on-primary/20 dark:hover:bg-dark-surface-container-high flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  mail
+                </span>
+              </button>
+
+            </div>
+          </div>
+
+          {/* Platform Links */}
+          <div className="md:col-span-3 flex flex-col gap-gutter-sm">
+
+            <h3 className="font-label text-label-md text-on-primary/70 dark:text-dark-on-surface-variant uppercase">
+              Platform
+            </h3>
+
+            <ul className="flex flex-col gap-gutter-xs font-body text-body-md">
+              {[
+                { id: 'home', label: 'Home' },
+                { id: 'explore', label: 'Explore Destinations' },
+                { id: 'tour-guides', label: 'Tour Guides' },
+                { id: 'trips', label: 'Curated Trips' },
+                { id: 'ai-planner', label: 'AI Trip Planner' },
+              ].map((link) => (
+                <li key={link.id}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(link.id)}
+                    className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Explore Categories */}
+          <div className="md:col-span-3 flex flex-col gap-gutter-sm">
+
+            <h3 className="font-label text-label-md text-on-primary/70 dark:text-dark-on-surface-variant uppercase">
+              Explore Categories
+            </h3>
+
+            <ul className="flex flex-col gap-gutter-xs font-body text-body-md">
+              {[
+                'Historical Sites',
+                'Museums',
+                'Beaches',
+                'Nature',
+                'Hidden Gems',
+              ].map((cat) => (
+                <li key={cat}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onExploreCategory) {
+                        onExploreCategory(cat);
+                      } else {
+                        onNavigate('explore');
+                      }
+                    }}
+                    className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                  >
+                    {cat}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support Links */}
+          <div className="md:col-span-2 flex flex-col gap-gutter-sm">
+
+            <h3 className="font-label text-label-md text-on-primary/70 dark:text-dark-on-surface-variant uppercase">
+              Support
+            </h3>
+
+            <ul className="flex flex-col gap-gutter-xs font-body text-body-md">
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('share-hidden-gem')}
+                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                >
+                  Share a Hidden Gem
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('faqs')}
+                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                >
+                  FAQs
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                >
+                  Contact Us
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('about')}
+                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                >
+                  About Guider
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('account')}
+                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
+                >
+                  My Account
+                </button>
+              </li>
+
+            </ul>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
-          <span className="order-last text-white/35 md:order-none">Build {BUILD}</span>
-          <p>© 2026 Guider. All rights reserved. Built for modern travelers in Egypt.</p>
-          <p>Official Smart Tourism Partner</p>
+        {/* Copyright */}
+        <div className="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-sm text-on-primary/70 dark:text-dark-on-surface-variant">
+
+          <span>© 2026 Guider. All rights reserved.</span>
+
+          <span>Crafted for travelers exploring Egypt</span>
+
         </div>
       </div>
     </footer>
-  )
+  );
 }
+
+export default Footer;

@@ -1,81 +1,135 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import AuthHero from '../../components/AuthHero.jsx'
+import { useState } from 'react';
+import { DEFAULT_USER } from '../../data/guiderData';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
 
-export default function ForgotPassword() {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+export function ForgotPassword({
+  pendingActionLabel,
+  onSwitchMode,
+  onCancel,
+}) {
+  const [recoveryStep, setRecoveryStep] = useState('email'); // 'email' | 'sent' | 'done'
+  const [email, setEmail] = useState(DEFAULT_USER.email);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    setSubmitted(true)
-  }
+  const handleRecoverySubmit = (e) => {
+    e.preventDefault();
+    if (!email.includes('@')) {
+      setErrorMsg('Enter the email address associated with your Guider account.');
+      return;
+    }
+    setErrorMsg('');
+    setRecoveryStep('sent');
+  };
 
   return (
-    <div className="grid min-h-screen bg-surface md:grid-cols-2">
-      <AuthHero
-        city="Siwa"
-        temperature="22°C"
-        mood="Desert Calm"
-        tip="A private sunset safari through the Great Sand Sea"
-        tipPlace="Siwa Oasis, Western Desert"
-        tipPrice="$32/day"
-      />
+    <div className="max-w-lg mx-auto w-full px-4 sm:px-6 py-section-sm flex flex-col gap-gutter-lg">
+      {pendingActionLabel && (
+        <div className="p-gutter-md rounded-md bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container border border-primary/20 dark:border-brand-sky/30 flex items-center gap-gutter-sm">
+          <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
+            redo
+          </span>
+          <p className="font-body text-body-sm">
+            Sign in after recovery to continue: <span className="font-semibold">{pendingActionLabel}</span>
+          </p>
+        </div>
+      )}
 
-      <div className="flex flex-col justify-center px-6 py-10 md:px-16">
-        <div className="mx-auto w-full max-w-md">
-          {!submitted ? (
-            <>
-              <Link to="/login" className="mb-8 inline-flex items-center gap-1 text-sm font-semibold text-primary transition hover:text-primary-ink">
-                <span className="msym text-[18px]">arrow_back</span>
-                Back to Login
-              </Link>
-<br />
-              <span className="eyebrow text-primary">Account recovery</span>
-              <h1 className="mt-2 text-3xl font-extrabold text-primary-ink">Forgot Password?</h1>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                No worries. Enter the email address connected to your account and we’ll help you get back on your journey.
-              </p>
+      <Card variant="elevated" className="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
 
-              <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-                <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-ink-soft">Email Address</span>
-                  <input
-                    type="email"
-                    placeholder="you@example.com"
-                    className="input"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    autoComplete="email"
-                    required
-                  />
-                </label>
 
-                <button className="btn-primary w-full justify-center">
-                  Send Reset Link <span className="msym text-[18px]">arrow_forward</span>
-                </button>
-              </form>
-            </>
-          ) : (
-            <div className="text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-container text-primary">
-                <span className="msym text-[30px]">mark_email_read</span>
+        {errorMsg && (
+          <div className="p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
+            {errorMsg}
+          </div>
+        )}
+
+        <div className="flex flex-col gap-gutter-md">
+          {recoveryStep === 'email' && (
+            <form onSubmit={handleRecoverySubmit} className="flex flex-col gap-gutter-md">
+              <div>
+                <h1 className="font-headline text-headline-md">Reset Your Password</h1>
+                <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+                  Enter your email address and we will send a password recovery link.
+                </p>
               </div>
-              <span className="eyebrow mt-6 block text-primary">Check your inbox</span>
-              <h1 className="mt-2 text-3xl font-extrabold text-primary-ink">Reset link sent!</h1>
-              <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
-                If an account exists for <span className="font-bold text-ink">{email}</span>, you’ll receive instructions to reset your password.
+              <div className="flex flex-col gap-1">
+                <label htmlFor="auth-rec-email" className="font-label text-label-md">
+                  Account Email
+                </label>
+                <input
+                  id="auth-rec-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="py-2.5 px-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface-container-low text-on-surface dark:text-dark-on-surface font-body text-body-md"
+                  required
+                />
+              </div>
+              <Button type="submit" variant="primary" size="lg" fullWidth>
+                Send Recovery Link
+              </Button>
+            </form>
+          )}
+
+          {recoveryStep === 'sent' && (
+            <div className="text-center flex flex-col items-center gap-gutter-md py-2">
+              <span className="w-12 h-12 rounded-full bg-success-container dark:bg-dark-success-container text-success dark:text-dark-success flex items-center justify-center">
+                <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
+                  mark_email_read
+                </span>
+              </span>
+              <h2 className="font-headline text-headline-sm">Check Your Inbox</h2>
+              <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+                A recovery link has been sent to <span className="font-semibold">{email}</span>.
               </p>
-              <Link to="/login" className="btn-primary mt-8 justify-center">
-                Back to Login <span className="msym text-[18px]">arrow_forward</span>
-              </Link>
-              <button type="button" onClick={() => setSubmitted(false)} className="mt-5 text-sm font-semibold text-primary hover:text-primary-ink ps-10">
-                Try another email
-              </button>
+              <Button variant="primary" size="md" onClick={() => setRecoveryStep('done')}>
+                Simulate Reset Complete
+              </Button>
+            </div>
+          )}
+
+          {recoveryStep === 'done' && (
+            <div className="text-center flex flex-col items-center gap-gutter-md py-2">
+              <h2 className="font-headline text-headline-sm">Password Updated</h2>
+              <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+                You can now sign back into your Guider account.
+              </p>
+              <Button variant="primary" size="md" onClick={() => onSwitchMode('login')}>
+                Return to Log In
+              </Button>
             </div>
           )}
         </div>
-      </div>
+
+        <div className="pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onSwitchMode('login')}
+              className="font-label text-label-md text-secondary dark:text-dark-secondary hover:underline cursor-pointer"
+            >
+              Back to Log In
+            </button>
+            <button
+              type="button"
+              onClick={() => onSwitchMode('signup')}
+              className="font-label text-label-md text-secondary dark:text-dark-secondary hover:underline cursor-pointer"
+            >
+              Create Account
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky cursor-pointer"
+          >
+            ← Continue Browsing as Guest
+          </button>
+        </div>
+      </Card>
     </div>
-  )
+  );
 }
+
+export default ForgotPassword;

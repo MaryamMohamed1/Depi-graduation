@@ -1,0 +1,178 @@
+import { useMemo, useState } from 'react';
+import { DESTINATIONS } from '../../data/guiderData';
+import { ExploreCategoriesSection } from './ExploreCategoriesSection';
+import { ExploreHeroSection } from './ExploreHeroSection';
+import { ExploreListingSection } from './ExploreListingSection';
+import { HiddenGemsSpotlightSection } from './HiddenGemsSpotlightSection';
+import { WhyGuiderSection } from './WhyGuiderSection';
+import { Navbar } from '../../components/Navbar';
+import Footer from '../../components/Footer';
+
+const ITEMS_PER_PAGE = 9;
+
+export function AllExplore({
+  wishlist,
+  onToggleWishlist,
+  onSelectDestination,
+  onNavigate,
+  onNotify,
+  theme,
+  onThemeChange,
+  initialCategory = 'All',
+  initialSearch = '',
+}) {
+  const [search, setSearch] = useState(initialSearch);
+  const [city, setCity] = useState('All');
+  const [category, setCategory] = useState(initialCategory);
+  const [sort, setSort] = useState('popular');
+  const [page, setPage] = useState(1);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = DESTINATIONS.filter((d) => {
+      const matchSearch =
+        !q ||
+        d.name.toLowerCase().includes(q) ||
+        d.city.toLowerCase().includes(q) ||
+        d.desc.toLowerCase().includes(q);
+      const matchCity = city === 'All' || d.city === city;
+      const matchCat = category === 'All' || d.category === category;
+      return matchSearch && matchCity && matchCat;
+    });
+
+    if (sort === 'popular') list.sort((a, b) => b.popular - a.popular);
+    if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+    if (sort === 'recent') list.sort((a, b) => b.recent - a.recent);
+
+    return list;
+  }, [search, city, category, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedDestinations = filtered.slice(
+    (safePage - 1) * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE
+  );
+
+  const activeChips = useMemo(() => {
+    const chips = [];
+    if (search) chips.push({ key: 'search', label: `Search: "${search}"` });
+    if (city !== 'All') chips.push({ key: 'city', label: `City: ${city}` });
+    if (category !== 'All') chips.push({ key: 'category', label: `Category: ${category}` });
+    return chips;
+  }, [search, city, category]);
+
+  const scrollToListing = () => {
+    const el = document.getElementById('explore-listing');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleCategoryChange = (nextCategory) => {
+    setCategory(nextCategory);
+    setPage(1);
+  };
+
+  const handleClearAll = () => {
+    setSearch('');
+    setCity('All');
+    setCategory('All');
+    setPage(1);
+  };
+
+  const handleClearChip = (key) => {
+    if (key === 'search') setSearch('');
+    if (key === 'city') setCity('All');
+    if (key === 'category') setCategory('All');
+    setPage(1);
+  };
+
+  const goToPage = (targetPage) => {
+    const clamped = Math.max(1, Math.min(totalPages, targetPage));
+    setPage(clamped);
+    scrollToListing();
+  };
+
+  return (
+    <>
+      <Navbar
+        activePage="explore"
+        onNavigate={onNavigate}
+        onOpenAuth={onNavigate}
+        theme={theme}
+        onThemeChange={onThemeChange}
+      />
+
+      <ExploreHeroSection
+        search={search}
+        onSearchChange={(val) => {
+          setSearch(val);
+          setPage(1);
+        }}
+        onSubmit={(e) => {
+          e.preventDefault();
+          scrollToListing();
+        }}
+      />
+
+      <ExploreCategoriesSection
+        category={category}
+        onCategoryChange={handleCategoryChange}
+      />
+
+      <ExploreListingSection
+        search={search}
+        city={city}
+        category={category}
+        sort={sort}
+        safePage={safePage}
+        totalPages={totalPages}
+        filteredCount={filtered.length}
+        paginatedDestinations={paginatedDestinations}
+        activeChips={activeChips}
+        wishlist={wishlist}
+        onSearchChange={(val) => {
+          setSearch(val);
+          setPage(1);
+        }}
+        onCityChange={(val) => {
+          setCity(val);
+          setPage(1);
+        }}
+        onCategoryChange={handleCategoryChange}
+        onSortChange={(val) => {
+          setSort(val);
+          setPage(1);
+        }}
+        onClearChip={handleClearChip}
+        onClearAll={handleClearAll}
+        onPageChange={goToPage}
+        onToggleWishlist={onToggleWishlist}
+        onSelectDestination={onSelectDestination}
+      />
+
+      <HiddenGemsSpotlightSection
+        onExploreHiddenGems={() => {
+          handleCategoryChange('Hidden Gems');
+          scrollToListing();
+        }}
+        onSelectDestination={onSelectDestination}
+      />
+
+      <WhyGuiderSection
+        onScrollToListing={scrollToListing}
+        onNavigate={onNavigate}
+      />
+
+      <Footer
+        onNavigate={onNavigate}
+        onExploreCategory={(nextCategory) => {
+          handleCategoryChange(nextCategory);
+          scrollToListing();
+        }}
+        onNotify={onNotify}
+      />
+    </>
+  );
+}
+
+export default AllExplore;
