@@ -6,6 +6,7 @@ import Signup from './pages/auth/Signup.jsx'
 import ForgotPassword from './pages/auth/ForgotPassword.jsx'
 import Explore from "./pages/Explore/AllExplore.jsx";
 import CreatePassword from './pages/auth/CreatePassword.jsx'
+import Contact from './pages/Contact/Contact.jsx'
 
 // Route table: only the three pages that are built so far.
 // The app opens on the login page, as agreed for the team project.
@@ -99,6 +100,7 @@ export default function App() {
         <Route path="/signup" element={<Signup {...authProps} />} />
         <Route path="/forgot-password" element={<ForgotPassword {...authProps} />} />
         <Route path="/create-password" element={<CreatePassword />} />
+        <Route path="/contact-support" element={<Contact />} />
         <Route
           path="/explore"
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
