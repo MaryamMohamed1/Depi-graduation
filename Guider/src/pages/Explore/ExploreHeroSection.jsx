@@ -4,7 +4,7 @@ import { Search } from '../../components/ui/Search';
 
 export function ExploreHeroSection({ search, onSearchChange, onSubmit }) {
   return (
-    <section className="relative bg-primary dark:bg-dark-surface text-on-primary overflow-hidden">
+    <section className="relative bg-primary dark:bg-dark-surface py-9 text-on-primary overflow-hidden">
       <ImageWithFallback
         src={HERO_IMAGE}
         alt="Traditional wooden felucca sailboats gliding across the Nile River in Aswan at golden hour"

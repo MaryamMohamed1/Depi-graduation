@@ -1,5 +1,6 @@
 
 import { Button } from './ui/Button';
+import { Compass } from 'lucide-react';
 
 const guiderLogo = new URL(
   '../assets/brand/Guider-logo.png',
@@ -81,21 +82,10 @@ export function Navbar({
           onClick={() => onNavigate('home')}
           className="flex items-center gap-2 text-primary dark:text-brand-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary rounded shrink-0 cursor-pointer"
         >
-          <span
-            role="img"
-            aria-label="Guider Logo"
-            className="block w-10 h-10 shrink-0 bg-current"
-            style={{
-              maskImage: `url("${guiderLogo}")`,
-              WebkitMaskImage: `url("${guiderLogo}")`,
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-              maskPosition: 'center',
-              WebkitMaskPosition: 'center',
-              maskSize: 'contain',
-              WebkitMaskSize: 'contain',
-            }}
-          />
+          {/* Logo Icon */}
+          <div className='flex items-center justify-center w-10 h-10 rounded-md bg-primary dark:bg-brand-sky'>
+            <Compass className="w-6 h-6 text-white dark:text-dark-on-primary" />
+          </div>
 
           <span className="font-headline text-headline-sm text-current whitespace-nowrap">
             Guider
@@ -116,9 +106,9 @@ export function Navbar({
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`font-label text-label-lg py-2 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary rounded-sm ${
+                className={`font-label text-label-lg py-2 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary ${
                   isActive
-                    ? 'text-primary dark:text-brand-sky border-b-2 border-primary dark:border-brand-sky'
+                    ? 'text-primary dark:text-brand-sky border-b-3 border-primary dark:border-brand-sky'
                     : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky border-b-2 border-transparent'
                 }`}
               >
