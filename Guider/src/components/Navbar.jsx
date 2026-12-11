@@ -1,6 +1,7 @@
 
 import { Button } from './ui/Button';
-import { Compass } from 'lucide-react';
+import { Compass, LogIn } from 'lucide-react';
+import Logo from './ui/Logo';
 
 const guiderLogo = new URL(
   '../assets/brand/Guider-logo.png',
@@ -80,16 +81,8 @@ export function Navbar({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="flex items-center gap-2 text-primary dark:text-brand-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary rounded shrink-0 cursor-pointer"
         >
-          {/* Logo Icon */}
-          <div className='flex items-center justify-center w-10 h-10 rounded-md bg-primary dark:bg-brand-sky'>
-            <Compass className="w-6 h-6 text-white dark:text-dark-on-primary" />
-          </div>
-
-          <span className="font-headline text-headline-sm text-current whitespace-nowrap">
-            Guider
-          </span>
+          <Logo color={'dark'} />
         </button>
 
         {/* Desktop Navigation */}

@@ -1,4 +1,5 @@
 import { Compass } from "lucide-react";
+import Logo from "./ui/Logo";
 
 const guiderLogo = new URL("../assets/brand/Guider-logo.png", import.meta.url)
   .href;
@@ -23,18 +24,8 @@ export function Footer({ onNavigate, onExploreCategory, onNotify }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-on-primary/15 dark:border-dark-outline-variant">
           {/* Brand Section */}
           <div className="md:col-span-4 flex flex-col gap-gutter-sm">
-            {/* Guider Logo */}
-            <div className="flex items-center gap-gutter-sm text-on-primary dark:text-brand-sky">
-              
-              {/* Logo Icon */}
-              <div className="flex items-center justify-center w-10 h-10 rounded-md bg-primary dark:bg-brand-sky">
-                <Compass className="w-6 h-6 text-white dark:text-dark-on-primary" />
-              </div>
-
-              <span className="font-headline text-headline-sm text-current whitespace-nowrap">
-                Guider
-              </span>
-            </div>
+            
+            <Logo />
 
             <p className="font-body text-body-md text-on-primary/80 dark:text-dark-on-surface-variant max-w-sm">
               Helping curious travelers discover Egypt&apos;s iconic monuments,
