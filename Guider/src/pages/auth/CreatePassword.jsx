@@ -5,26 +5,7 @@ import { NavLink } from "react-router-dom";
 function CreatePassword() {
   return (
     <>
-      <header className="bg-surface-container-lowest border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between">
-          <NavLink
-            to="/"
-            className="flex items-center gap-gutter-sm"
-          >
-            <Logo color={'dark'} />
-          </NavLink>
-          <NavLink
-            to="/login"
-            className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change"
-          >
-            <span className="material-symbols-outlined text-title-md">
-              arrow_back
-            </span>
-            <span data-design-text-token="label-lg">Back to Login</span>
-          </NavLink>
-        </div>
-      </header>
-      <main className="flex-1 flex items-center justify-center p-gutter-xl">
+      <main className="flex-1 flex items-center justify-center p-gutter-xl mt-28">
         <div className="w-full max-w-lg">
           {/* Create New Password Form Card */}
           <section
