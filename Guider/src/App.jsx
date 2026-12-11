@@ -7,6 +7,7 @@ import ForgotPassword from './pages/auth/ForgotPassword.jsx'
 import Explore from "./pages/Explore/AllExplore.jsx";
 import CreatePassword from './pages/auth/CreatePassword.jsx'
 import Contact from './pages/Contact/Contact.jsx'
+import Error404 from './pages/Error/Error404.jsx'
 
 // Route table: only the three pages that are built so far.
 // The app opens on the login page, as agreed for the team project.
@@ -106,7 +107,7 @@ export default function App() {
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         {/* any other address goes back home instead of showing a blank page */}
-        <Route path="*" element={<Navigate to="/home" replace />} />
+        <Route path="*" element={<Error404 />} />
       </Routes>
     </>
   );
