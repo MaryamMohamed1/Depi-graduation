@@ -23,6 +23,7 @@ const transporter = process.env.SMTP_HOST ? nodemailer.createTransport({
 export async function sendEmail(to, subject, html) {
     if(process.env.NODE_ENV === "development") {
         console.log(`Sending email to ${to}: ${subject}\n\n${html}`);
+        return;
     }
 
     if (!transporter) {
