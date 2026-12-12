@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import Home from './pages/Home/AllHome.jsx'
 import Login from './pages/auth/Login.jsx'
@@ -8,11 +8,23 @@ import Explore from "./pages/Explore/AllExplore.jsx";
 import CreatePassword from './pages/auth/CreatePassword.jsx'
 import Contact from './pages/Contact/Contact.jsx'
 import Error404 from './pages/Error/Error404.jsx'
+import TripDetails from './pages/TripDetails/AllTripDetails.jsx'
+import TripBooking from './pages/TripBooking/AllTripBooking.jsx'
+import { TRIPS } from './data/guiderData'
+
+// Only accept in-app paths as a post-login destination.
+function safeReturnPath(from) {
+  return typeof from === 'string' && from.startsWith('/') && !from.startsWith('//')
+    ? from
+    : '/home';
+}
 
 // Route table: only the three pages that are built so far.
 // The app opens on the login page, as agreed for the team project.
 export default function App() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [user, setUser] = useState(null);
   const [wishlist, setWishlist] = useState(() => new Set());
   const [notification, setNotification] = useState('');
   const [theme, setTheme] = useState(() => {
@@ -58,15 +70,30 @@ export default function App() {
   const onNavigate = (destination) => {
     if (destination === 'home') navigate('/home');
     else if (destination === 'explore') navigate('/explore');
+    else if (destination === 'trips') navigate('/trips');
     else if (destination === 'login') navigate('/login');
     else if (destination === 'signup') navigate('/signup');
     else if (destination === 'forgot-password') navigate('/forgot-password');
   };
 
+  // Login and signup pass { name, email } here. Trip pages send guests to /login
+  // with state.from, so they land back on the page they came from.
   const authProps = {
-    onCompleteAuth: () => navigate('/home'),
+    pendingActionLabel: location.state?.label,
+    onCompleteAuth: (account) => {
+      setUser(account ?? null);
+      navigate(safeReturnPath(location.state?.from), { replace: true });
+    },
     onSwitchMode: (mode) => navigate(mode === 'login' ? '/login' : mode === 'signup' ? '/signup' : '/forgot-password'),
     onCancel: () => navigate('/home'),
+  };
+
+  const tripProps = {
+    user,
+    onNavigate,
+    onNotify: setNotification,
+    theme,
+    onThemeChange: setTheme,
   };
 
   return (
@@ -106,6 +133,10 @@ export default function App() {
           path="/explore"
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
+        {/* No trip list design exists yet, so /trips opens the one trip we have. */}
+        <Route path="/trips" element={<Navigate to={`/trips/${TRIPS[0].id}`} replace />} />
+        <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
+        <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
         {/* any other address goes back home instead of showing a blank page */}
         <Route path="*" element={<Error404 />} />
       </Routes>
