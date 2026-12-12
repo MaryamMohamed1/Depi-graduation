@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import Home from './pages/Home/AllHome.jsx'
 import Login from './pages/auth/Login.jsx'
@@ -10,7 +10,7 @@ import Contact from './pages/Contact/Contact.jsx'
 import Error404 from './pages/Error/Error404.jsx'
 import TripDetails from './pages/TripDetails/AllTripDetails.jsx'
 import TripBooking from './pages/TripBooking/AllTripBooking.jsx'
-import { TRIPS } from './data/guiderData'
+import AllTrips from './pages/Trips/AllTrips.jsx'
 
 // Only accept in-app paths as a post-login destination.
 function safeReturnPath(from) {
@@ -133,8 +133,7 @@ export default function App() {
           path="/explore"
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
-        {/* No trip list design exists yet, so /trips opens the one trip we have. */}
-        <Route path="/trips" element={<Navigate to={`/trips/${TRIPS[0].id}`} replace />} />
+        <Route path="/trips" element={<AllTrips {...tripProps} />} />
         <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
         <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
         {/* any other address goes back home instead of showing a blank page */}
