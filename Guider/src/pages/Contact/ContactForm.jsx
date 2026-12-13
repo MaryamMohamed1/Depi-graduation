@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
 
 const SUBJECTS = [
   'General Inquiry',
@@ -14,13 +15,65 @@ const SUBJECTS = [
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const HEADING = 'font-headline text-on-surface dark:text-dark-on-surface';
+const MUTED = 'text-on-surface-variant dark:text-dark-on-surface-variant';
+const LABEL = 'font-label text-label-md text-on-surface dark:text-dark-on-surface';
+const DIVIDER = 'border-outline-variant dark:border-dark-outline-variant';
+
+const inputClass = (hasError) =>
+  `w-full py-2.5 px-3 rounded border bg-surface dark:bg-dark-surface-container-low text-on-surface dark:text-dark-on-surface font-body text-body-md placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-1 transition-colors duration-state-change ${
+    hasError
+      ? 'border-error dark:border-dark-error focus:ring-error dark:focus:ring-dark-error'
+      : 'border-outline-variant dark:border-dark-outline-variant focus:border-secondary dark:focus:border-dark-secondary focus:ring-secondary dark:focus:ring-dark-secondary'
+  }`;
+
+function Field({ id, label, error, className = '', children }) {
+  return (
+    <div className={`flex flex-col gap-1 ${className}`}>
+      <label htmlFor={id} className={LABEL}>
+        {label} <span className="text-error dark:text-dark-error">*</span>
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="flex items-center gap-gutter-xs font-body text-body-sm text-error dark:text-dark-error">
+          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+            error
+          </span>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ReviewItem({ label, children, wide = false }) {
+  return (
+    <div className={wide ? 'md:col-span-2' : ''}>
+      <dt className={`font-label text-label-md ${MUTED}`}>{label}</dt>
+      <dd className="font-body text-body-md text-on-surface dark:text-dark-on-surface mt-0.5 whitespace-pre-wrap break-words">
+        {children}
+      </dd>
+    </div>
+  );
+}
+
 export function ContactForm() {
+  const navigate = useNavigate();
   const [step, setStep] = useState('form');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState({});
+
+  const clearError = (key) => {
+    if (errors[key]) setErrors((p) => ({ ...p, [key]: '' }));
+  };
+
+  const errorProps = (key) => ({
+    'aria-invalid': Boolean(errors[key]),
+    'aria-describedby': errors[key] ? `cu-${key}-error` : undefined,
+  });
 
   const handlePrefill = () => {
     // TODO: Replace with actual logged-in user data when available
@@ -52,181 +105,126 @@ export function ContactForm() {
     setStep('form');
   };
 
-  const inputClass = (hasError) =>
-    `w-full px-3.5 py-2.5 rounded-[8px] border bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body text-[14px] placeholder:text-outline dark:placeholder:text-dark-outline focus:outline-none focus:ring-2 transition-colors ${
-      hasError
-        ? 'border-error dark:border-dark-error focus:border-error dark:focus:border-dark-error focus:ring-error/20 dark:focus:ring-dark-error/20'
-        : 'border-outline-variant dark:border-dark-outline-variant focus:border-secondary dark:focus:border-dark-secondary focus:ring-secondary/20 dark:focus:ring-dark-secondary/20'
-    }`;
-
   if (step === 'review') {
     return (
-      <div className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-[16px] p-5 md:p-8 shadow-sm flex flex-col gap-6">
+      <Card as="div" className="p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
         <div>
-          <h2 className="font-headline text-[20px] md:text-[24px] font-semibold text-on-surface dark:text-dark-on-surface">
-            Review Your Message
-          </h2>
-          <p className="font-body text-[14px] text-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+          <h2 className={`${HEADING} text-headline-sm lg:text-headline-md`}>Review Your Message</h2>
+          <p className={`font-body text-body-md ${MUTED} mt-1`}>
             Confirm your details below before sending to the Guider team.
           </p>
         </div>
 
-        <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-y border-outline-variant dark:border-dark-outline-variant">
-          <div>
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Full Name</dt>
-            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5">{name.trim()}</dd>
-          </div>
-          <div>
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Email Address</dt>
-            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5">{email.trim()}</dd>
-          </div>
-          <div className="md:col-span-2">
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Subject</dt>
-            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5">{subject}</dd>
-          </div>
-          <div className="md:col-span-2">
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Message</dt>
-            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5 whitespace-pre-wrap break-words">
-              {message.trim()}
-            </dd>
-          </div>
+        <dl className={`grid grid-cols-1 md:grid-cols-2 gap-gutter-md py-gutter-md border-y ${DIVIDER}`}>
+          <ReviewItem label="Full Name">{name.trim()}</ReviewItem>
+          <ReviewItem label="Email Address">{email.trim()}</ReviewItem>
+          <ReviewItem label="Subject" wide>{subject}</ReviewItem>
+          <ReviewItem label="Message" wide>{message.trim()}</ReviewItem>
         </dl>
 
-        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => setStep('form')}
-            className="px-6 py-2.5 rounded-[8px] border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer"
-          >
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <Button variant="outline" size="lg" onClick={() => setStep('form')}>
             Edit Information
-          </button>
-          <button
-            type="button"
-            onClick={() => setStep('success')}
-            className="px-8 py-2.5 rounded-[8px] bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container dark:hover:bg-brand-azure cursor-pointer"
-          >
+          </Button>
+          <Button size="lg" onClick={() => setStep('success')}>
             Submit Message
-          </button>
+          </Button>
         </div>
-      </div>
+      </Card>
     );
   }
 
   if (step === 'success') {
     return (
-      <div className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-[16px] px-6 py-12 text-center flex flex-col items-center gap-6 shadow-sm">
+      <Card as="div" className="px-gutter-lg py-section-sm shadow-sm text-center flex flex-col items-center gap-gutter-lg">
         <div className="w-16 h-16 rounded-full bg-success-container dark:bg-dark-success-container text-on-success-container dark:text-dark-on-success-container flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
+          <span className="material-symbols-outlined text-headline-lg" aria-hidden="true">
+            check_circle
+          </span>
         </div>
-        <div className="max-w-md flex flex-col gap-1.5">
-          <h2 className="font-headline text-[24px] md:text-[32px] font-bold text-on-surface dark:text-dark-on-surface">
-            Your Message Has Been Sent!
-          </h2>
-          <p className="font-body text-[15px] md:text-[16px] text-on-surface-variant dark:text-dark-on-surface-variant">
+        <div className="max-w-md flex flex-col gap-gutter-xs">
+          <h2 className={`${HEADING} text-headline-md lg:text-headline-lg`}>Your Message Has Been Sent!</h2>
+          <p className={`font-body text-body-md lg:text-body-lg ${MUTED}`}>
             Thank you for contacting Guider. We&apos;ve received your message and our team will get back to you as soon as possible.
           </p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <NavLink
-            className="px-6 py-2.5 rounded-[8px] bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container dark:hover:bg-brand-azure cursor-pointer"
-            to="/"
-          >
+        <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <Button size="lg" onClick={() => navigate('/home')}>
             Back to Home
-          </NavLink>
-          <NavLink
-            className="px-6 py-2.5 rounded-[8px] border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer"
-            to="/faqs"
-          >
+          </Button>
+          <Button variant="outline" size="lg" onClick={() => navigate('/faqs')}>
             Browse FAQs
-          </NavLink>
+          </Button>
+          <Button variant="ghost" size="lg" onClick={handleReset}>
+            Send Another Message
+          </Button>
         </div>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <form
+    <Card
+      as="form"
       noValidate
       onSubmit={handleReview}
-      className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-[16px] p-4 md:p-8 shadow-sm flex flex-col gap-4 md:gap-6"
+      className="p-gutter-md md:p-gutter-xl shadow-sm flex flex-col gap-gutter-md md:gap-gutter-lg"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 md:pb-4 border-b border-outline-variant dark:border-dark-outline-variant">
+      <div className={`flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b ${DIVIDER}`}>
         <div>
-          <h2 className="font-headline text-[16px] md:text-[24px] font-semibold text-on-surface dark:text-dark-on-surface">
-            Send Us a Message
-          </h2>
-          <p className="hidden md:block font-body text-[14px] text-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
+          <h2 className={`${HEADING} text-title-md md:text-headline-md`}>Send Us a Message</h2>
+          <p className={`hidden md:block font-body text-body-md ${MUTED} mt-0.5`}>
             No account required. Fields marked with * are required.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handlePrefill}
-          className="font-label text-[12px] font-semibold text-secondary dark:text-dark-secondary hover:text-primary dark:hover:text-brand-sky cursor-pointer whitespace-nowrap"
-        >
+        <Button variant="ghost" size="sm" onClick={handlePrefill}>
           Prefill as Logged-in User
-        </button>
+        </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="cu-name" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
-            Full Name <span className="text-error dark:text-dark-error">*</span>
-          </label>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <Field id="cu-name" label="Full Name" error={errors.name}>
           <input
             id="cu-name"
             type="text"
+            autoComplete="name"
             placeholder="Enter your full name"
             value={name}
             onChange={(e) => {
               setName(e.target.value);
-              if (errors.name) setErrors((p) => ({ ...p, name: '' }));
+              clearError('name');
             }}
+            {...errorProps('name')}
             className={inputClass(errors.name)}
           />
-          {errors.name && (
-            <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.name}</span>
-            </p>
-          )}
-        </div>
+        </Field>
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="cu-email" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
-            Email Address <span className="text-error dark:text-dark-error">*</span>
-          </label>
+        <Field id="cu-email" label="Email Address" error={errors.email}>
           <input
             id="cu-email"
             type="email"
+            autoComplete="email"
             placeholder="you@example.com"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
-              if (errors.email) setErrors((p) => ({ ...p, email: '' }));
+              clearError('email');
             }}
+            {...errorProps('email')}
             className={inputClass(errors.email)}
           />
-          {errors.email && (
-            <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.email}</span>
-            </p>
-          )}
-        </div>
+        </Field>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="cu-subject" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
-          Subject <span className="text-error dark:text-dark-error">*</span>
-        </label>
+      <Field id="cu-subject" label="Subject" error={errors.subject}>
         <select
           id="cu-subject"
           value={subject}
           onChange={(e) => {
             setSubject(e.target.value);
-            if (errors.subject) setErrors((p) => ({ ...p, subject: '' }));
+            clearError('subject');
           }}
+          {...errorProps('subject')}
           className={inputClass(errors.subject)}
         >
           <option value="">Select a topic...</option>
@@ -236,18 +234,9 @@ export function ContactForm() {
             </option>
           ))}
         </select>
-        {errors.subject && (
-          <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{errors.subject}</span>
-          </p>
-        )}
-      </div>
+      </Field>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="cu-message" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
-          Message <span className="text-error dark:text-dark-error">*</span>
-        </label>
+      <Field id="cu-message" label="Message" error={errors.message}>
         <textarea
           id="cu-message"
           rows={5}
@@ -255,27 +244,19 @@ export function ContactForm() {
           value={message}
           onChange={(e) => {
             setMessage(e.target.value);
-            if (errors.message) setErrors((p) => ({ ...p, message: '' }));
+            clearError('message');
           }}
+          {...errorProps('message')}
           className={`${inputClass(errors.message)} resize-y`}
         />
-        {errors.message && (
-          <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{errors.message}</span>
-          </p>
-        )}
-      </div>
+      </Field>
 
-      <div className="flex justify-end pt-1">
-        <button
-          type="submit"
-          className="w-full md:w-auto px-8 py-3 rounded-[8px] bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container dark:hover:bg-brand-azure transition-colors cursor-pointer"
-        >
+      <div className="flex justify-end pt-gutter-xs">
+        <Button type="submit" size="lg" className="w-full md:w-auto">
           <span className="hidden md:inline">Review Message</span>
           <span className="md:hidden">Review &amp; Submit</span>
-        </button>
+        </Button>
       </div>
-    </form>
+    </Card>
   );
 }
