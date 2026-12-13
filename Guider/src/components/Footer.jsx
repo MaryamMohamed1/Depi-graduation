@@ -1,9 +1,5 @@
-import { Compass } from "lucide-react";
 import Logo from "./ui/Logo";
 import { NavLink } from "react-router-dom";
-
-const guiderLogo = new URL("../assets/brand/Guider-logo.png", import.meta.url)
-  .href;
 
 export function Footer({ onNavigate, onExploreCategory, onNotify }) {
   const handleShare = async () => {
@@ -20,12 +16,14 @@ export function Footer({ onNavigate, onExploreCategory, onNotify }) {
   };
 
   return (
-    <footer id="footer" className="bg-primary dark:bg-dark-surface-container-lowest text-on-primary dark:text-dark-on-surface border-t border-transparent dark:border-dark-outline-variant mt-auto transition-colors duration-state-change">
+    <footer
+      id="footer"
+      className="bg-primary dark:bg-dark-surface-container-lowest text-on-primary dark:text-dark-on-surface border-t border-transparent dark:border-dark-outline-variant mt-auto transition-colors duration-state-change"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-xl py-section-sm">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-on-primary/15 dark:border-dark-outline-variant">
           {/* Brand Section */}
           <div className="md:col-span-4 flex flex-col gap-gutter-sm">
-            
             <Logo />
 
             <p className="font-body text-body-md text-on-primary/80 dark:text-dark-on-surface-variant max-w-sm">

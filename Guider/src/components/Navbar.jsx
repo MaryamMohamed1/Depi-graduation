@@ -1,25 +1,20 @@
-import { Button } from './ui/Button';
-import { Compass, LogIn } from 'lucide-react';
-import Logo from './ui/Logo';
+import { Button } from "./ui/Button";
 
-const guiderLogo = new URL(
-  '../assets/brand/Guider-logo.png',
-  import.meta.url
-).href;
+import Logo from "./ui/Logo";
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'explore', label: 'Explore' },
-  { id: 'tour-guides', label: 'Tour Guides' },
-  { id: 'trips', label: 'Trips' },
-  { id: 'ai-planner', label: 'AI Trip Planner' },
-  { id: 'about', label: 'About' },
+  { id: "home", label: "Home" },
+  { id: "explore", label: "Explore" },
+  { id: "tour-guides", label: "Tour Guides" },
+  { id: "trips", label: "Trips" },
+  { id: "ai-planner", label: "AI Trip Planner" },
+  { id: "about", label: "About" },
 ];
 
 const THEME_OPTIONS = [
-  { id: 'light', label: 'Light', icon: 'light_mode' },
-  { id: 'dark', label: 'Dark', icon: 'dark_mode' },
-  { id: 'system', label: 'System', icon: 'desktop_windows' },
+  { id: "light", label: "Light", icon: "light_mode" },
+  { id: "dark", label: "Dark", icon: "dark_mode" },
+  { id: "system", label: "System", icon: "desktop_windows" },
 ];
 
 export function Navbar({
@@ -34,7 +29,7 @@ export function Navbar({
   onThemeChange,
 }) {
   const cycleTheme = () => {
-    const order = ['light', 'dark', 'system'];
+    const order = ["light", "dark", "system"];
     const next = order[(order.indexOf(theme) + 1) % order.length];
     onThemeChange(next);
   };
@@ -42,28 +37,25 @@ export function Navbar({
   const activeThemeOption =
     THEME_OPTIONS.find((t) => t.id === theme) || THEME_OPTIONS[2];
 
-  const firstName = (user?.name || 'Nadia').split(' ')[0];
+  const firstName = (user?.name || "Nadia").split(" ")[0];
 
   const isNavItemActive = (itemId) => {
     if (activePage === itemId) return true;
 
+    if (itemId === "explore" && activePage === "destination-details") {
+      return true;
+    }
+
     if (
-      itemId === 'explore' &&
-      activePage === 'destination-details'
+      itemId === "tour-guides" &&
+      ["guide-profile", "guide-booking"].includes(activePage)
     ) {
       return true;
     }
 
     if (
-      itemId === 'tour-guides' &&
-      ['guide-profile', 'guide-booking'].includes(activePage)
-    ) {
-      return true;
-    }
-
-    if (
-      itemId === 'trips' &&
-      ['trip-details', 'trip-booking'].includes(activePage)
+      itemId === "trips" &&
+      ["trip-details", "trip-booking"].includes(activePage)
     ) {
       return true;
     }
@@ -72,19 +64,14 @@ export function Navbar({
   };
 
   // Pages can pass their own handler. Otherwise the button opens the account page.
-  const openAccount = onAccountClick ?? (() => onNavigate('account'));
+  const openAccount = onAccountClick ?? (() => onNavigate("account"));
 
   return (
     <header className="sticky top-0 z-30 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-xl h-18 flex items-center justify-between gap-4 lg:gap-6 py-gutter-md">
-
         {/* Logo */}
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-        >
-          <Logo color={'dark'} />
+        <button type="button" onClick={() => onNavigate("home")}>
+          <Logo color={"dark"} />
         </button>
 
         {/* Desktop Navigation */}
@@ -100,11 +87,11 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className={`font-label text-label-lg py-2 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary ${
                   isActive
-                    ? 'text-primary dark:text-brand-sky border-b-3 border-primary dark:border-brand-sky'
-                    : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky border-b-2 border-transparent'
+                    ? "text-primary dark:text-brand-sky border-b-3 border-primary dark:border-brand-sky"
+                    : "text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky border-b-2 border-transparent"
                 }`}
               >
                 {item.label}
@@ -115,7 +102,6 @@ export function Navbar({
 
         {/* Right Actions */}
         <div className="flex items-center gap-gutter-sm shrink-0">
-
           {/* Desktop Theme Switcher */}
           <div
             role="group"
@@ -134,8 +120,8 @@ export function Navbar({
                   onClick={() => onThemeChange(opt.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm whitespace-nowrap transition-colors duration-state-change cursor-pointer ${
                     active
-                      ? 'bg-primary dark:bg-brand-sky dark:hover:bg-brand-azure text-on-primary dark:text-dark-on-primary'
-                      : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface'
+                      ? "bg-primary dark:bg-brand-sky dark:hover:bg-brand-azure text-on-primary dark:text-dark-on-primary"
+                      : "text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface"
                   }`}
                 >
                   <span
@@ -145,9 +131,7 @@ export function Navbar({
                     {opt.icon}
                   </span>
 
-                  <span className="hidden xl:inline">
-                    {opt.label}
-                  </span>
+                  <span className="hidden xl:inline">{opt.label}</span>
                 </button>
               );
             })}
@@ -185,7 +169,7 @@ export function Navbar({
 
               <span id="account-label" className="whitespace-nowrap">
                 {firstName} • My Account
-                {wishlistCount > 0 ? ` (${wishlistCount})` : ''}
+                {wishlistCount > 0 ? ` (${wishlistCount})` : ""}
               </span>
             </Button>
           ) : (
@@ -193,7 +177,7 @@ export function Navbar({
               <Button
                 variant="outline"
                 size="md"
-                onClick={() => onOpenAuth('login')}
+                onClick={() => onOpenAuth("login")}
               >
                 Log In
               </Button>
@@ -201,7 +185,7 @@ export function Navbar({
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => onOpenAuth('signup')}
+                onClick={() => onOpenAuth("signup")}
               >
                 Sign Up
               </Button>
@@ -223,11 +207,11 @@ export function Navbar({
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              aria-current={isActive ? 'page' : undefined}
+              aria-current={isActive ? "page" : undefined}
               className={`font-label text-label-md py-2.5 px-2 whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer ${
                 isActive
-                  ? 'text-primary dark:text-brand-sky border-b-2 border-primary dark:border-brand-sky'
-                  : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky'
+                  ? "text-primary dark:text-brand-sky border-b-2 border-primary dark:border-brand-sky"
+                  : "text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky"
               }`}
             >
               {item.label}

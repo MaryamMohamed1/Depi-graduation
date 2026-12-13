@@ -1,14 +1,37 @@
-import { Compass } from "lucide-react";
-import React from "react";
 
-function Logo({ color }) {
+const guiderLogo = new URL(
+  '../../assets/brand/guider-logo.png',
+  import.meta.url
+).href;
+
+function Logo({ color, className = '' }) {
+  const logoColor =
+    color === 'dark'
+      ? 'text-primary dark:text-brand-sky'
+      : 'text-on-primary dark:text-brand-sky';
+
   return (
-    <div className={`flex items-center gap-gutter-sm ${color === 'dark' ? 'text-primary' : 'text-on-primary'}`}>
-      {/* Logo Icon */}
-      <div className="flex items-center justify-center w-10 h-10 rounded-md bg-primary dark:bg-brand-sky">
-        <Compass className="w-6 h-6 text-white dark:text-dark-on-primary" />
-      </div>
+    <div
+      className={`inline-flex items-center gap-gutter-sm ${logoColor} ${className}`}
+    >
+      {/* Guider Logo */}
+      <span
+        role="img"
+        aria-label="Guider Logo"
+        className="block w-10 h-10 shrink-0 bg-current"
+        style={{
+          maskImage: `url("${guiderLogo}")`,
+          WebkitMaskImage: `url("${guiderLogo}")`,
+          maskRepeat: 'no-repeat',
+          WebkitMaskRepeat: 'no-repeat',
+          maskPosition: 'center',
+          WebkitMaskPosition: 'center',
+          maskSize: 'contain',
+          WebkitMaskSize: 'contain',
+        }}
+      />
 
+      {/* Brand Name */}
       <span className="font-headline text-headline-sm text-current whitespace-nowrap">
         Guider
       </span>
@@ -17,3 +40,4 @@ function Logo({ color }) {
 }
 
 export default Logo;
+

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function ImageWithFallback({
   src,
@@ -6,10 +6,25 @@ export function ImageWithFallback({
   className = '',
   fallbackTitle,
   fallbackIcon = 'landscape',
+  fallbackSrc = '/assets/images/dest_giza_pyramids_1796912129886.jpg',
 }) {
   const [hasError, setHasError] = useState(false);
+  const [fallbackActive, setFallbackActive] = useState(false);
 
-  if (hasError || !src) {
+  useEffect(() => {
+    setHasError(false);
+    setFallbackActive(false);
+  }, [src]);
+
+  const normalizedSrc =
+    typeof src === 'string' && src.startsWith('/src/assets/')
+      ? src.replace('/src/', '/')
+      : src;
+
+  const effectiveSrc =
+    fallbackActive && !hasError ? fallbackSrc : normalizedSrc;
+
+  if (hasError || !effectiveSrc) {
     return (
       <div
         role="img"
@@ -33,11 +48,17 @@ export function ImageWithFallback({
 
   return (
     <img
-      src={src}
+      src={effectiveSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
-      onError={() => setHasError(true)}
+      onError={() => {
+        if (!fallbackActive && fallbackSrc && effectiveSrc !== fallbackSrc) {
+          setFallbackActive(true);
+        } else {
+          setHasError(true);
+        }
+      }}
       className={className}
     />
   );
