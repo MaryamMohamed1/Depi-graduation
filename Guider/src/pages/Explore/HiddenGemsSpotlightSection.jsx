@@ -1,5 +1,5 @@
 import { DESTINATIONS, HIDDEN_GEMS_SPOTLIGHT } from '../../data/guiderData';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 
@@ -53,7 +53,7 @@ export function HiddenGemsSpotlightSection({ onExploreHiddenGems, onSelectDestin
                 onClick={() => matchedDest && onSelectDestination(matchedDest)}
                 className="group flex flex-col cursor-pointer"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-surface-container dark:bg-dark-surface-container">
+                <div className="relative aspect-4/3 overflow-hidden bg-surface-container dark:bg-dark-surface-container">
                   <ImageWithFallback
                     src={gem.image}
                     alt={gem.alt}

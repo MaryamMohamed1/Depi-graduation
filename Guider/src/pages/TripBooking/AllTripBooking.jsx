@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from '
 import { Navbar } from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import { Button } from '../../components/ui/Button';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { TRIPS, formatPrice } from '../../data/guiderData';
 import { TripNotFoundSection } from '../TripDetails/TripNotFoundSection';
 import { BookingStepper } from './BookingStepper';

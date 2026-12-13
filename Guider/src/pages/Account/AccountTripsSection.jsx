@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '../../components/ui/Button';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { AccountStatusPill } from './AccountStatusPill';
 import { AccountHeader } from './AccountHeader';
 import { TRIPS, formatPrice } from '../../data/guiderData';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { HERO_IMAGE } from '../../data/guiderData';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { Button } from '../../components/ui/Button';
 import { Search } from '../../components/ui/Search';
 

@@ -50,7 +50,7 @@ function ReviewItem({ label, children, wide = false }) {
   return (
     <div className={wide ? 'md:col-span-2' : ''}>
       <dt className={`font-label text-label-md ${MUTED}`}>{label}</dt>
-      <dd className="font-body text-body-md text-on-surface dark:text-dark-on-surface mt-0.5 whitespace-pre-wrap break-words">
+      <dd className="font-body text-body-md text-on-surface dark:text-dark-on-surface mt-0.5 whitespace-pre-wrap wrap-break-words">
         {children}
       </dd>
     </div>

@@ -1,4 +1,4 @@
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { FilterChip } from '../../components/ui/Chip';

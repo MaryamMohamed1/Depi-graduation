@@ -1,4 +1,4 @@
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 
 const HERO_IMAGE =
   'https://lh3.googleusercontent.com/aida/ALJJyrDzVx51IYMcf0WVFq0xe0kBHUBwHEXm6AU5NTV3Wh_viD81PvsV5ouCdxZ1JpXSPntyP93k8vYFkpQb5AQ9XowqTOE-1dVYvF58DV5I_DokyZnF2e0voEJhuYnHxT3L7Rff3OxXg_FmvCmy9OJ1kJbs34WGZtPCLvQFv5UTJnqNsIBP0EGw6aGivLBlte7xTw4zgrmJrCKEzfSo90BFrEwCVbACHXbqMNGVF7GIqNrkrClThBNzD2vGD4kp';

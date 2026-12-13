@@ -1,5 +1,5 @@
 import { TRIPS, formatPrice } from '../../data/guiderData';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 

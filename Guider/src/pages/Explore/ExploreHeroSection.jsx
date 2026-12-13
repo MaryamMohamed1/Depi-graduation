@@ -1,5 +1,5 @@
 import { HERO_IMAGE } from '../../data/guiderData';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { Search } from '../../components/ui/Search';
 
 export function ExploreHeroSection({ search, onSearchChange, onSubmit }) {

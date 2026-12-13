@@ -1,5 +1,5 @@
 import { Button } from '../../components/ui/Button';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 
 const MUTED = 'text-on-surface-variant dark:text-dark-on-surface-variant';
 

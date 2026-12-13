@@ -1,11 +1,13 @@
-export const HERO_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBrHrMUF7WE21Wi88twbDsn47NPYcQCZmb7adFWSP_7kFywL7cz728Tkj6nhtpwTso7jbdiQc33cjobcHjcXBWeghAIzH4OsdhWcRTsdceJkcT22KSGiwjKzchag9XMAsWLd9ozKXCHd98KlDsTcBZ6zClAFVHGR9NTSu3lI1U4FBql80lwGS3NS_TB4JTWHOOW11m7jA85A0kSCLYXpRemRwnsngC7iljKJ5vhggNupo0943zddFJ9MT0';
+const createGuideAvatar = (initials, bgStart, bgEnd, accent) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="240" height="240" fill="url(#g)"/><circle cx="120" cy="120" r="88" fill="none" stroke="${accent}" stroke-opacity="0.28" stroke-width="2"/><circle cx="120" cy="120" r="64" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/><text x="120" y="135" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF" letter-spacing="2">${initials}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+};
 
-export const TOUR_GUIDES_HERO_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDI-az3KAuN9BqwEIjXWgHySMUfomRkOKINsKdWyDWKHJZev5Is-106ZAE82vx0_m05DrxXiO340H26d4334XbmFgxGnCjjJLePeeSxBze4TwdpDWhQELDGapiSRO-5MMSUb0gSzFpg_9_bRS_AkZa8Ye-NZuBeq8bBeCiGoZMkvXkvqRiDak2YOjQaZ1RIour_hTKamwTsPdibP3sLKHqwj8oqyGZsgX6fTCQEmNv-tlQ5_uzc_NjW9BtC';
+export const HERO_IMAGE = '/assets/images/hero_nile_felucca_1797196752004.jpg';
 
-export const TRIPS_HERO_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCynY3B78gmZoPjnN-2OTpkzrjQnxGQWE-NuoEizzoiD42BI1fI9QJgYbC9ziJEF0_7qcpW0-ynvekxXKnroj2pbRoLEoxBfINqS9c5SNTxWG89h08Drr4GnvX0D2g7DhTVu3fR93eEE3_S2z2ZG-3HYiNtzWTpfqAjk9pDnMsnh6fKw4X8eM9GTGbNRKNfOh3rauzg4Jg0QImqZ8G8W037MKwIYRY8590dWUUlfseniUaQEiTx4t2KIBSnCg';
+export const TOUR_GUIDES_HERO_IMAGE = '/assets/images/dest_philae_temple_1796912130510.jpg';
+
+export const TRIPS_HERO_IMAGE = '/assets/images/hero_nile_felucca_1797196752004.jpg';
 
 export const CATEGORIES = [
   { name: 'Historical Sites', icon: 'account_balance' },
@@ -38,8 +40,7 @@ const RAW_DESTINATIONS = [
     rating: 4.9,
     popular: 99,
     recent: 5,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD-t2XCvX1_YwjrlXUXYkh20WSCJem3izURnO_FwKiY0Qop0LMLcSQ-7v4MnRXoaVn4kctgbnsgTpox_nCJyIB0VUXFMlsyOfLInx4lbgno6c1gysuXwGjncI16KA_Tw78xZVoEPZWc5hBz8olLLsyxmwGWn-1U6YDNDiwKuMS1mB-5fCCiHprMFffgR0ZHJTJdJYre49V98UuqYvRi7nZeibDth290bQyyRPSnBxxgTZ1dDjVL9NvmdOJfeg',
+    image: '/assets/images/dest_philae_temple_1796912130510.jpg',
     desc: "Walk through the towering Hypostyle Hall and sacred lakes of ancient Egypt's largest temple complex.",
     bestTime: 'October – April (6:00 AM opening)',
     duration: '2.5 – 3.5 hours',
@@ -67,8 +68,7 @@ const RAW_DESTINATIONS = [
     rating: 4.9,
     popular: 97,
     recent: 9,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDeh7Vj1eHFpkaY5onovDp0kqPm_Iloh5KvU5HWDZszzOy2vgJD3PvAen1zRYZ-uCgZ4uOWIciX8-U-FuoAcZc8vZ20tuncwSIb_Sy2wUokWRLa-jFcIhitOAfQ2aOX7f_rKG4XSbYcFGZ9h0l-MUXG2Na0vgFxb1zC3U7ktQ0Ien7SyNrV3i9XSnACxDI04Ma3-UAJHjSFBDHY-Tllc12q5qAWlCS7Us5VZggo1KORUoGwKnjWstHsomFoolwGX19aug',
+    image: '/assets/images/dest_grand_museum_1797196753943.jpg',
     desc: 'Home to the complete Tutankhamun collection and monumental statues overlooking the Giza Plateau.',
     bestTime: 'Year-round (Morning or late afternoon)',
     duration: '3 – 4 hours',
@@ -96,8 +96,7 @@ const RAW_DESTINATIONS = [
     rating: 4.8,
     popular: 92,
     recent: 6,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDhGiq5W1JLzd-OSMqHV2CHX-dMNPvXfeHZc7jV4-ko_HGOyzZ8R0oiuFyiUHnoYDc_GsS9uhn8JgJ_-HRyyhM7RZLOqjEDwDRgkQ_tzjGb0hdKwh2-WrcfnOvZGZ-6mtfK5ZbBpN3nVha15Fv755eBU-Ydmf-5cyr6kV0DpD09OJeoa15VDnx7K6suQf2ePa449FrMHX3OwLBFN5BMEehxLpZpiK0JLnGI9_YBdw8yhaz9S_-Fvdp3MUPElEA',
+    image: '/assets/images/dest_dahab_blue_hole_1796912130939.jpg',
     desc: 'Sheltered Red Sea reef bay known for clear turquoise shallows, coral walls, and golden sands.',
     bestTime: 'March – June & September – November',
     duration: 'Half day',
@@ -125,8 +124,7 @@ const RAW_DESTINATIONS = [
     rating: 4.9,
     popular: 91,
     recent: 8,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDK4cr5yr76VMIBeKw-9UZgXOgNqzMCn2ncy1D4okH6uRdCyaVFaxjGXKzDf3cPC9tQRg5hxlwBN668bri7Vj0EGtSwmx-ATDMzlTW80nFyKgCXT33tQf58riOqVUUDCHJb9he4W0AmsHrDoR2BAjsOJX-yCFNBhyxaTyp0KrlRUGIvqBCI9gcgWKuwKz_K_Cc93HFD2KU6KDTfbs_P0MJXf5oK9WhQAIytVioaiEYwBzR-fgaATabdDZBcJc-j',
+    image: '/assets/images/dest_siwa_lakes_1797196754975.jpg',
     desc: 'Vivid turquoise mineral pools bordered by crisp salt crusts and distant date palm groves.',
     bestTime: 'October – April',
     duration: '2 – 3 hours',
@@ -154,8 +152,7 @@ const RAW_DESTINATIONS = [
     rating: 4.8,
     popular: 90,
     recent: 2,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD-t2XCvX1_YwjrlXUXYkh20WSCJem3izURnO_FwKiY0Qop0LMLcSQ-7v4MnRXoaVn4kctgbnsgTpox_nCJyIB0VUXFMlsyOfLInx4lbgno6c1gysuXwGjncI16KA_Tw78xZVoEPZWc5hBz8olLLsyxmwGWn-1U6YDNDiwKuMS1mB-5fCCiHprMFffgR0ZHJTJdJYre49V98UuqYvRi7nZeibDth290bQyyRPSnBxxgTZ1dDjVL9NvmdOJfeg',
+    image: '/assets/images/dest_philae_temple_1796912130510.jpg',
     desc: 'Ancient ceremonial promenade connecting Luxor and Karnak temples in the heart of the city.',
     bestTime: 'October – April (Late afternoon into dusk)',
     duration: '1.5 – 2 hours',
@@ -182,8 +179,7 @@ const RAW_DESTINATIONS = [
     rating: 4.9,
     popular: 88,
     recent: 7,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDvTDNEbRcT934pJM12eGFmkAlMe-HgA4hev3iczGyiP0wbwuMwnlinuvqpBas52ATJeTWbJVu3Vl32-1k7Hfxm0kxZijkhvzwkY3xnG42JCi32a3vRX5bHQFRqhLZ16VxzlVXmZyV85Rq3sMB3QqkHQPU1cso8sVVDBj6lSOQ2mhgucSBoMjPimnJjH28BuHeUq2qJI_P6ph7fooA2F3KIC5dYwbhXpxebPzuz59mXmOfto3OM5aqI2DyDTZKTCkGJWVAD',
+    image: '/assets/images/dest_white_desert_1797196755549.jpg',
     desc: 'Sculpted chalk-white rock formations rising from golden dunes under vast desert skies.',
     bestTime: 'November – March',
     duration: 'Overnight 4x4 expedition',
@@ -210,8 +206,7 @@ const RAW_DESTINATIONS = [
     rating: 4.8,
     popular: 86,
     recent: 3,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBOUFXU9_ZJ_AuD_5XDxkXZIASXYfvIOi7b07MCjRuwhgTqVVXRlbSKbDk1muo3AqqP6iIg9hpXkjd8S_ZLMGS9QauFNDD1nfHFx1Kc26cydcbUlQbqjvyzZ4imzNU3L6Qz-AjuQPD0OOBXYA0yFOXl5kd12xpZEkh-5wmzH1dCqZEmCypPFT6tOLqmlkKUo1hlSugSvT3zO2H2uzlZV9wTkkJhAAnbeyTuq3Ui_62VKsParkvt9vufDx1n',
+    image: '/assets/images/dest_nubian_village_1797196755188.jpg',
     desc: 'Colorful hand-painted Nubian homes along the Nile offering warm hospitality and spice markets.',
     bestTime: 'October – April',
     duration: '2 – 3 hours',
@@ -239,8 +234,7 @@ const RAW_DESTINATIONS = [
     rating: 4.8,
     popular: 85,
     recent: 4,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAqUeLd0vCzip9cyLNkr7j4ANiUOwrU4-saNK1EVaA97sPWXeyIz26ATXdI5a76hqBA12nZHKruqITvnqb2JQNZ91TqL6PzvgsTvjtY5f2o0uBcxFqY93mUKuV2iePqq_5LYNxLkQ66fKdX16AnpB9xjwC_XhUFwiSZWqW4MV2kQwBSJQa8BgDgTvT4SkRUEt588Ga9Mn2rOxSeekeudhi6s_yV2UFaO8ocQmN8bSvECErC8j2IHZ2myj9uDmuxM723Bg',
+    image: '/assets/images/dest_abu_simbel_1796912130451.jpg',
     desc: 'Centuries-old stone monastery nestled at the foot of Mount Sinai in peaceful mountain light.',
     bestTime: 'March – May & September – November',
     duration: 'Half day (or overnight Mount Sinai hike)',
@@ -268,8 +262,7 @@ const RAW_DESTINATIONS = [
     rating: 4.7,
     popular: 82,
     recent: 10,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAyH1vgbXFljZw5639RDGtIFzRQ8fgChT27RnwNmOgtcQ9BTixD2q8ZVnEhX3z6ub2xuFGkODsHYrUr6VkiO646n4Hv_vCQEWws6yspeY9TYkoewQA_7zS4zXzxbmNTaMEfdmBN-VDfRtcrRcO4KayFyiDDCgnMGwrI8qH4zlhBBBhNOnC5_b3VQ6lc5pkPAUDBTSD7C2-A6YdjM1TisEBh-lGEAadTz-XwuPV6Mtrf_PDiLaIZ3HYBA3OttfZOY4wL6A',
+    image: '/assets/images/dest_nubian_village_1797196755188.jpg',
     desc: 'Charming mud-brick pottery village overlooking Lake Qarun with artisan studios and palm groves.',
     bestTime: 'October – April',
     duration: 'Full day or weekend retreat',
@@ -461,8 +454,7 @@ const RAW_DESTINATIONS = [
     rating: 4.8,
     popular: 75,
     recent: 17,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDeh7Vj1eHFpkaY5onovDp0kqPm_Iloh5KvU5HWDZszzOy2vgJD3PvAen1zRYZ-uCgZ4uOWIciX8-U-FuoAcZc8vZ20tuncwSIb_Sy2wUokWRLa-jFcIhitOAfQ2aOX7f_rKG4XSbYcFGZ9h0l-MUXG2Na0vgFxb1zC3U7ktQ0Ien7SyNrV3i9XSnACxDI04Ma3-UAJHjSFBDHY-Tllc12q5qAWlCS7Us5VZggo1KORUoGwKnjWstHsomFoolwGX19aug',
+    image: '/assets/images/dest_grand_museum_1797196753943.jpg',
     desc: 'Curated chronicle of Egypt’s continuous heritage in Fustat, anchored by the Royal Mummies Hall.',
     bestTime: 'Year-round (Weekday mornings)',
     duration: '2 – 2.5 hours',
@@ -517,8 +509,7 @@ const RAW_DESTINATIONS = [
     rating: 4.9,
     popular: 73,
     recent: 19,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDvTDNEbRcT934pJM12eGFmkAlMe-HgA4hev3iczGyiP0wbwuMwnlinuvqpBas52ATJeTWbJVu3Vl32-1k7Hfxm0kxZijkhvzwkY3xnG42JCi32a3vRX5bHQFRqhLZ16VxzlVXmZyV85Rq3sMB3QqkHQPU1cso8sVVDBj6lSOQ2mhgucSBoMjPimnJjH28BuHeUq2qJI_P6ph7fooA2F3KIC5dYwbhXpxebPzuz59mXmOfto3OM5aqI2DyDTZKTCkGJWVAD',
+    image: '/assets/images/dest_white_desert_1797196755549.jpg',
     desc: 'UNESCO World Heritage open-air fossil valley preserving 40-million-year-old ancient whale skeletons.',
     bestTime: 'October – April',
     duration: 'Half day from Tunis Village',
@@ -572,8 +563,7 @@ const RAW_DESTINATIONS = [
     rating: 4.8,
     popular: 70,
     recent: 21,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAqUeLd0vCzip9cyLNkr7j4ANiUOwrU4-saNK1EVaA97sPWXeyIz26ATXdI5a76hqBA12nZHKruqITvnqb2JQNZ91TqL6PzvgsTvjtY5f2o0uBcxFqY93mUKuV2iePqq_5LYNxLkQ66fKdX16AnpB9xjwC_XhUFwiSZWqW4MV2kQwBSJQa8BgDgTvT4SkRUEt588Ga9Mn2rOxSeekeudhi6s_yV2UFaO8ocQmN8bSvECErC8j2IHZ2myj9uDmuxM723Bg',
+    image: '/assets/images/dest_white_desert_1797196755549.jpg',
     desc: 'Granite desert ridges rising 2,285 meters above South Sinai with unforgettable dawn horizons.',
     bestTime: 'March – May & September – November',
     duration: '4 – 5 hours round trip',
@@ -636,8 +626,7 @@ export const HIDDEN_GEMS_SPOTLIGHT = [
     city: 'Siwa Oasis',
     title: 'Siwa Salt Lakes',
     desc: 'Float effortlessly in crystal-clear mineral pools framed by sunlit desert salt formations.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDK4cr5yr76VMIBeKw-9UZgXOgNqzMCn2ncy1D4okH6uRdCyaVFaxjGXKzDf3cPC9tQRg5hxlwBN668bri7Vj0EGtSwmx-ATDMzlTW80nFyKgCXT33tQf58riOqVUUDCHJb9he4W0AmsHrDoR2BAjsOJX-yCFNBhyxaTyp0KrlRUGIvqBCI9gcgWKuwKz_K_Cc93HFD2KU6KDTfbs_P0MJXf5oK9WhQAIytVioaiEYwBzR-fgaATabdDZBcJc-j',
+    image: '/assets/images/dest_siwa_lakes_1797196754975.jpg',
     alt: 'Turquoise salt lakes of Siwa Oasis',
   },
   {
@@ -645,8 +634,7 @@ export const HIDDEN_GEMS_SPOTLIGHT = [
     city: 'Fayoum',
     title: 'Tunis Village',
     desc: 'An artisan pottery oasis overlooking Lake Qarun with palm-shaded studios and quiet desert trails.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAyH1vgbXFljZw5639RDGtIFzRQ8fgChT27RnwNmOgtcQ9BTixD2q8ZVnEhX3z6ub2xuFGkODsHYrUr6VkiO646n4Hv_vCQEWws6yspeY9TYkoewQA_7zS4zXzxbmNTaMEfdmBN-VDfRtcrRcO4KayFyiDDCgnMGwrI8qH4zlhBBBhNOnC5_b3VQ6lc5pkPAUDBTSD7C2-A6YdjM1TisEBh-lGEAadTz-XwuPV6Mtrf_PDiLaIZ3HYBA3OttfZOY4wL6A',
+    image: '/assets/images/dest_nubian_village_1797196755188.jpg',
     alt: 'Mud-brick pottery houses in Tunis Village, Fayoum',
   },
   {
@@ -654,8 +642,7 @@ export const HIDDEN_GEMS_SPOTLIGHT = [
     city: 'Aswan',
     title: 'Gharb Soheil Village',
     desc: 'Vibrant Nubian architecture, warm hospitality, and Nile-side spice markets off the main route.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBOUFXU9_ZJ_AuD_5XDxkXZIASXYfvIOi7b07MCjRuwhgTqVVXRlbSKbDk1muo3AqqP6iIg9hpXkjd8S_ZLMGS9QauFNDD1nfHFx1Kc26cydcbUlQbqjvyzZ4imzNU3L6Qz-AjuQPD0OOBXYA0yFOXl5kd12xpZEkh-5wmzH1dCqZEmCypPFT6tOLqmlkKUo1hlSugSvT3zO2H2uzlZV9wTkkJhAAnbeyTuq3Ui_62VKsParkvt9vufDx1n',
+    image: '/assets/images/dest_nubian_village_1797196755188.jpg',
     alt: 'Colorful hand-painted Nubian village houses in Gharb Soheil, Aswan',
   },
 ];
@@ -675,8 +662,7 @@ export const TOUR_GUIDES = [
     yearsExperience: 12,
     email: 'karim.mansour@guider.eg',
     phone: '+20 102 441 8820',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC5RnXPMT34nZrlwhNf7QfU4XK0VuZMxhSuR0r2ex9tsBVXv_WVawdx8LN9MHNUOMKaw9ebPJIDGRJueKqGU0jI8GwuZCaZNOk8gm0KnrMw2C_aXlH-YF03xO_sUVoLCYQp4Hj8nHy56REktF0gcUNRZ2cfP_y9HaY5lOqGdblsc3yIn3hJPx8XaIcw0x4GZ1uL6h2CFCYugrBHOXYQX46aTvND7IlswY9K2hqAhSoIS-yHaOo504PIxEE-HQ',
+    image: createGuideAvatar('KM', '#13293D', '#1F6777', '#C89B54'),
     bio: 'Licensed Egyptologist with over 12 years guiding scholars and curious travelers through Karnak, Luxor Temple, and the Valley of the Kings.',
     longBio:
       'Born on the East Bank of Luxor and trained in Egyptology at South Valley University, Karim decodes New Kingdom inscriptions and temple astronomy into vivid human stories. Whether walking Karnak at sunrise or arranging quiet West Bank crossings, every itinerary is paced around authentic heritage.',
@@ -702,8 +688,7 @@ export const TOUR_GUIDES = [
     yearsExperience: 9,
     email: 'salma.hassan@guider.eg',
     phone: '+20 109 312 4401',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC6iK_ycTy6070U5ynmpLGPPm4aGjWbERIKnyvGK0j055Yx6JsMtr8fa9K833KUTKecgXzv1hHoMjkgN9R6nxBt9DHW8pnMoPnQGq0hw_Ru9A_MoXU996_FyLC6TpWibOZIdrayPzjr5z9Gv40pQJ1m0EqL8M76rRhPbjjfQWtHdHc8l411s-fiZtkrrYM13qoSGQkmsgj2Q04LcHdRs9MJIsFFZlEYIxfPUIR5qT04SKpJKRTiLXW1rjnxnA',
+    image: createGuideAvatar('SH', '#1F6777', '#13293D', '#56ADFF'),
     bio: 'Art historian guiding thoughtful walks through the Grand Egyptian Museum, Giza Plateau, and Mamluk alleys of Al-Muizz.',
     longBio:
       'With a master’s degree in Islamic and Ancient Art History, Salma bridges Cairo’s pharaonic collections with living medieval architecture. Her walks balance museum curation context with traditional family workshops and rooftop tea stops.',
@@ -729,8 +714,7 @@ export const TOUR_GUIDES = [
     yearsExperience: 10,
     email: 'tariq.jebali@guider.eg',
     phone: '+20 100 778 2190',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDZQ05TXD_5GLWM7ZpBFuvoW9b_Sf7k6EMQ-Bli_m1p1nC1wWHFS3yQ0lt3Ub9-g0AvVnZxoJSjEK631qWkEWV6h_p4lPXYogWLdJUKiSHJijKDvzxIlbUOiRTHuT3Ucza5O0npq5Jir52agU_WaGXLWq8oIYr2oZkHw5vP43zD5qRlrbUekI6KXby09IsbM4U9wZM9HWuqXvskZjqgYb5heIw289YZDoXl2t_lcqkgn172_iobsHaIL3ld',
+    image: createGuideAvatar('TJ', '#18334E', '#0B131E', '#4CC3D9'),
     bio: 'Certified Sinai trekking specialist from the Jebeliya tribe, linking Mount Sinai trails with St. Catherine and Dahab canyons.',
     longBio:
       'Raised in the high mountains of Saint Catherine, Tariq knows every granite pass, orchard spring, and Bedouin tea shelter in South Sinai. He pairs safe pre-dawn summit ascents with mindful reef conservation along Dahab and Nuweiba.',
@@ -756,8 +740,7 @@ export const TOUR_GUIDES = [
     yearsExperience: 11,
     email: 'layla.nabil@guider.eg',
     phone: '+20 111 605 9302',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAbNsQlWGYv-fq6Qxs2tlGQnKY0gFykjiJ4WI08aV0zKrD9xtJAoUFqGeKWVPcHmSJoHlk-xhwqsxdmJt3KEKdVuBB2mEwJyXeYHxlT6rmS6lavEbcRbY2X4RAID8sPREEMytIJG0vPt5Zl78qxNRxOaXcrfluELEoSgQ8t6ZT_xG9q5M3nDhf0dUEMUT_LmR3U8WbTFoBsWG_C6IM5gK13vumI5uxCqZStE9KjXc4Fwg-MqdSwxcwGXP4C',
+    image: createGuideAvatar('LN', '#13293D', '#113B45', '#E2B76E'),
     bio: 'Aswan cultural storyteller hosting slow felucca crossings to Philae Temple, Elephantine Island, and Nubian family kitchens.',
     longBio:
       'Layla grew up alongside the First Cataract and collaborates directly with Nubian women artisans in Gharb Soheil. Her private itineraries weave temple reliefs together with island spice markets and serene Nile sailing.',
@@ -783,8 +766,7 @@ export const TOUR_GUIDES = [
     yearsExperience: 9,
     email: 'omar.sharif@guider.eg',
     phone: '+20 122 890 1145',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDNYE99OBVBSXbTFD4CggphVwHKoc9rCZJ6GFTLL23DBLlRCEAtQ3D2cB9QEhEWXktTXSJ-fIIG0t5Aywa8N0AMgyToyn8KbVuhwG1So_fWkn3kA9X3j7DyHhRov7CJNQGjrVE8JvGSgJkstED91qnCytLHJ0q3twocyp8c5q9AjnpDKRxyAECvlm95lerzK2N2Nh3kXlRwm92cL0wH_UcuajM2dSKALUg2Chbdd9kZT_JVKftMDPcH9lHfga60rA',
+    image: createGuideAvatar('OE', '#113B45', '#13293D', '#56ADFF'),
     bio: 'Urban historian illuminating Alexandria’s Bibliotheca, coastal citadels, Belle Époque cafés, and Mediterranean maritime lore.',
     longBio:
       'From ancient Ptolemaic cisterns to historic literary cafés along the Corniche, Omar turns Alexandria’s layered streets into an engaging chronological walk with beloved local seafood stops.',
@@ -810,8 +792,7 @@ export const TOUR_GUIDES = [
     yearsExperience: 14,
     email: 'youssef.barakat@guider.eg',
     phone: '+20 106 534 7710',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBA51TF9laLSa80wQxUvJ6gkAYhkvmY5nQfd27eZDRdEInlWFfZwmZ5rOSv6kQrt8z5asX1SNFtlp0lDmepUkIljdnFNlf4qcUQG7UzoGkQHeDOUuF2MF85XRv9dIhvCTYl12pVJTtkW5FEHQ3PDq-ulbdsOaiJ4DIiKuEETdClprXPPhOvqGiSX6C9nVxiptiAGhKU-uTCeCouAtbMwkWS682XTYGGUrLupRA1OFepTLqbA3AZHg9zioNw9Q',
+    image: createGuideAvatar('YB', '#1E3A2F', '#13293D', '#C89B54'),
     bio: 'Veteran desert expedition specialist guiding 4x4 routes across Siwa Salt Lakes, the White Desert, and Fayoum’s fossil valleys.',
     longBio:
       'With 14 years navigating the Western Desert’s oases and UNESCO fossil parks, Youssef combines wilderness safety with deep respect for Amazigh traditions in Siwa and artisan craft communities in Fayoum.',
@@ -846,11 +827,10 @@ export const TRIPS = [
     popular: 98,
     recent: 5,
     rating: 4.9,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDNVn2ufUfeKi88iwUMNuHcvsR2g6InyYKA8EQ50AeYzSUeSpmZFnrj8H5mAAuscNvj5Gv4cfrOAiElzWmEAiJebnyF4ZMzRO77u68gLMU2vjNpc17H8PVWEHOdv5h93kmXQzKwcoKVoGm-fI2Saseu3z6h7GVdty32RUv1kXHH3thIMUEkCialaHYnLDO8Ro6EWRl6IbpFWoCOkzeoQ52oDq4h4i-IOFSTKYhM71WBbtXNGF8UyrIPi74z',
+    image: '/assets/images/hero_nile_felucca_1797196752004.jpg',
     gallery: [
-      'https://lh3.googleusercontent.com/aida/ALJJyrDNVn2ufUfeKi88iwUMNuHcvsR2g6InyYKA8EQ50AeYzSUeSpmZFnrj8H5mAAuscNvj5Gv4cfrOAiElzWmEAiJebnyF4ZMzRO77u68gLMU2vjNpc17H8PVWEHOdv5h93kmXQzKwcoKVoGm-fI2Saseu3z6h7GVdty32RUv1kXHH3thIMUEkCialaHYnLDO8Ro6EWRl6IbpFWoCOkzeoQ52oDq4h4i-IOFSTKYhM71WBbtXNGF8UyrIPi74z',
-      'https://lh3.googleusercontent.com/aida/ALJJyrD-t2XCvX1_YwjrlXUXYkh20WSCJem3izURnO_FwKiY0Qop0LMLcSQ-7v4MnRXoaVn4kctgbnsgTpox_nCJyIB0VUXFMlsyOfLInx4lbgno6c1gysuXwGjncI16KA_Tw78xZVoEPZWc5hBz8olLLsyxmwGWn-1U6YDNDiwKuMS1mB-5fCCiHprMFffgR0ZHJTJdJYre49V98UuqYvRi7nZeibDth290bQyyRPSnBxxgTZ1dDjVL9NvmdOJfeg',
+      '/assets/images/hero_nile_felucca_1797196752004.jpg',
+      '/assets/images/dest_philae_temple_1796912130510.jpg',
       '/assets/images/dest_philae_temple_1796912130510.jpg',
     ],
     summary:
@@ -911,11 +891,10 @@ export const TRIPS = [
     popular: 96,
     recent: 8,
     rating: 4.9,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAfOSVMY0v1FfX8TWjaURFe-kQSSj4nPqlNjycU-DW8a6CC4U08m-a5iYu9-yr4Yf5iQEZ5dkvvCHouzs24vU58RhX0wfyE6dwivxuFp2gKQSbr6YDlIUZTXuwB-TutGDhiSlZ2-q6yttSa_q3WRnDhh3R0ceLxPupz9WeTi9qAcynu8U0jAQ0e1_Fpw4OtLwLU_hhtlTuJa13E28WaVjBRZu30qNA4V5XRxIBV8Yj9zeHVgQtrhZR9DHSfiZw',
+    image: '/assets/images/dest_giza_pyramids_1796912129886.jpg',
     gallery: [
-      'https://lh3.googleusercontent.com/aida/ALJJyrAfOSVMY0v1FfX8TWjaURFe-kQSSj4nPqlNjycU-DW8a6CC4U08m-a5iYu9-yr4Yf5iQEZ5dkvvCHouzs24vU58RhX0wfyE6dwivxuFp2gKQSbr6YDlIUZTXuwB-TutGDhiSlZ2-q6yttSa_q3WRnDhh3R0ceLxPupz9WeTi9qAcynu8U0jAQ0e1_Fpw4OtLwLU_hhtlTuJa13E28WaVjBRZu30qNA4V5XRxIBV8Yj9zeHVgQtrhZR9DHSfiZw',
-      'https://lh3.googleusercontent.com/aida/ALJJyrDeh7Vj1eHFpkaY5onovDp0kqPm_Iloh5KvU5HWDZszzOy2vgJD3PvAen1zRYZ-uCgZ4uOWIciX8-U-FuoAcZc8vZ20tuncwSIb_Sy2wUokWRLa-jFcIhitOAfQ2aOX7f_rKG4XSbYcFGZ9h0l-MUXG2Na0vgFxb1zC3U7ktQ0Ien7SyNrV3i9XSnACxDI04Ma3-UAJHjSFBDHY-Tllc12q5qAWlCS7Us5VZggo1KORUoGwKnjWstHsomFoolwGX19aug',
+      '/assets/images/dest_giza_pyramids_1796912129886.jpg',
+      '/assets/images/dest_grand_museum_1797196753943.jpg',
       '/assets/images/dest_khan_el_khalili_1796912130601.jpg',
     ],
     summary:
@@ -962,12 +941,11 @@ export const TRIPS = [
     popular: 90,
     recent: 7,
     rating: 4.9,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDvTDNEbRcT934pJM12eGFmkAlMe-HgA4hev3iczGyiP0wbwuMwnlinuvqpBas52ATJeTWbJVu3Vl32-1k7Hfxm0kxZijkhvzwkY3xnG42JCi32a3vRX5bHQFRqhLZ16VxzlVXmZyV85Rq3sMB3QqkHQPU1cso8sVVDBj6lSOQ2mhgucSBoMjPimnJjH28BuHeUq2qJI_P6ph7fooA2F3KIC5dYwbhXpxebPzuz59mXmOfto3OM5aqI2DyDTZKTCkGJWVAD',
+    image: '/assets/images/dest_white_desert_1797196755549.jpg',
     gallery: [
-      'https://lh3.googleusercontent.com/aida/ALJJyrDvTDNEbRcT934pJM12eGFmkAlMe-HgA4hev3iczGyiP0wbwuMwnlinuvqpBas52ATJeTWbJVu3Vl32-1k7Hfxm0kxZijkhvzwkY3xnG42JCi32a3vRX5bHQFRqhLZ16VxzlVXmZyV85Rq3sMB3QqkHQPU1cso8sVVDBj6lSOQ2mhgucSBoMjPimnJjH28BuHeUq2qJI_P6ph7fooA2F3KIC5dYwbhXpxebPzuz59mXmOfto3OM5aqI2DyDTZKTCkGJWVAD',
-      'https://lh3.googleusercontent.com/aida/ALJJyrDK4cr5yr76VMIBeKw-9UZgXOgNqzMCn2ncy1D4okH6uRdCyaVFaxjGXKzDf3cPC9tQRg5hxlwBN668bri7Vj0EGtSwmx-ATDMzlTW80nFyKgCXT33tQf58riOqVUUDCHJb9he4W0AmsHrDoR2BAjsOJX-yCFNBhyxaTyp0KrlRUGIvqBCI9gcgWKuwKz_K_Cc93HFD2KU6KDTfbs_P0MJXf5oK9WhQAIytVioaiEYwBzR-fgaATabdDZBcJc-j',
-      'https://lh3.googleusercontent.com/aida/ALJJyrAyH1vgbXFljZw5639RDGtIFzRQ8fgChT27RnwNmOgtcQ9BTixD2q8ZVnEhX3z6ub2xuFGkODsHYrUr6VkiO646n4Hv_vCQEWws6yspeY9TYkoewQA_7zS4zXzxbmNTaMEfdmBN-VDfRtcrRcO4KayFyiDDCgnMGwrI8qH4zlhBBBhNOnC5_b3VQ6lc5pkPAUDBTSD7C2-A6YdjM1TisEBh-lGEAadTz-XwuPV6Mtrf_PDiLaIZ3HYBA3OttfZOY4wL6A',
+      '/assets/images/dest_white_desert_1797196755549.jpg',
+      '/assets/images/dest_siwa_lakes_1797196754975.jpg',
+      '/assets/images/dest_nubian_village_1797196755188.jpg',
     ],
     summary:
       'Cross the Black Desert volcanic cones and Crystal Mountain to camp beneath Milky Way skies among chalk-white monoliths.',
@@ -1018,12 +996,11 @@ export const TRIPS = [
     popular: 88,
     recent: 9,
     rating: 4.8,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB9DLx8zSgcRSQspCYPwNCn77HBuiUZXwYeKfR-Xfv-Omn6sz8cLJwpwjqju4RO_UI9bNFDw0OtDTzcGCgwfNcNxX2lhQs-AM7ZHaMYUOaxQSd_SDRmJrnVdJdTOPe5CERAZtXQHmg5ypfkaB13kTmANLcvV1Xs6qWHeGDTUA_nNLHKr27Q2d90IW_tCT-NSXQJffdBUW0qErZLE9Sb6Q39r_qU_GcikTlbUa0pLFKun4RIpS9hvfzRRQ',
+    image: '/assets/images/dest_dahab_blue_hole_1796912130939.jpg',
     gallery: [
-      'https://lh3.googleusercontent.com/aida/ALJJyrB9DLx8zSgcRSQspCYPwNCn77HBuiUZXwYeKfR-Xfv-Omn6sz8cLJwpwjqju4RO_UI9bNFDw0OtDTzcGCgwfNcNxX2lhQs-AM7ZHaMYUOaxQSd_SDRmJrnVdJdTOPe5CERAZtXQHmg5ypfkaB13kTmANLcvV1Xs6qWHeGDTUA_nNLHKr27Q2d90IW_tCT-NSXQJffdBUW0qErZLE9Sb6Q39r_qU_GcikTlbUa0pLFKun4RIpS9hvfzRRQ',
-      'https://lh3.googleusercontent.com/aida/ALJJyrDhGiq5W1JLzd-OSMqHV2CHX-dMNPvXfeHZc7jV4-ko_HGOyzZ8R0oiuFyiUHnoYDc_GsS9uhn8JgJ_-HRyyhM7RZLOqjEDwDRgkQ_tzjGb0hdKwh2-WrcfnOvZGZ-6mtfK5ZbBpN3nVha15Fv755eBU-Ydmf-5cyr6kV0DpD09OJeoa15VDnx7K6suQf2ePa449FrMHX3OwLBFN5BMEehxLpZpiK0JLnGI9_YBdw8yhaz9S_-Fvdp3MUPElEA',
       '/assets/images/dest_dahab_blue_hole_1796912130939.jpg',
+      '/assets/images/dest_philae_temple_1796912130510.jpg',
+      '/assets/images/dest_white_desert_1797196755549.jpg',
     ],
     summary:
       'Four relaxed Red Sea days combining shore-entry coral snorkeling, turquoise lagoon mornings, and Bedouin canyon sunsets.',
@@ -1058,12 +1035,11 @@ export const TRIPS = [
     popular: 85,
     recent: 10,
     rating: 4.9,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDK4cr5yr76VMIBeKw-9UZgXOgNqzMCn2ncy1D4okH6uRdCyaVFaxjGXKzDf3cPC9tQRg5hxlwBN668bri7Vj0EGtSwmx-ATDMzlTW80nFyKgCXT33tQf58riOqVUUDCHJb9he4W0AmsHrDoR2BAjsOJX-yCFNBhyxaTyp0KrlRUGIvqBCI9gcgWKuwKz_K_Cc93HFD2KU6KDTfbs_P0MJXf5oK9WhQAIytVioaiEYwBzR-fgaATabdDZBcJc-j',
+    image: '/assets/images/dest_siwa_lakes_1797196754975.jpg',
     gallery: [
-      'https://lh3.googleusercontent.com/aida/ALJJyrDK4cr5yr76VMIBeKw-9UZgXOgNqzMCn2ncy1D4okH6uRdCyaVFaxjGXKzDf3cPC9tQRg5hxlwBN668bri7Vj0EGtSwmx-ATDMzlTW80nFyKgCXT33tQf58riOqVUUDCHJb9he4W0AmsHrDoR2BAjsOJX-yCFNBhyxaTyp0KrlRUGIvqBCI9gcgWKuwKz_K_Cc93HFD2KU6KDTfbs_P0MJXf5oK9WhQAIytVioaiEYwBzR-fgaATabdDZBcJc-j',
-      'https://lh3.googleusercontent.com/aida/ALJJyrDvTDNEbRcT934pJM12eGFmkAlMe-HgA4hev3iczGyiP0wbwuMwnlinuvqpBas52ATJeTWbJVu3Vl32-1k7Hfxm0kxZijkhvzwkY3xnG42JCi32a3vRX5bHQFRqhLZ16VxzlVXmZyV85Rq3sMB3QqkHQPU1cso8sVVDBj6lSOQ2mhgucSBoMjPimnJjH28BuHeUq2qJI_P6ph7fooA2F3KIC5dYwbhXpxebPzuz59mXmOfto3OM5aqI2DyDTZKTCkGJWVAD',
-      'https://lh3.googleusercontent.com/aida/ALJJyrAyH1vgbXFljZw5639RDGtIFzRQ8fgChT27RnwNmOgtcQ9BTixD2q8ZVnEhX3z6ub2xuFGkODsHYrUr6VkiO646n4Hv_vCQEWws6yspeY9TYkoewQA_7zS4zXzxbmNTaMEfdmBN-VDfRtcrRcO4KayFyiDDCgnMGwrI8qH4zlhBBBhNOnC5_b3VQ6lc5pkPAUDBTSD7C2-A6YdjM1TisEBh-lGEAadTz-XwuPV6Mtrf_PDiLaIZ3HYBA3OttfZOY4wL6A',
+      '/assets/images/dest_siwa_lakes_1797196754975.jpg',
+      '/assets/images/dest_white_desert_1797196755549.jpg',
+      '/assets/images/dest_nubian_village_1797196755188.jpg',
     ],
     summary:
       'Slow oasis living surrounded by emerald mineral salt pools, Shali mud-brick ruins, palm groves, and Great Sand Sea dunes.',
@@ -1099,11 +1075,10 @@ export const TRIPS = [
     popular: 83,
     recent: 4,
     rating: 4.8,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDRdAebFHHfI2hYsQm6gqsYKmI5S0XmVYIM-Tf2wvE_JEU0F-JPZV-MLAnR5e0aglL38UFURJlhegNS1luB-9Vubian1FD9aGLKhEH-oQKxE4vpOanILrYDNFAd5ZAwALcxoktXp8UrULt1ljaxJYY10SzVvUo9-9g9G1Or3c7T-zfQOjY-LtfdzU-TmeY5IKQFuxNzGBzH8S6Ssk17hnhA_IxNym8F4OuESYWGPzdd_74Ak5gkQDCHaOHu',
+    image: '/assets/images/dest_nubian_village_1797196755188.jpg',
     gallery: [
-      'https://lh3.googleusercontent.com/aida/ALJJyrDRdAebFHHfI2hYsQm6gqsYKmI5S0XmVYIM-Tf2wvE_JEU0F-JPZV-MLAnR5e0aglL38UFURJlhegNS1luB-9Vubian1FD9aGLKhEH-oQKxE4vpOanILrYDNFAd5ZAwALcxoktXp8UrULt1ljaxJYY10SzVvUo9-9g9G1Or3c7T-zfQOjY-LtfdzU-TmeY5IKQFuxNzGBzH8S6Ssk17hnhA_IxNym8F4OuESYWGPzdd_74Ak5gkQDCHaOHu',
-      'https://lh3.googleusercontent.com/aida/ALJJyrBOUFXU9_ZJ_AuD_5XDxkXZIASXYfvIOi7b07MCjRuwhgTqVVXRlbSKbDk1muo3AqqP6iIg9hpXkjd8S_ZLMGS9QauFNDD1nfHFx1Kc26cydcbUlQbqjvyzZ4imzNU3L6Qz-AjuQPD0OOBXYA0yFOXl5kd12xpZEkh-5wmzH1dCqZEmCypPFT6tOLqmlkKUo1hlSugSvT3zO2H2uzlZV9wTkkJhAAnbeyTuq3Ui_62VKsParkvt9vufDx1n',
+      '/assets/images/dest_nubian_village_1797196755188.jpg',
+      '/assets/images/hero_nile_felucca_1797196752004.jpg',
       '/assets/images/dest_philae_temple_1796912130510.jpg',
     ],
     summary:

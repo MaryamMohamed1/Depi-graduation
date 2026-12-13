@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 
 const MUTED = 'text-on-surface-variant dark:text-dark-on-surface-variant';
 const ICON_SECONDARY = 'text-secondary dark:text-dark-secondary';

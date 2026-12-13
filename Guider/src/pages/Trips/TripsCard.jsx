@@ -1,12 +1,12 @@
 import { Button } from '../../components/ui/Button';
-import { ImageWithFallback } from '../../ImageWithFallback';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { formatPrice } from '../../data/guiderData';
 
 // One trip card, used by the popular row and the results grid.
 export function TripsCard({ trip, onOpen }) {
   return (
     <article className="group flex flex-col h-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface-container dark:bg-dark-surface-container">
+      <div className="relative aspect-4/3 overflow-hidden bg-surface-container dark:bg-dark-surface-container">
         <ImageWithFallback
           src={trip.image}
           alt={trip.title}
