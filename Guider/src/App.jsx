@@ -15,6 +15,7 @@ import AllTourGuides from './pages/TourGuides/AllTourGuides.jsx'
 import AllTourGuideProfile from './pages/TourGuideProfile/AllTourGuideProfile.jsx'
 import AllTourGuideBooking from './pages/TourGuideBooking/AllTourGuideBooking.jsx'
 import AllFAQs from './pages/FAQs/AllFAQs.jsx'
+import AllAbout from './pages/About/AllAbout.jsx'
 
 // Only accept in-app paths as a post-login destination.
 function safeReturnPath(from) {
@@ -71,15 +72,23 @@ export default function App() {
     });
   };
 
+  // Every destination the navbar and footer can ask for. Unknown names do nothing.
+  const ROUTES = {
+    home: '/home',
+    explore: '/explore',
+    trips: '/trips',
+    'tour-guides': '/tour-guides',
+    faqs: '/faqs',
+    about: '/about',
+    contact: '/contact-support',
+    login: '/login',
+    signup: '/signup',
+    'forgot-password': '/forgot-password',
+  };
+
   const onNavigate = (destination) => {
-    if (destination === 'home') navigate('/home');
-    else if (destination === 'explore') navigate('/explore');
-    else if (destination === 'trips') navigate('/trips');
-    else if (destination === 'tour-guides') navigate('/tour-guides');
-    else if (destination === 'faqs') navigate('/faqs');
-    else if (destination === 'login') navigate('/login');
-    else if (destination === 'signup') navigate('/signup');
-    else if (destination === 'forgot-password') navigate('/forgot-password');
+    const path = ROUTES[destination];
+    if (path) navigate(path);
   };
 
   // Login and signup pass { name, email } here. Trip pages send guests to /login
@@ -134,7 +143,7 @@ export default function App() {
         <Route path="/signup" element={<Signup {...authProps} />} />
         <Route path="/forgot-password" element={<ForgotPassword {...authProps} />} />
         <Route path="/create-password" element={<CreatePassword />} />
-        <Route path="/contact-support" element={<Contact />} />
+        <Route path="/contact-support" element={<Contact {...tripProps} />} />
         <Route
           path="/explore"
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
@@ -143,6 +152,7 @@ export default function App() {
         <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
         <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
         <Route path="/faqs" element={<AllFAQs {...tripProps} />} />
+        <Route path="/about" element={<AllAbout {...tripProps} />} />
         <Route path="/tour-guides" element={<AllTourGuides {...tripProps} />} />
         <Route path="/tour-guides/:guideId" element={<AllTourGuideProfile {...tripProps} />} />
         <Route path="/tour-guides/:guideId/book" element={<AllTourGuideBooking {...tripProps} />} />
