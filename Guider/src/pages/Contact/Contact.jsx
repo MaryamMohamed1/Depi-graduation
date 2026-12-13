@@ -29,8 +29,6 @@ const FAQS = [
 
 export default function Contact({ onNavigate, onNotify, theme, onThemeChange }) {
   const [activeView, setActiveView] = useState("contact");
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 

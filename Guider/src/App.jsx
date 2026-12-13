@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import Home from './pages/Home/AllHome.jsx'
 import Login from './pages/auth/Login.jsx'
@@ -8,11 +8,28 @@ import Explore from "./pages/Explore/AllExplore.jsx";
 import CreatePassword from './pages/auth/CreatePassword.jsx'
 import Contact from './pages/Contact/Contact.jsx'
 import Error404 from './pages/Error/Error404.jsx'
+import TripDetails from './pages/TripDetails/AllTripDetails.jsx'
+import TripBooking from './pages/TripBooking/AllTripBooking.jsx'
+import AllTrips from './pages/Trips/AllTrips.jsx'
+import AllTourGuides from './pages/TourGuides/AllTourGuides.jsx'
+import AllTourGuideProfile from './pages/TourGuideProfile/AllTourGuideProfile.jsx'
+import AllTourGuideBooking from './pages/TourGuideBooking/AllTourGuideBooking.jsx'
+import AllFAQs from './pages/FAQs/AllFAQs.jsx'
+import AllAbout from './pages/About/AllAbout.jsx'
+
+// Only accept in-app paths as a post-login destination.
+function safeReturnPath(from) {
+  return typeof from === 'string' && from.startsWith('/') && !from.startsWith('//')
+    ? from
+    : '/home';
+}
 
 // Route table: only the three pages that are built so far.
 // The app opens on the login page, as agreed for the team project.
 export default function App() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [user, setUser] = useState(null);
   const [wishlist, setWishlist] = useState(() => new Set());
   const [notification, setNotification] = useState('');
   const [theme, setTheme] = useState(() => {
@@ -55,18 +72,43 @@ export default function App() {
     });
   };
 
-  const onNavigate = (destination) => {
-    if (destination === 'home') navigate('/home');
-    else if (destination === 'explore') navigate('/explore');
-    else if (destination === 'login') navigate('/login');
-    else if (destination === 'signup') navigate('/signup');
-    else if (destination === 'forgot-password') navigate('/forgot-password');
+  // Every destination the navbar and footer can ask for. Unknown names do nothing.
+  const ROUTES = {
+    home: '/home',
+    explore: '/explore',
+    trips: '/trips',
+    'tour-guides': '/tour-guides',
+    faqs: '/faqs',
+    about: '/about',
+    contact: '/contact-support',
+    login: '/login',
+    signup: '/signup',
+    'forgot-password': '/forgot-password',
   };
 
+  const onNavigate = (destination) => {
+    const path = ROUTES[destination];
+    if (path) navigate(path);
+  };
+
+  // Login and signup pass { name, email } here. Trip pages send guests to /login
+  // with state.from, so they land back on the page they came from.
   const authProps = {
-    onCompleteAuth: () => navigate('/home'),
+    pendingActionLabel: location.state?.label,
+    onCompleteAuth: (account) => {
+      setUser(account ?? null);
+      navigate(safeReturnPath(location.state?.from), { replace: true });
+    },
     onSwitchMode: (mode) => navigate(mode === 'login' ? '/login' : mode === 'signup' ? '/signup' : '/forgot-password'),
     onCancel: () => navigate('/home'),
+  };
+
+  const tripProps = {
+    user,
+    onNavigate,
+    onNotify: setNotification,
+    theme,
+    onThemeChange: setTheme,
   };
 
   return (
@@ -101,11 +143,19 @@ export default function App() {
         <Route path="/signup" element={<Signup {...authProps} />} />
         <Route path="/forgot-password" element={<ForgotPassword {...authProps} />} />
         <Route path="/create-password" element={<CreatePassword />} />
-        <Route path="/contact-support" element={<Contact onNavigate={onNavigate} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />} />
+        <Route path="/contact-support" element={<Contact {...tripProps} />} />
         <Route
           path="/explore"
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
+        <Route path="/trips" element={<AllTrips {...tripProps} />} />
+        <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
+        <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
+        <Route path="/faqs" element={<AllFAQs {...tripProps} />} />
+        <Route path="/about" element={<AllAbout {...tripProps} />} />
+        <Route path="/tour-guides" element={<AllTourGuides {...tripProps} />} />
+        <Route path="/tour-guides/:guideId" element={<AllTourGuideProfile {...tripProps} />} />
+        <Route path="/tour-guides/:guideId/book" element={<AllTourGuideBooking {...tripProps} />} />
         {/* any other address goes back home instead of showing a blank page */}
         <Route path="*" element={<Error404 />} />
       </Routes>
