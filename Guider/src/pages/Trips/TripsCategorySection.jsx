@@ -1,4 +1,4 @@
-// Category row. Horizontal scroll on mobile, wrapping chips on desktop.
+// Category chips wrap on small screens and continue wrapping on desktop.
 export function TripsCategorySection({ categories, selected, onSelect }) {
   const chips = ['All', ...categories];
 
@@ -8,7 +8,7 @@ export function TripsCategorySection({ categories, selected, onSelect }) {
         <h2 id="trip-categories-heading" className="font-headline text-title-md lg:text-headline-md text-on-surface dark:text-dark-on-surface mb-gutter-sm lg:mb-gutter-md">
           Browse by Category
         </h2>
-        <div className="flex items-center gap-gutter-sm overflow-x-auto lg:flex-wrap lg:overflow-visible pb-1">
+        <div className="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
           {chips.map((cat) => {
             const active = cat === 'All' ? selected === 'All' : selected === cat;
             return (
@@ -17,7 +17,7 @@ export function TripsCategorySection({ categories, selected, onSelect }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelect(cat)}
-                className={`shrink-0 inline-flex items-center px-3 lg:px-gutter-md py-2 lg:py-2.5 rounded-full border font-label text-label-md transition-colors cursor-pointer ${
+                className={`inline-flex max-w-full items-center justify-center whitespace-normal break-words px-3 lg:px-gutter-md py-2 lg:py-2.5 rounded-full border font-label text-label-md text-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:focus-visible:ring-dark-secondary cursor-pointer ${
                   active
                     ? 'bg-primary dark:bg-brand-sky border-primary dark:border-brand-sky text-on-primary dark:text-dark-on-primary'
                     : 'border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface hover:border-secondary dark:hover:border-dark-secondary'

@@ -1,18 +1,11 @@
 import Logo from "./ui/Logo";
 import { NavLink } from "react-router-dom";
+import { Button } from "./ui/Button";
 
 export function Footer({ onNavigate, onExploreCategory, onNotify }) {
-  const handleShare = async () => {
-    try {
-      if (navigator.clipboard && window.location?.href) {
-        await navigator.clipboard.writeText(window.location.href);
-        onNotify("Link copied to clipboard");
-      } else {
-        onNotify("Share Guider with fellow travelers");
-      }
-    } catch {
-      onNotify("Share Guider with fellow travelers");
-    }
+  const handleNewsletterSubmit = (event) => {
+    event.preventDefault();
+    onNotify("Newsletter subscriptions are coming soon.");
   };
 
   return (
@@ -31,54 +24,32 @@ export function Footer({ onNavigate, onExploreCategory, onNotify }) {
               hidden gems, and trusted local guides.
             </p>
 
-            {/* Social Actions */}
-            <div className="flex items-center gap-gutter-sm pt-gutter-xs">
-              <button
-                type="button"
-                onClick={() =>
-                  onNotify(
-                    "Follow @guider.egypt for daily destination highlights",
-                  )
-                }
-                aria-label="Guider photography highlights"
-                className="w-9 h-9 rounded-full bg-on-primary/10 dark:bg-dark-surface-container hover:bg-on-primary/20 dark:hover:bg-dark-surface-container-high flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <span
-                  className="material-symbols-outlined text-title-md"
-                  aria-hidden="true"
-                >
-                  photo_camera
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleShare}
-                aria-label="Share Guider"
-                className="w-9 h-9 rounded-full bg-on-primary/10 dark:bg-dark-surface-container hover:bg-on-primary/20 dark:hover:bg-dark-surface-container-high flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <span
-                  className="material-symbols-outlined text-title-md"
-                  aria-hidden="true"
-                >
-                  share
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate("contact")}
-                aria-label="Contact Guider"
-                className="w-9 h-9 rounded-full bg-on-primary/10 dark:bg-dark-surface-container hover:bg-on-primary/20 dark:hover:bg-dark-surface-container-high flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <span
-                  className="material-symbols-outlined text-title-md"
-                  aria-hidden="true"
-                >
-                  mail
-                </span>
-              </button>
-            </div>
+            <form
+              aria-label="Newsletter Subscription"
+              onSubmit={handleNewsletterSubmit}
+              className="flex max-w-xs flex-col gap-gutter-sm pt-gutter-xs"
+            >
+              <h3 className="font-headline text-headline-sm sm:text-headline-md text-on-primary dark:text-dark-on-surface">
+                Stay Updated
+              </h3>
+              <p className="font-body text-body-sm sm:text-body-md text-on-primary/85 dark:text-dark-on-surface-variant">
+                Subscribe to our newsletter for the latest news and updates.
+              </p>
+              <div className="flex w-full flex-col gap-gutter-sm">
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="Enter your email"
+                  aria-label="Email address for newsletter"
+                  required
+                  className="w-full rounded border border-on-primary/30 dark:border-dark-outline-variant bg-on-primary/10 dark:bg-dark-surface-container px-gutter-md py-2.5 font-body text-body-md text-on-primary dark:text-dark-on-surface placeholder:text-on-primary/60 dark:placeholder:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary dark:focus-visible:ring-offset-dark-surface-container-lowest"
+                />
+                <Button type="submit" variant="accent" size="lg" fullWidth>
+                  Subscribe
+                </Button>
+              </div>
+            </form>
           </div>
 
           {/* Platform Links */}
@@ -148,16 +119,6 @@ export function Footer({ onNavigate, onExploreCategory, onNotify }) {
             </h3>
 
             <ul className="flex flex-col gap-gutter-xs font-body text-body-md">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("share-hidden-gem")}
-                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
-                >
-                  Share a Hidden Gem
-                </button>
-              </li>
-
               <li>
                 <button
                   type="button"
