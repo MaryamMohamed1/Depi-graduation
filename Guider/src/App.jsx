@@ -11,6 +11,9 @@ import Error404 from './pages/Error/Error404.jsx'
 import TripDetails from './pages/TripDetails/AllTripDetails.jsx'
 import TripBooking from './pages/TripBooking/AllTripBooking.jsx'
 import AllTrips from './pages/Trips/AllTrips.jsx'
+import AllTourGuides from './pages/TourGuides/AllTourGuides.jsx'
+import AllTourGuideProfile from './pages/TourGuideProfile/AllTourGuideProfile.jsx'
+import AllTourGuideBooking from './pages/TourGuideBooking/AllTourGuideBooking.jsx'
 
 // Only accept in-app paths as a post-login destination.
 function safeReturnPath(from) {
@@ -71,6 +74,7 @@ export default function App() {
     if (destination === 'home') navigate('/home');
     else if (destination === 'explore') navigate('/explore');
     else if (destination === 'trips') navigate('/trips');
+    else if (destination === 'tour-guides') navigate('/tour-guides');
     else if (destination === 'login') navigate('/login');
     else if (destination === 'signup') navigate('/signup');
     else if (destination === 'forgot-password') navigate('/forgot-password');
@@ -136,6 +140,9 @@ export default function App() {
         <Route path="/trips" element={<AllTrips {...tripProps} />} />
         <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
         <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
+        <Route path="/tour-guides" element={<AllTourGuides {...tripProps} />} />
+        <Route path="/tour-guides/:guideId" element={<AllTourGuideProfile {...tripProps} />} />
+        <Route path="/tour-guides/:guideId/book" element={<AllTourGuideBooking {...tripProps} />} />
         {/* any other address goes back home instead of showing a blank page */}
         <Route path="*" element={<Error404 />} />
       </Routes>
