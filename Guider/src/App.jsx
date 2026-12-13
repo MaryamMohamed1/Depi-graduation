@@ -101,7 +101,7 @@ export default function App() {
         <Route path="/signup" element={<Signup {...authProps} />} />
         <Route path="/forgot-password" element={<ForgotPassword {...authProps} />} />
         <Route path="/create-password" element={<CreatePassword />} />
-        <Route path="/contact-support" element={<Contact />} />
+        <Route path="/contact-support" element={<Contact onNavigate={onNavigate} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />} />
         <Route
           path="/explore"
           element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}

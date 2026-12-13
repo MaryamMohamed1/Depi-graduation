@@ -53,40 +53,40 @@ export function ContactForm() {
   };
 
   const inputClass = (hasError) =>
-    `w-full px-3.5 py-2.5 rounded-[8px] border bg-surface text-on-surface font-body text-[14px] placeholder:text-outline focus:outline-none focus:ring-2 transition-colors ${
+    `w-full px-3.5 py-2.5 rounded-[8px] border bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body text-[14px] placeholder:text-outline dark:placeholder:text-dark-outline focus:outline-none focus:ring-2 transition-colors ${
       hasError
-        ? 'border-error focus:border-error focus:ring-error/20'
-        : 'border-outline-variant focus:border-secondary focus:ring-secondary/20'
+        ? 'border-error dark:border-dark-error focus:border-error dark:focus:border-dark-error focus:ring-error/20 dark:focus:ring-dark-error/20'
+        : 'border-outline-variant dark:border-dark-outline-variant focus:border-secondary dark:focus:border-dark-secondary focus:ring-secondary/20 dark:focus:ring-dark-secondary/20'
     }`;
 
   if (step === 'review') {
     return (
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-5 md:p-8 shadow-sm flex flex-col gap-6">
+      <div className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-[16px] p-5 md:p-8 shadow-sm flex flex-col gap-6">
         <div>
-          <h2 className="font-headline text-[20px] md:text-[24px] font-semibold text-on-surface">
+          <h2 className="font-headline text-[20px] md:text-[24px] font-semibold text-on-surface dark:text-dark-on-surface">
             Review Your Message
           </h2>
-          <p className="font-body text-[14px] text-on-surface-variant mt-1">
+          <p className="font-body text-[14px] text-on-surface-variant dark:text-dark-on-surface-variant mt-1">
             Confirm your details below before sending to the Guider team.
           </p>
         </div>
 
-        <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-y border-outline-variant">
+        <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-y border-outline-variant dark:border-dark-outline-variant">
           <div>
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant">Full Name</dt>
-            <dd className="font-body text-[14px] text-on-surface mt-0.5">{name.trim()}</dd>
+            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Full Name</dt>
+            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5">{name.trim()}</dd>
           </div>
           <div>
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant">Email Address</dt>
-            <dd className="font-body text-[14px] text-on-surface mt-0.5">{email.trim()}</dd>
+            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Email Address</dt>
+            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5">{email.trim()}</dd>
           </div>
           <div className="md:col-span-2">
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant">Subject</dt>
-            <dd className="font-body text-[14px] text-on-surface mt-0.5">{subject}</dd>
+            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Subject</dt>
+            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5">{subject}</dd>
           </div>
           <div className="md:col-span-2">
-            <dt className="font-label text-[12px] font-semibold text-on-surface-variant">Message</dt>
-            <dd className="font-body text-[14px] text-on-surface mt-0.5 whitespace-pre-wrap break-words">
+            <dt className="font-label text-[12px] font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">Message</dt>
+            <dd className="font-body text-[14px] text-on-surface dark:text-dark-on-surface mt-0.5 whitespace-pre-wrap break-words">
               {message.trim()}
             </dd>
           </div>
@@ -96,14 +96,14 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setStep('form')}
-            className="px-6 py-2.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low cursor-pointer"
+            className="px-6 py-2.5 rounded-[8px] border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer"
           >
             Edit Information
           </button>
           <button
             type="button"
             onClick={() => setStep('success')}
-            className="px-8 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container cursor-pointer"
+            className="px-8 py-2.5 rounded-[8px] bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container dark:hover:bg-brand-azure cursor-pointer"
           >
             Submit Message
           </button>
@@ -114,27 +114,27 @@ export function ContactForm() {
 
   if (step === 'success') {
     return (
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-[16px] px-6 py-12 text-center flex flex-col items-center gap-6 shadow-sm">
-        <div className="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+      <div className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-[16px] px-6 py-12 text-center flex flex-col items-center gap-6 shadow-sm">
+        <div className="w-16 h-16 rounded-full bg-success-container dark:bg-dark-success-container text-on-success-container dark:text-dark-on-success-container flex items-center justify-center">
           <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
         </div>
         <div className="max-w-md flex flex-col gap-1.5">
-          <h2 className="font-headline text-[24px] md:text-[32px] font-bold text-on-surface">
+          <h2 className="font-headline text-[24px] md:text-[32px] font-bold text-on-surface dark:text-dark-on-surface">
             Your Message Has Been Sent!
           </h2>
-          <p className="font-body text-[15px] md:text-[16px] text-on-surface-variant">
+          <p className="font-body text-[15px] md:text-[16px] text-on-surface-variant dark:text-dark-on-surface-variant">
             Thank you for contacting Guider. We&apos;ve received your message and our team will get back to you as soon as possible.
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <NavLink
-            className="px-6 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container cursor-pointer"
+            className="px-6 py-2.5 rounded-[8px] bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container dark:hover:bg-brand-azure cursor-pointer"
             to="/"
           >
             Back to Home
           </NavLink>
           <NavLink
-            className="px-6 py-2.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low cursor-pointer"
+            className="px-6 py-2.5 rounded-[8px] border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer"
             to="/faqs"
           >
             Browse FAQs
@@ -148,21 +148,21 @@ export function ContactForm() {
     <form
       noValidate
       onSubmit={handleReview}
-      className="bg-surface-container-lowest border border-outline-variant rounded-[16px] p-4 md:p-8 shadow-sm flex flex-col gap-4 md:gap-6"
+      className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-[16px] p-4 md:p-8 shadow-sm flex flex-col gap-4 md:gap-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 md:pb-4 border-b border-outline-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 md:pb-4 border-b border-outline-variant dark:border-dark-outline-variant">
         <div>
-          <h2 className="font-headline text-[16px] md:text-[24px] font-semibold text-on-surface">
+          <h2 className="font-headline text-[16px] md:text-[24px] font-semibold text-on-surface dark:text-dark-on-surface">
             Send Us a Message
           </h2>
-          <p className="hidden md:block font-body text-[14px] text-on-surface-variant mt-0.5">
+          <p className="hidden md:block font-body text-[14px] text-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
             No account required. Fields marked with * are required.
           </p>
         </div>
         <button
           type="button"
           onClick={handlePrefill}
-          className="font-label text-[12px] font-semibold text-secondary hover:text-primary cursor-pointer whitespace-nowrap"
+          className="font-label text-[12px] font-semibold text-secondary dark:text-dark-secondary hover:text-primary dark:hover:text-brand-sky cursor-pointer whitespace-nowrap"
         >
           Prefill as Logged-in User
         </button>
@@ -170,8 +170,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="cu-name" className="font-label text-[12px] font-semibold text-on-surface">
-            Full Name <span className="text-error">*</span>
+          <label htmlFor="cu-name" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
+            Full Name <span className="text-error dark:text-dark-error">*</span>
           </label>
           <input
             id="cu-name"
@@ -185,7 +185,7 @@ export function ContactForm() {
             className={inputClass(errors.name)}
           />
           {errors.name && (
-            <p className="flex items-center gap-1 text-[12px] text-error">
+            <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.name}</span>
             </p>
@@ -193,8 +193,8 @@ export function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="cu-email" className="font-label text-[12px] font-semibold text-on-surface">
-            Email Address <span className="text-error">*</span>
+          <label htmlFor="cu-email" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
+            Email Address <span className="text-error dark:text-dark-error">*</span>
           </label>
           <input
             id="cu-email"
@@ -208,7 +208,7 @@ export function ContactForm() {
             className={inputClass(errors.email)}
           />
           {errors.email && (
-            <p className="flex items-center gap-1 text-[12px] text-error">
+            <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.email}</span>
             </p>
@@ -217,8 +217,8 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="cu-subject" className="font-label text-[12px] font-semibold text-on-surface">
-          Subject <span className="text-error">*</span>
+        <label htmlFor="cu-subject" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
+          Subject <span className="text-error dark:text-dark-error">*</span>
         </label>
         <select
           id="cu-subject"
@@ -237,7 +237,7 @@ export function ContactForm() {
           ))}
         </select>
         {errors.subject && (
-          <p className="flex items-center gap-1 text-[12px] text-error">
+          <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.subject}</span>
           </p>
@@ -245,8 +245,8 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="cu-message" className="font-label text-[12px] font-semibold text-on-surface">
-          Message <span className="text-error">*</span>
+        <label htmlFor="cu-message" className="font-label text-[12px] font-semibold text-on-surface dark:text-dark-on-surface">
+          Message <span className="text-error dark:text-dark-error">*</span>
         </label>
         <textarea
           id="cu-message"
@@ -260,7 +260,7 @@ export function ContactForm() {
           className={`${inputClass(errors.message)} resize-y`}
         />
         {errors.message && (
-          <p className="flex items-center gap-1 text-[12px] text-error">
+          <p className="flex items-center gap-1 text-[12px] text-error dark:text-dark-error">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.message}</span>
           </p>
@@ -270,7 +270,7 @@ export function ContactForm() {
       <div className="flex justify-end pt-1">
         <button
           type="submit"
-          className="w-full md:w-auto px-8 py-3 rounded-[8px] bg-primary text-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container transition-colors cursor-pointer"
+          className="w-full md:w-auto px-8 py-3 rounded-[8px] bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container dark:hover:bg-brand-azure transition-colors cursor-pointer"
         >
           <span className="hidden md:inline">Review Message</span>
           <span className="md:hidden">Review &amp; Submit</span>
