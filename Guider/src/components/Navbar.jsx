@@ -1,4 +1,3 @@
-
 import { Button } from './ui/Button';
 import { Compass, LogIn } from 'lucide-react';
 import Logo from './ui/Logo';
@@ -71,6 +70,9 @@ export function Navbar({
 
     return false;
   };
+
+  // Pages can pass their own handler. Otherwise the button opens the account page.
+  const openAccount = onAccountClick ?? (() => onNavigate('account'));
 
   return (
     <header className="sticky top-0 z-30 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
@@ -172,7 +174,7 @@ export function Navbar({
               id="account-btn"
               variant="outline"
               size="md"
-              onClick={onAccountClick}
+              onClick={openAccount}
             >
               <span
                 className="material-symbols-outlined text-headline-sm text-secondary dark:text-dark-secondary"

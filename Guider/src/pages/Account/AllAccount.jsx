@@ -1,0 +1,144 @@
+import { useEffect, useState } from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
+import { Navbar } from '../../components/Navbar';
+import {
+  DESTINATIONS,
+  DEFAULT_USER,
+  INITIAL_BOOKING_REQUESTS,
+  INITIAL_SAVED_AI_TRIPS,
+  INITIAL_CONTRIBUTIONS,
+} from '../../data/guiderData';
+import { AccountSidebar } from './AccountSidebar';
+import { AccountOverviewSection } from './AccountOverviewSection';
+import { AccountTripsSection } from './AccountTripsSection';
+import { AccountWishlistSection } from './AccountWishlistSection';
+import { AccountRequestsSection } from './AccountRequestsSection';
+import { AccountContributionsSection } from './AccountContributionsSection';
+import { AccountProfileSection } from './AccountProfileSection';
+import { AccountSettingsSection } from './AccountSettingsSection';
+
+// Saved guides are not stored in app state yet, so the list starts empty.
+const SAVED_GUIDES = [];
+
+export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, onToggleWishlist, onLogout, onNotify }) {
+  const location = useLocation();
+  const [section, setSection] = useState('overview');
+  const [toast, setToast] = useState('');
+  const [profile, setProfile] = useState(() => ({
+    name: user?.name ?? DEFAULT_USER.name,
+    email: user?.email ?? DEFAULT_USER.email,
+    phone: DEFAULT_USER.phone,
+    city: DEFAULT_USER.city,
+  }));
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const t = setTimeout(() => setToast(''), 2600);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  // All hooks are above this point. Guests go to login and come back here.
+  if (!user) {
+    return <Navigate to="/login" replace state={{ from: location.pathname, label: 'My account' }} />;
+  }
+
+  const notify = (msg) => setToast(msg);
+  const navbar = (
+    <Navbar activePage="account" onNavigate={onNavigate} onOpenAuth={onNavigate} isLoggedIn user={user} theme={theme} onThemeChange={onThemeChange} />
+  );
+
+  const savedDestinations = DESTINATIONS.filter((d) => wishlist.has(d.id));
+  const aiTrips = INITIAL_SAVED_AI_TRIPS;
+  const upcomingTrips = INITIAL_BOOKING_REQUESTS.filter((b) => b.type === 'trip' && b.status === 'Accepted');
+  const pending = INITIAL_BOOKING_REQUESTS.filter((b) => b.status === 'Pending');
+  const firstName = user.name.split(' ')[0];
+
+  const counts = {
+    trips: aiTrips.length + upcomingTrips.length,
+    wishlist: savedDestinations.length + SAVED_GUIDES.length,
+    pending: pending.length,
+    contributions: INITIAL_CONTRIBUTIONS.length,
+  };
+
+  const saveProfile = (form) => {
+    // Profile edits are only kept in this form for now. There is no account endpoint yet.
+    setProfile(form);
+    notify("Profile changes aren't saved yet. Saving needs the account backend.");
+  };
+
+  return (
+    <>
+      {navbar}
+
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl flex flex-col lg:flex-row gap-gutter-lg lg:gap-gutter-xl">
+        <AccountSidebar
+          user={user}
+          active={section}
+          onSelect={setSection}
+          onLogout={onLogout}
+        />
+
+        <div className="flex-1 min-w-0">
+          {section === 'overview' && (
+            <AccountOverviewSection
+              firstName={firstName}
+              counts={counts}
+              recent={INITIAL_BOOKING_REQUESTS.slice(0, 2)}
+              onJump={setSection}
+              onViewRequest={() => setSection('requests')}
+            />
+          )}
+          {section === 'trips' && (
+            <AccountTripsSection
+              aiTrips={aiTrips}
+              upcomingTrips={upcomingTrips}
+              onViewTrip={(b) => onNavigate('trips')}
+              onEditAi={() => notify('Editing saved AI trips is coming soon')}
+              onViewAi={() => notify('Saved AI trip view is coming soon')}
+            />
+          )}
+          {section === 'wishlist' && (
+            <AccountWishlistSection
+              destinations={savedDestinations}
+              guides={SAVED_GUIDES}
+              onViewDestination={() => onNavigate('explore')}
+              onRemoveDestination={(d) => {
+                onToggleWishlist(d);
+                notify('Removed from Wishlist');
+              }}
+              onViewGuide={(g) => onNavigate('tour-guides')}
+              onBrowseGuides={() => onNavigate('tour-guides')}
+            />
+          )}
+          {section === 'requests' && (
+            <AccountRequestsSection
+              requests={INITIAL_BOOKING_REQUESTS}
+              onViewDetails={() => notify('Booking request details are coming soon')}
+            />
+          )}
+          {section === 'contributions' && (
+            <AccountContributionsSection
+              contributions={INITIAL_CONTRIBUTIONS}
+              onShareGem={() => notify('Hidden gem submissions are coming soon')}
+              onViewPlace={() => notify('Place page is coming soon')}
+            />
+          )}
+          {section === 'profile' && (
+            <AccountProfileSection initial={profile} onSave={saveProfile} />
+          )}
+          {section === 'settings' && (
+            <AccountSettingsSection onChangePassword={() => notify('Password changes are coming soon')} />
+          )}
+        </div>
+      </main>
+
+      {toast && (
+        <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-50 rounded-md border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface shadow-lg px-4 py-3 font-body text-body-md">
+          {toast}
+        </div>
+      )}
+    </>
+  );
+}
+
+export default AllAccount;

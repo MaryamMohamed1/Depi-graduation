@@ -11,6 +11,7 @@ import Footer from '../../components/Footer';
 const ITEMS_PER_PAGE = 9;
 
 export function AllExplore({
+  user,
   wishlist,
   onToggleWishlist,
   onSelectDestination,
@@ -98,6 +99,8 @@ export function AllExplore({
         activePage="explore"
         onNavigate={onNavigate}
         onOpenAuth={onNavigate}
+        isLoggedIn={Boolean(user)}
+        user={user}
         theme={theme}
         onThemeChange={onThemeChange}
       />

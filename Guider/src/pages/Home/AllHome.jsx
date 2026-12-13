@@ -6,6 +6,7 @@ import { HiddenGemsCalloutSection } from './HiddenGemsCalloutSection';
 import {Navbar} from '../../components/Navbar';
 import Footer from '../../components/Footer';
 export function AllHome({
+  user,
   wishlist,
   currency = 'USD',
   onNavigate,
@@ -25,6 +26,8 @@ export function AllHome({
         activePage="home"
         onNavigate={onNavigate}
         onOpenAuth={onNavigate}
+        isLoggedIn={Boolean(user)}
+        user={user}
         theme={theme}
         onThemeChange={onThemeChange}
       />

@@ -16,6 +16,7 @@ import AllTourGuideProfile from './pages/TourGuideProfile/AllTourGuideProfile.js
 import AllTourGuideBooking from './pages/TourGuideBooking/AllTourGuideBooking.jsx'
 import AllFAQs from './pages/FAQs/AllFAQs.jsx'
 import AllAbout from './pages/About/AllAbout.jsx'
+import AllAccount from './pages/Account/AllAccount.jsx'
 
 // Only accept in-app paths as a post-login destination.
 function safeReturnPath(from) {
@@ -80,6 +81,7 @@ export default function App() {
     'tour-guides': '/tour-guides',
     faqs: '/faqs',
     about: '/about',
+    account: '/account',
     contact: '/contact-support',
     login: '/login',
     signup: '/signup',
@@ -101,6 +103,11 @@ export default function App() {
     },
     onSwitchMode: (mode) => navigate(mode === 'login' ? '/login' : mode === 'signup' ? '/signup' : '/forgot-password'),
     onCancel: () => navigate('/home'),
+  };
+
+  const onLogout = () => {
+    setUser(null);
+    navigate('/login');
   };
 
   const tripProps = {
@@ -133,11 +140,11 @@ export default function App() {
       <Routes>
         <Route
           path="/"
-          element={<Home wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={() => navigate('/explore')} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={() => navigate('/explore')} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route
           path="/home"
-          element={<Home wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={() => navigate('/explore')} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={() => navigate('/explore')} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route path="/login" element={<Login {...authProps} />} />
         <Route path="/signup" element={<Signup {...authProps} />} />
@@ -146,13 +153,14 @@ export default function App() {
         <Route path="/contact-support" element={<Contact {...tripProps} />} />
         <Route
           path="/explore"
-          element={<Explore wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Explore user={user} wishlist={wishlist} onNavigate={onNavigate} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route path="/trips" element={<AllTrips {...tripProps} />} />
         <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
         <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
         <Route path="/faqs" element={<AllFAQs {...tripProps} />} />
         <Route path="/about" element={<AllAbout {...tripProps} />} />
+        <Route path="/account" element={<AllAccount {...tripProps} wishlist={wishlist} onToggleWishlist={onToggleWishlist} onLogout={onLogout} />} />
         <Route path="/tour-guides" element={<AllTourGuides {...tripProps} />} />
         <Route path="/tour-guides/:guideId" element={<AllTourGuideProfile {...tripProps} />} />
         <Route path="/tour-guides/:guideId/book" element={<AllTourGuideBooking {...tripProps} />} />
