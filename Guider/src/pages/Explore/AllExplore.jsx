@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DESTINATIONS } from '../../data/guiderData';
 import { ExploreCategoriesSection } from './ExploreCategoriesSection';
 import { ExploreHeroSection } from './ExploreHeroSection';
@@ -22,11 +23,22 @@ export function AllExplore({
   initialCategory = 'All',
   initialSearch = '',
 }) {
-  const [search, setSearch] = useState(initialSearch);
+  const [searchParams] = useSearchParams();
+  const urlCategory = searchParams.get('category') || initialCategory;
+  const urlSearch = searchParams.get('q') ?? initialSearch;
+
+  const [search, setSearch] = useState(urlSearch);
   const [city, setCity] = useState('All');
-  const [category, setCategory] = useState(initialCategory);
+  const [category, setCategory] = useState(urlCategory);
   const [sort, setSort] = useState('popular');
   const [page, setPage] = useState(1);
+
+  // follow the URL if it changes while Explore is already open
+  useEffect(() => {
+    setCategory(urlCategory);
+    setSearch(urlSearch);
+    setPage(1);
+  }, [urlCategory, urlSearch]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -110,6 +110,12 @@ export default function App() {
     navigate('/login');
   };
 
+  // Home hands the chosen category / search text to Explore through the URL
+  const exploreCategory = (category) =>
+    navigate(category && category !== 'All' ? `/explore?${new URLSearchParams({ category })}` : '/explore');
+  const exploreSearch = (q) =>
+    navigate(q ? `/explore?${new URLSearchParams({ q })}` : '/explore');
+
   const tripProps = {
     user,
     onNavigate,
@@ -140,11 +146,11 @@ export default function App() {
       <Routes>
         <Route
           path="/"
-          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={() => navigate('/explore')} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={exploreCategory} onExploreSearch={exploreSearch} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route
           path="/home"
-          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={() => navigate('/explore')} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={exploreCategory} onExploreSearch={exploreSearch} onToggleWishlist={onToggleWishlist} onSelectDestination={() => navigate('/explore')} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route path="/login" element={<Login {...authProps} />} />
         <Route path="/signup" element={<Signup {...authProps} />} />
