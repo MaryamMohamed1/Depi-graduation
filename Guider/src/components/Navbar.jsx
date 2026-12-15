@@ -65,6 +65,10 @@ export function Navbar({
       return true;
     }
 
+    if (itemId === "ai-planner" && ["ai-planner", "itinerary", "plan-booking"].includes(activePage)) {
+      return true;
+    }
+
     return false;
   };
 

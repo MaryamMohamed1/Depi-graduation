@@ -1,0 +1,204 @@
+/* AI planner screens: a scoped theme layer.
+   The planner components use their own class names (card, btn-primary, text-ink...).
+   This file maps those names onto the tokens in src/index.css so the screens
+   inherit the team palette in light and dark mode. Everything is scoped to
+   .guider-planner so no other page is affected. */
+
+.guider-planner {
+  /* surfaces */
+  --p-page: var(--color-surface);
+  --p-card: var(--color-surface-container-lowest);
+  --p-surface-low: var(--color-surface-container-low);
+  --p-muted: var(--color-surface-container);
+  --p-muted2: var(--color-surface-container-high);
+  --p-outline: var(--color-outline-variant);
+  /* text */
+  --p-ink: var(--color-on-surface);
+  --p-ink-soft: var(--color-on-surface-variant);
+  --p-ink-muted: var(--color-on-surface-variant);
+  --p-heading: var(--color-primary);
+  /* brand: a filled block and a text colour are not the same thing in dark mode */
+  --p-brand: var(--color-primary);
+  --p-on-brand: var(--color-on-primary);
+  --p-brand-ink: var(--color-primary);
+  --p-teal-bg: var(--color-secondary);
+  --p-teal-ink: var(--color-secondary);
+  --p-gold: var(--color-accent);
+  --p-on-gold: var(--color-on-accent);
+  --p-gold-container: var(--color-accent-container);
+  --p-on-gold-container: var(--color-on-accent-container);
+  --p-danger: var(--color-error);
+  --p-success: var(--color-success);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .guider-planner {
+  --p-page: var(--color-dark-surface);
+  --p-card: var(--color-dark-surface-container-lowest);
+  --p-surface-low: var(--color-dark-surface-container-low);
+  --p-muted: var(--color-dark-surface-container);
+  --p-muted2: var(--color-dark-surface-container-high);
+  --p-outline: var(--color-dark-outline-variant);
+  --p-ink: var(--color-dark-on-surface);
+  --p-ink-soft: var(--color-dark-on-surface-variant);
+  --p-ink-muted: var(--color-dark-on-surface-variant);
+  --p-heading: var(--color-dark-on-surface);
+  /* #18334E behind #D6E8FF text, the same pair their own dark buttons use */
+  --p-brand: var(--color-dark-primary-container);
+  --p-on-brand: var(--color-dark-on-primary-container);
+  --p-brand-ink: var(--color-dark-primary);
+  --p-teal-bg: var(--color-dark-secondary-container);
+  --p-teal-ink: var(--color-dark-secondary);
+  --p-gold: var(--color-dark-accent);
+  --p-on-gold: var(--color-dark-on-accent);
+  --p-gold-container: var(--color-dark-accent-container);
+  --p-on-gold-container: var(--color-dark-on-accent-container);
+  --p-danger: var(--color-dark-error);
+  --p-success: var(--color-dark-success);
+}
+
+/* ---- surfaces ----
+   bg-primary, bg-brand-sky and the other base colours are left to the team
+   theme: their Button and badges already carry their own dark: variants, and
+   overriding the utility would beat those and flatten the pair. */
+.guider-planner .bg-card { background-color: var(--p-card); }
+.guider-planner .bg-surface { background-color: var(--p-page); }
+.guider-planner .bg-surface-low { background-color: var(--p-surface-low); }
+.guider-planner .bg-muted { background-color: var(--p-muted); }
+.guider-planner .bg-muted2 { background-color: var(--p-muted2); }
+.guider-planner .bg-primary-container { background-color: var(--p-brand); }
+.guider-planner .bg-secondary-container { background-color: var(--p-surface-low); }
+.guider-planner .bg-teal { background-color: var(--p-teal-bg); }
+.guider-planner .bg-gold { background-color: var(--p-gold); }
+.guider-planner .bg-gold-container { background-color: var(--p-gold-container); }
+
+/* ---- text ---- */
+.guider-planner .text-ink { color: var(--p-ink); }
+.guider-planner .text-ink-soft { color: var(--p-ink-soft); }
+.guider-planner .text-ink-muted { color: var(--p-ink-muted); }
+.guider-planner .text-primary-ink { color: var(--p-heading); }
+.guider-planner .text-primary { color: var(--p-brand-ink); }
+.guider-planner .text-primary-foreground { color: var(--p-on-brand); }
+.guider-planner .text-on-primary-container { color: var(--p-on-brand); }
+.guider-planner .text-on-secondary-container { color: var(--p-ink); }
+.guider-planner .text-teal { color: var(--p-teal-ink); }
+.guider-planner .text-gold { color: var(--p-gold); }
+.guider-planner .text-on-gold { color: var(--p-on-gold); }
+.guider-planner .text-on-gold-container { color: var(--p-on-gold-container); }
+.guider-planner .text-danger { color: var(--p-danger); }
+
+/* ---- lines ---- */
+.guider-planner .border-outline { border-color: var(--p-outline); }
+.guider-planner .border-primary { border-color: var(--p-brand-ink); }
+.guider-planner .border-gold { border-color: var(--p-gold); }
+
+/* ---- hover states ---- */
+.guider-planner .hover\:bg-muted:hover { background-color: var(--p-muted); }
+.guider-planner .hover\:bg-surface-low:hover { background-color: var(--p-surface-low); }
+.guider-planner .hover\:bg-primary-ink:hover { background-color: var(--p-brand); }
+.guider-planner .hover\:bg-primary-container:hover { background-color: var(--p-surface-low); }
+.guider-planner .hover\:border-primary:hover { border-color: var(--p-brand-ink); }
+.guider-planner .hover\:text-danger:hover { color: var(--p-danger); }
+
+/* ---- building blocks the planner shares ---- */
+.guider-planner .container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) { .guider-planner .container-page { padding-inline: 2.5rem; } }
+@media (min-width: 1024px) { .guider-planner .container-page { padding-inline: 4rem; } }
+
+.guider-planner .card {
+  border: 1px solid var(--p-outline);
+  background-color: var(--p-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.guider-planner .btn-primary,
+.guider-planner .btn-secondary,
+.guider-planner .btn-outline,
+.guider-planner .btn-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+.guider-planner .btn-primary {
+  background-color: var(--p-brand);
+  color: var(--p-on-brand);
+  padding: 0.75rem 1.5rem;
+}
+.guider-planner .btn-primary:hover { opacity: 0.9; }
+.guider-planner .btn-secondary {
+  background-color: var(--p-teal-bg);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+}
+.guider-planner .btn-secondary:hover { opacity: 0.9; }
+.guider-planner .btn-outline {
+  border: 1px solid var(--p-outline);
+  background-color: var(--p-card);
+  color: var(--p-brand-ink);
+  padding: 0.5rem 1rem;
+}
+.guider-planner .btn-outline:hover { background-color: var(--p-surface-low); }
+.guider-planner .btn-soft {
+  background-color: var(--p-muted);
+  color: var(--p-ink);
+  padding: 0.5rem 1rem;
+}
+.guider-planner .btn-soft:hover { background-color: var(--p-muted2); }
+
+.guider-planner .input {
+  width: 100%;
+  border: 1px solid var(--p-outline);
+  background-color: var(--p-card);
+  color: var(--p-ink);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+.guider-planner .input::placeholder { color: var(--p-ink-muted); }
+.guider-planner .input:focus { border-color: var(--p-brand-ink); }
+
+.guider-planner .eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.guider-planner .msym {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+.guider-planner .msym-fill { font-variation-settings: 'FILL' 1; }
+
+/* The site-wide header and footer are outside the planner scope, but keep these
+   guards so the scoped layer can never repaint them if the scope is ever widened. */
+.guider-planner #footer { background-color: var(--color-primary) !important; }
+.dark .guider-planner #footer { background-color: var(--color-dark-surface-container-lowest) !important; }
+.guider-planner header .text-primary, .guider-planner footer .text-primary { color: var(--color-primary); }
+.dark .guider-planner header .text-primary, .dark .guider-planner footer .text-primary { color: var(--color-brand-sky); }
+.guider-planner header .border-primary, .guider-planner footer .border-primary { border-color: var(--color-primary); }
+.dark .guider-planner header .border-primary, .dark .guider-planner footer .border-primary { border-color: var(--color-brand-sky); }

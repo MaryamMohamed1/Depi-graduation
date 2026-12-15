@@ -19,12 +19,34 @@ import AllAbout from './pages/About/AllAbout.jsx'
 import AllAccount from './pages/Account/AllAccount.jsx'
 import AllDestinationDetails from './pages/DestinationDetails/AllDestinationDetails.jsx'
 import AllShareHiddenGem from './pages/ShareHiddenGem/AllShareHiddenGem.jsx'
-import { INITIAL_CONTRIBUTIONS } from './data/guiderData.js'
+import AllPlanner from './pages/Planner/AllPlanner.jsx'
+import AllItinerary from './pages/Planner/AllItinerary.jsx'
+import AllPlanBooking from './pages/Planner/AllPlanBooking.jsx'
+import { INITIAL_CONTRIBUTIONS, INITIAL_BOOKING_REQUESTS } from './data/guiderData.js'
 import { WishlistSignInDialog } from './components/WishlistSignInDialog.jsx'
 
 const CONTRIBUTIONS_STORAGE_KEY = 'guider-contributions';
 const PROFILE_STORAGE_KEY = 'guider-profile';
 const INITIAL_CONTRIBUTION_IDS = new Set(INITIAL_CONTRIBUTIONS.map(({ id }) => id));
+const REQUESTS_STORAGE_KEY = 'guider-booking-requests';
+
+// Booking requests made in this browser, on top of the sample ones.
+function loadRequests() {
+  try {
+    const stored = localStorage.getItem(REQUESTS_STORAGE_KEY);
+    if (!stored) return INITIAL_BOOKING_REQUESTS;
+    const saved = JSON.parse(stored);
+    if (!Array.isArray(saved)) throw new Error('Saved requests must be an array.');
+    const sampleIds = new Set(INITIAL_BOOKING_REQUESTS.map(({ id }) => id));
+    return [
+      ...saved.filter((request) => request && typeof request.id === 'string' && !sampleIds.has(request.id)),
+      ...INITIAL_BOOKING_REQUESTS,
+    ];
+  } catch (error) {
+    console.error('Unable to load the saved booking requests from local storage.', error);
+    return INITIAL_BOOKING_REQUESTS;
+  }
+}
 
 function loadSavedProfile(email) {
   try {
@@ -91,6 +113,7 @@ export default function App() {
   const [wishlist, setWishlist] = useState(() => new Set());
   const [pendingWishlistDestination, setPendingWishlistDestination] = useState(null);
   const [contributions, setContributions] = useState(loadContributions);
+  const [requests, setRequests] = useState(loadRequests);
   const [notification, setNotification] = useState('');
   const [theme, setTheme] = useState(() => {
     try {
@@ -167,6 +190,7 @@ export default function App() {
     'share-hidden-gem': '/share-hidden-gem',
     trips: '/trips',
     'tour-guides': '/tour-guides',
+    'ai-planner': '/planner',
     faqs: '/faqs',
     about: '/about',
     account: '/account',
@@ -278,12 +302,30 @@ export default function App() {
     navigate('/login');
   };
 
+  // A booking request made from the AI planner, kept next to the sample ones.
+  const onSubmitRequest = (request) => {
+    setRequests((current) => {
+      const next = [request, ...current];
+      const sampleIds = new Set(INITIAL_BOOKING_REQUESTS.map(({ id }) => id));
+      try {
+        localStorage.setItem(
+          REQUESTS_STORAGE_KEY,
+          JSON.stringify(next.filter(({ id }) => !sampleIds.has(id)))
+        );
+      } catch (error) {
+        console.error('Unable to save the booking request.', error);
+      }
+      return next;
+    });
+  };
+
   const tripProps = {
     user,
     onNavigate,
     onNotify: setNotification,
     theme,
     onThemeChange: setTheme,
+    onSubmitRequest,
   };
 
   return (
@@ -369,9 +411,24 @@ export default function App() {
         <Route path="/trips" element={<AllTrips {...tripProps} />} />
         <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
         <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
+        {/* AI trip planner: the plan is generated, then booked as a request */}
+        {/* The planner is open to guests: they can answer the questions and see
+            the plan. Only turning it into a booking request needs an account. */}
+        <Route path="/planner" element={<AllPlanner {...tripProps} />} />
+        <Route path="/planner/itinerary" element={<AllItinerary {...tripProps} />} />
+        <Route
+          path="/planner/book"
+          element={
+            user ? (
+              <AllPlanBooking {...tripProps} />
+            ) : (
+              <Navigate to="/login" replace state={{ from: '/planner/book', label: 'Booking your AI itinerary' }} />
+            )
+          }
+        />
         <Route path="/faqs" element={<AllFAQs {...tripProps} />} />
         <Route path="/about" element={<AllAbout {...tripProps} />} />
-        <Route path="/account" element={<AllAccount {...tripProps} wishlist={wishlist} contributions={contributions} onToggleWishlist={onToggleWishlist} onProfileSave={onSaveProfile} onLogout={onLogout} />} />
+        <Route path="/account" element={<AllAccount {...tripProps} requests={requests} wishlist={wishlist} contributions={contributions} onToggleWishlist={onToggleWishlist} onProfileSave={onSaveProfile} onLogout={onLogout} />} />
         <Route path="/tour-guides" element={<AllTourGuides {...tripProps} />} />
         <Route path="/tour-guides/:guideId" element={<AllTourGuideProfile {...tripProps} />} />
         <Route path="/tour-guides/:guideId/book" element={<AllTourGuideBooking {...tripProps} />} />

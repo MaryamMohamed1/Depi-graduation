@@ -20,7 +20,7 @@ import { AccountSettingsSection } from './AccountSettingsSection';
 // Saved guides are not stored in app state yet, so the list starts empty.
 const SAVED_GUIDES = [];
 
-export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = INITIAL_CONTRIBUTIONS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
+export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = INITIAL_CONTRIBUTIONS, requests = INITIAL_BOOKING_REQUESTS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
   const location = useLocation();
   const [section, setSection] = useState(() =>
     location.state?.section === 'contributions' ? 'contributions' : 'overview'
@@ -51,8 +51,8 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
 
   const savedDestinations = DESTINATIONS.filter((d) => wishlist.has(d.id));
   const aiTrips = INITIAL_SAVED_AI_TRIPS;
-  const upcomingTrips = INITIAL_BOOKING_REQUESTS.filter((b) => b.type === 'trip' && b.status === 'Accepted');
-  const pending = INITIAL_BOOKING_REQUESTS.filter((b) => b.status === 'Pending');
+  const upcomingTrips = requests.filter((b) => b.type === 'trip' && b.status === 'Accepted');
+  const pending = requests.filter((b) => b.status === 'Pending');
   const firstName = user.name.split(' ')[0];
 
   const counts = {
@@ -102,7 +102,7 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
             <AccountOverviewSection
               firstName={firstName}
               counts={counts}
-              recent={INITIAL_BOOKING_REQUESTS.slice(0, 2)}
+              recent={requests.slice(0, 2)}
               onJump={setSection}
               onViewRequest={() => setSection('requests')}
             />
@@ -131,7 +131,7 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
           )}
           {section === 'requests' && (
             <AccountRequestsSection
-              requests={INITIAL_BOOKING_REQUESTS}
+              requests={requests}
               onViewDetails={() => notify('Booking request details are coming soon')}
             />
           )}
