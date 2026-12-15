@@ -129,17 +129,17 @@ export function Navbar({
               variant="outline"
               size="md"
               onClick={openAccount}
-              className="hidden sm:inline-flex"
+              className="hidden! h-9 sm:inline-flex! py-0!"
             >
               <span
-                className="material-symbols-outlined text-headline-sm text-secondary dark:text-dark-secondary"
+                className="material-symbols-outlined text-title-md text-secondary dark:text-dark-secondary"
                 aria-hidden="true"
               >
                 account_circle
               </span>
 
               <span id="account-label" className="whitespace-nowrap">
-                {firstName} • My Account
+                {firstName}
                 {wishlistCount > 0 ? ` (${wishlistCount})` : ""}
               </span>
             </Button>

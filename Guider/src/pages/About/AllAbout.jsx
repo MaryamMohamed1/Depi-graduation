@@ -20,7 +20,7 @@ export function AllAbout({ user, onNavigate, onNotify, theme, onThemeChange }) {
       <main className="flex-1 flex flex-col gap-gutter-lg">
         <AboutHeroSection />
         <AboutFeaturesSection />
-        <AboutContributeSection onNotify={onNotify} />
+        <AboutContributeSection onNavigate={onNavigate} />
       </main>
 
       <Footer onNavigate={onNavigate} onExploreCategory={() => onNavigate('explore')} onNotify={onNotify} />

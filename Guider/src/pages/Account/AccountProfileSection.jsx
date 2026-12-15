@@ -21,11 +21,11 @@ export function AccountProfileSection({ initial, onSave }) {
       <form onSubmit={submit} className={`${PANEL} p-gutter-md lg:p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-md max-w-3xl`}>
         <div className="flex flex-col gap-1 md:col-span-2">
           <label htmlFor="pf-name" className={LABEL}>Full Name</label>
-          <input id="pf-name" type="text" value={form.name} onChange={set('name')} className={INPUT} />
+          <input id="pf-name" type="text" value={form.name} onChange={set('name')} className={INPUT} required />
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="pf-email" className={LABEL}>Email Address</label>
-          <input id="pf-email" type="email" value={form.email} onChange={set('email')} className={INPUT} />
+          <input id="pf-email" type="email" value={form.email} onChange={set('email')} className={INPUT} required />
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="pf-phone" className={LABEL}>Phone Number</label>

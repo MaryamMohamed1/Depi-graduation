@@ -20,9 +20,11 @@ import { AccountSettingsSection } from './AccountSettingsSection';
 // Saved guides are not stored in app state yet, so the list starts empty.
 const SAVED_GUIDES = [];
 
-export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, onToggleWishlist, onLogout, onNotify }) {
+export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = INITIAL_CONTRIBUTIONS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
   const location = useLocation();
-  const [section, setSection] = useState('overview');
+  const [section, setSection] = useState(() =>
+    location.state?.section === 'contributions' ? 'contributions' : 'overview'
+  );
   const [toast, setToast] = useState('');
   const [profile, setProfile] = useState(() => ({
     name: user?.name ?? DEFAULT_USER.name,
@@ -57,13 +59,30 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, o
     trips: aiTrips.length + upcomingTrips.length,
     wishlist: savedDestinations.length + SAVED_GUIDES.length,
     pending: pending.length,
-    contributions: INITIAL_CONTRIBUTIONS.length,
+    contributions: contributions.length,
   };
 
   const saveProfile = (form) => {
-    // Profile edits are only kept in this form for now. There is no account endpoint yet.
-    setProfile(form);
-    notify("Profile changes aren't saved yet. Saving needs the account backend.");
+    const updatedProfile = {
+      ...form,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      city: form.city.trim(),
+    };
+
+    if (!updatedProfile.name || !updatedProfile.email) {
+      notify('Name and email are required.');
+      return;
+    }
+
+    if (!onProfileSave(updatedProfile)) {
+      notify('Your profile could not be saved. Check your browser storage and try again.');
+      return;
+    }
+
+    setProfile(updatedProfile);
+    notify('Profile changes saved on this device.');
   };
 
   return (
@@ -118,8 +137,8 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, o
           )}
           {section === 'contributions' && (
             <AccountContributionsSection
-              contributions={INITIAL_CONTRIBUTIONS}
-              onShareGem={() => notify('Hidden gem submissions are coming soon')}
+              contributions={contributions}
+              onShareGem={() => onNavigate('share-hidden-gem')}
               onViewPlace={() => notify('Place page is coming soon')}
             />
           )}

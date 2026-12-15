@@ -148,15 +148,7 @@ export function Footer({ onNavigate, onExploreCategory, onNotify }) {
                 </button>
               </li>
 
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("account")}
-                  className="text-on-primary/85 dark:text-dark-on-surface-variant hover:text-accent dark:hover:text-brand-sky transition-colors cursor-pointer"
-                >
-                  My Account
-                </button>
-              </li>
+
             </ul>
           </div>
         </div>
