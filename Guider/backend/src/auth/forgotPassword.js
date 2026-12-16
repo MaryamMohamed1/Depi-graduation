@@ -3,10 +3,11 @@ import { getRandomToken, hash, sendEmail } from "./helpers.js";
 import bcrypt from "bcryptjs";
 
 export async function forgotPassword(req, res) {
-  const { email } = req.body;
+  const email = String(req.body.email || "").trim().toLowerCase();
+  if (!email) return res.status(400).json({ message: "Email is required." });
 
   const user = await User.findOne({
-    email: email.toLowerCase(),
+    email,
   });
 
   if (user) {
@@ -63,10 +64,19 @@ export async function forgotPassword(req, res) {
         "If an account with that email exists, a password reset link has been sent.",
     });
   }
+
+  return res.status(200).json({
+    message:
+      "If an account with that email exists, a password reset link has been sent.",
+  });
 }
 
 export async function resetPassword(req, res) {
-  const { token, newPassword } = req.body;
+  const token = String(req.body.token || "");
+  const newPassword = String(req.body.newPassword || "");
+  if (!token || newPassword.length < 8) {
+    return res.status(400).json({ message: "A valid token and an 8-character password are required." });
+  }
 
   const user = await User.findOne({
     resetTokenHash: hash(token),

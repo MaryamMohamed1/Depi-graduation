@@ -5,6 +5,7 @@
    .guider-planner so no other page is affected. */
 
 .guider-planner {
+  color: var(--color-on-surface);
   /* surfaces */
   --p-page: var(--color-surface);
   --p-card: var(--color-surface-container-lowest);
@@ -33,6 +34,7 @@
 }
 
 .dark .guider-planner {
+  color: var(--color-dark-on-surface);
   --p-page: var(--color-dark-surface);
   --p-card: var(--color-dark-surface-container-lowest);
   --p-surface-low: var(--color-dark-surface-container-low);
@@ -135,6 +137,8 @@
   color: var(--p-on-brand);
   padding: 0.75rem 1.5rem;
 }
+.guider-planner .city-option-selected { color: var(--color-on-primary); }
+.dark .guider-planner .city-option-selected { color: var(--color-dark-on-primary-container); }
 .guider-planner .btn-primary:hover { opacity: 0.9; }
 .guider-planner .btn-secondary {
   background-color: var(--p-teal-bg);
@@ -169,6 +173,11 @@
 }
 .guider-planner .input::placeholder { color: var(--p-ink-muted); }
 .guider-planner .input:focus { border-color: var(--p-brand-ink); }
+.guider-planner :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--p-brand-ink);
+  outline-offset: 2px;
+}
+.guider-planner button:disabled { cursor: not-allowed; }
 
 .guider-planner .eyebrow {
   font-size: 0.75rem;

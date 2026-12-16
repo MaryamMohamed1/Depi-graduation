@@ -1,6 +1,14 @@
 import { Button } from './ui/Button';
 
-export function WishlistSignInDialog({ ref, destinationName, onClose, onSignIn }) {
+export function WishlistSignInDialog({
+  ref,
+  destinationName,
+  title,
+  message,
+  actionLabel = 'Log In & Continue',
+  onClose,
+  onSignIn,
+}) {
   return (
     <dialog
       ref={ref}
@@ -10,10 +18,10 @@ export function WishlistSignInDialog({ ref, destinationName, onClose, onSignIn }
       <header className="flex items-start justify-between gap-gutter-md mb-gutter-md">
         <div>
           <h2 id="wishlist-login-title" className="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">
-            Sign in to save this place
+            {title || 'Sign in to save this place'}
           </h2>
           <p className="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mt-1">
-            Log in to add {destinationName} to your Wishlist.
+            {message || `Log in to add ${destinationName} to your Wishlist.`}
           </p>
         </div>
         <button
@@ -27,7 +35,7 @@ export function WishlistSignInDialog({ ref, destinationName, onClose, onSignIn }
       </header>
       <footer className="flex items-center justify-end gap-gutter-sm pt-2">
         <Button variant="outline" size="md" onClick={onClose}>Cancel</Button>
-        <Button size="md" onClick={onSignIn}>Log In &amp; Continue</Button>
+        <Button size="md" onClick={onSignIn}>{actionLabel}</Button>
       </footer>
     </dialog>
   );

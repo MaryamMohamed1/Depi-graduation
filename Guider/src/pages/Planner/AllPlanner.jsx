@@ -8,7 +8,6 @@ import { STEPS, questionsFor } from '../../lib/planner/questions.js'
 import { CITY_TO_GOV } from '../../lib/planner/places.js'
 import { COUNTRIES, money } from '../../lib/planner/visitor.js'
 import { requestPlan, savePlan, saveAnswers } from '../../lib/planner/client.js'
-import PlannerAssistant from './PlannerAssistant.jsx'
 
 const interests = ['History & Culture', 'Museums & Art', 'Nature & Wildlife', 'Adventure', 'Beaches', 'Food & Local Cuisine', 'Religious Sites', 'Shopping', 'Hidden Gems', 'Architecture']
 const cityOptions = ['Cairo', 'Giza', 'Luxor', 'Aswan', 'Siwa Oasis', 'Fayoum', 'Dahab', 'Alexandria', 'Hurghada', 'Minya', 'Sohag', 'Rosetta', 'Farafra', 'Qena']
@@ -46,6 +45,9 @@ const DEFAULT_ANSWERS = {
 }
 
 function OptionButton({ option, selected, onClick, multi }) {
+  const selectedForeground = 'text-on-primary dark:text-dark-on-primary-container'
+  const defaultForeground = 'text-on-surface-variant dark:text-dark-on-surface-variant'
+
   return (
     <button
       type="button"
@@ -53,14 +55,14 @@ function OptionButton({ option, selected, onClick, multi }) {
       aria-pressed={selected}
       className={
         selected
-          ? 'flex items-start gap-2 rounded-xl border-2 border-primary bg-primary-container p-3 text-left'
-          : 'flex items-start gap-2 rounded-xl border border-outline bg-card p-3 text-left hover:border-primary/50'
+          ? 'flex items-start gap-gutter-sm rounded-lg border-2 border-primary dark:border-dark-primary bg-primary dark:bg-dark-primary-container p-gutter-md text-left transition-colors duration-state-change'
+          : 'flex items-start gap-gutter-sm rounded-lg border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-md text-left transition-colors duration-state-change hover:border-primary dark:hover:border-dark-primary'
       }
     >
-      <span className={'msym mt-0.5 text-[18px] ' + (selected ? 'text-primary' : 'text-ink-muted')}>{selected ? (multi ? 'check_box' : 'radio_button_checked') : multi ? 'check_box_outline_blank' : 'radio_button_unchecked'}</span>
+      <span className={`msym mt-0.5 text-[18px] ${selected ? selectedForeground : defaultForeground}`}>{selected ? (multi ? 'check_box' : 'radio_button_checked') : multi ? 'check_box_outline_blank' : 'radio_button_unchecked'}</span>
       <span>
-        <span className="block text-sm font-semibold text-ink">{option.label}</span>
-        {option.note && <span className="mt-0.5 block text-xs text-ink-soft">{option.note}</span>}
+        <span className={`block font-label text-label-lg ${selected ? 'text-on-primary dark:text-dark-on-primary-container' : 'text-on-surface dark:text-dark-on-surface'}`}>{option.label}</span>
+        {option.note && <span className={`mt-0.5 block font-body text-body-sm ${selected ? 'text-on-primary/80 dark:text-dark-on-primary-container/80' : 'text-on-surface-variant dark:text-dark-on-surface-variant'}`}>{option.note}</span>}
       </span>
     </button>
   )
@@ -80,10 +82,10 @@ function Question({ q, answers, setAnswer }) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="block text-sm font-semibold text-primary-ink">{q.label}</span>
-        {isMulti && <span className="text-xs text-ink-muted">{Array.isArray(value) ? value.length : 0} of {q.max} picked</span>}
+        <span className="block font-label text-label-lg text-on-surface dark:text-dark-on-surface">{q.label}</span>
+        {isMulti && <span className="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">{Array.isArray(value) ? value.length : 0} of {q.max} picked</span>}
       </div>
-      {q.hint && <p className="mt-1 text-xs text-ink-soft">{q.hint}</p>}
+      {q.hint && <p className="mt-1 font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">{q.hint}</p>}
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {options.map((option) => (
           <OptionButton
@@ -99,7 +101,7 @@ function Question({ q, answers, setAnswer }) {
   )
 }
 
-export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeChange }) {
+export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeChange, onRequireLogin }) {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   // The wizard opens on the answers the traveller gave last time, so coming
@@ -123,19 +125,34 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
   const [working, setWorking] = useState(false)
   const [waking, setWaking] = useState(false)
 
-  const set = (key, value) => setAnswers((prev) => ({ ...prev, [key]: value }))
+  const requireLogin = () => {
+    if (user) return true
+    onRequireLogin()
+    return false
+  }
+  const set = (key, value) => {
+    if (!requireLogin()) return
+    setAnswers((prev) => ({ ...prev, [key]: value }))
+  }
   // Changing where you want to go has to change the governorates too, otherwise
   // the plan keeps going to the cities picked on the first pass through here.
-  const toggleCity = (city) => setAnswers((prev) => {
-    if (!prev.cities.includes(city) && prev.cities.length >= 3) return prev
-    const cities = prev.cities.includes(city) ? prev.cities.filter((item) => item !== city) : [...prev.cities, city]
-    return { ...prev, cities, govs: govsFromCities(cities) }
-  })
-  const toggleInterest = (item) => setAnswers((prev) => ({ ...prev, interests: prev.interests.includes(item) ? prev.interests.filter((value) => value !== item) : [...prev.interests, item] }))
+  const toggleCity = (city) => {
+    if (!requireLogin()) return
+    setAnswers((prev) => {
+      if (!prev.cities.includes(city) && prev.cities.length >= 3) return prev
+      const cities = prev.cities.includes(city) ? prev.cities.filter((item) => item !== city) : [...prev.cities, city]
+      return { ...prev, cities, govs: govsFromCities(cities) }
+    })
+  }
+  const toggleInterest = (item) => {
+    if (!requireLogin()) return
+    setAnswers((prev) => ({ ...prev, interests: prev.interests.includes(item) ? prev.interests.filter((value) => value !== item) : [...prev.interests, item] }))
+  }
 
   // A destination that is not on the chips: she types it, it goes in the plan.
   const [typed, setTyped] = useState('')
   const addTyped = () => {
+    if (!requireLogin()) return
     const name = typed.trim().replace(/\s+/g, ' ')
     if (name.length < 2) return setError('Type the name of a city or a place.')
     const known = cityOptions.find((city) => city.toLowerCase() === name.toLowerCase())
@@ -153,7 +170,10 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
     setTyped('')
     setAnswers((prev) => ({ ...prev, customPlaces: [...(prev.customPlaces || []), name] }))
   }
-  const removeTyped = (name) => setAnswers((prev) => ({ ...prev, customPlaces: (prev.customPlaces || []).filter((item) => item !== name) }))
+  const removeTyped = (name) => {
+    if (!requireLogin()) return
+    setAnswers((prev) => ({ ...prev, customPlaces: (prev.customPlaces || []).filter((item) => item !== name) }))
+  }
 
   const checkStep = () => {
     if (step === 1) {
@@ -168,6 +188,7 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
   }
 
   const next = async () => {
+    if (!requireLogin()) return
     const problem = checkStep()
     if (problem) return setError(problem)
     setError('')
@@ -214,35 +235,35 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Stepper steps={STEPS.map((s) => s.title)} current={step} />
-          <span className="text-xs font-semibold text-ink-muted">Step {step} of 4</span>
+          <span className="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Step {step} of 4</span>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-          <div className="card p-6" id="preferences">
+          <div className="card p-gutter-lg md:p-gutter-xl" id="preferences">
             {step === 1 && (
               <>
-                <h1 className="text-2xl font-bold text-ink">Trip Preferences</h1>
-                <p className="mt-1 text-sm text-ink-soft">Complete your preferences below to generate a tailored day-by-day itinerary.</p>
+                <h1 className="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Trip Preferences</h1>
+                <p className="mt-1 font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Complete your preferences below to generate a tailored day-by-day itinerary.</p>
 
                 <div className="mt-6">
-                  <span className="mb-1 block text-sm font-semibold text-primary-ink">Where do you want to go? <span className="text-danger">*</span></span>
+                  <span className="mb-1 block font-label text-label-lg text-on-surface dark:text-dark-on-surface">Where do you want to go? <span className="text-error dark:text-dark-error">*</span></span>
                   <div className="flex flex-wrap gap-2">
                     {cityOptions.map((city) => (
                       <button
                         key={city}
                         type="button"
                         onClick={() => toggleCity(city)}
-                        className={answers.cities.includes(city) ? 'btn-primary px-3 py-1.5 text-xs' : 'btn-outline px-3 py-1.5 text-xs'}
+                        className={answers.cities.includes(city) ? 'btn-primary city-option-selected px-3 py-1.5 font-label text-label-md' : 'btn-outline px-3 py-1.5 font-label text-label-md'}
                       >
                         {answers.cities.includes(city) ? <span className="msym text-[14px]">check</span> : <span className="msym text-[14px]">add</span>}
                         {city}
                       </button>
                     ))}
                   </div>
-                  <p className="mt-2 text-xs text-ink-soft">Selected cities: {answers.cities.join(', ') || 'none yet'} · up to three</p>
+                  <p className="mt-2 font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Selected cities: {answers.cities.join(', ') || 'none yet'} · up to three</p>
 
-                  <div className="mt-4 rounded-xl border border-dashed border-outline bg-surface-low p-3">
-                    <label htmlFor="typed-place" className="block text-xs font-semibold text-primary-ink">
+                  <div className="mt-4 rounded-lg border border-dashed border-outline-variant dark:border-dark-outline-variant bg-surface-container-low dark:bg-dark-surface-container-low p-gutter-md">
+                    <label htmlFor="typed-place" className="block font-label text-label-md text-on-surface dark:text-dark-on-surface">
                       Not on the list? Type any city, village or place and the plan will be built around it.
                     </label>
                     <div className="mt-2 flex gap-2">
@@ -252,7 +273,10 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
                         value={typed}
                         maxLength={60}
                         placeholder="e.g. Marsa Alam, Tunis village, Wadi el-Hitan"
-                        onChange={(event) => setTyped(event.target.value)}
+                        onFocus={requireLogin}
+                        onChange={(event) => {
+                          if (requireLogin()) setTyped(event.target.value)
+                        }}
                         onKeyDown={(event) => {
                           if (event.key === 'Enter') {
                             event.preventDefault()
@@ -261,14 +285,14 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
                         }}
                         className="input py-2"
                       />
-                      <button type="button" onClick={addTyped} className="btn-outline whitespace-nowrap px-3 py-2">
+                      <button type="button" onClick={addTyped} className="btn-outline whitespace-nowrap px-gutter-md py-2 font-label text-label-md">
                         <span className="msym text-[16px]">add</span> Add
                       </button>
                     </div>
                     {(answers.customPlaces || []).length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-2">
                         {(answers.customPlaces || []).map((place) => (
-                          <span key={place} className="flex items-center gap-1 rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-primary-ink">
+                          <span key={place} className="flex items-center gap-1 rounded-full bg-primary-container dark:bg-dark-primary-container px-3 py-1 font-label text-label-md text-primary dark:text-dark-on-primary-container">
                             <span className="msym text-[14px]">push_pin</span>
                             {place}
                             <button type="button" onClick={() => removeTyped(place)} aria-label={`Remove ${place}`} className="msym text-[14px] text-ink-soft hover:text-danger">close</button>
@@ -281,10 +305,10 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   <Field label="Start Date" required>
-                    <input type="date" value={answers.start} onChange={(event) => set('start', event.target.value)} className="input py-2" />
+                    <input type="date" value={answers.start} onChange={(event) => set('start', event.target.value)} onFocus={requireLogin} className="input py-2" />
                   </Field>
                   <Field label="End Date" required>
-                    <input type="date" value={answers.end} onChange={(event) => set('end', event.target.value)} className="input py-2" />
+                    <input type="date" value={answers.end} onChange={(event) => set('end', event.target.value)} onFocus={requireLogin} className="input py-2" />
                   </Field>
                 </div>
 
@@ -293,7 +317,11 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
                     <div className="flex gap-2">
                       <select
                     value={answers.budget}
-                    onChange={(event) => setAnswers((prev) => ({ ...prev, budget: event.target.value, budgetLevel: BUDGET_TO_LEVEL[event.target.value] || 'mid' }))}
+                    onChange={(event) => {
+                      if (!requireLogin()) return
+                      setAnswers((prev) => ({ ...prev, budget: event.target.value, budgetLevel: BUDGET_TO_LEVEL[event.target.value] || 'mid' }))
+                    }}
+                    onFocus={requireLogin}
                     className="input py-2"
                   >
                         <option>Budget</option>
@@ -332,8 +360,8 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
 
             {step > 1 && (
               <>
-                <h1 className="text-2xl font-bold text-ink">{STEPS[step - 1].title}</h1>
-                <p className="mt-1 text-sm text-ink-soft">{STEPS[step - 1].blurb}</p>
+                <h1 className="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">{STEPS[step - 1].title}</h1>
+                <p className="mt-1 font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">{STEPS[step - 1].blurb}</p>
                 <div className="mt-6 flex flex-col gap-6">
                   {questionsFor(step).map((q) => (
                     <Question key={q.id} q={q} answers={answers} setAnswer={set} />
@@ -343,6 +371,7 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
                       <select
                         value={answers.country}
                         onChange={(event) => set('country', event.target.value)}
+                        onFocus={requireLogin}
                         className="input py-2"
                       >
                         <option value="">Choose a country</option>
@@ -359,7 +388,7 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
             )}
 
             {error && (
-              <p className="mt-4 flex items-center gap-1 text-sm font-semibold text-danger">
+              <p className="mt-4 flex items-center gap-1 font-label text-label-lg text-error dark:text-dark-error">
                 <span className="msym text-[16px]">error</span> {error}
               </p>
             )}
@@ -386,20 +415,19 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
             </div>
           </div>
 
-          <aside className="card h-fit p-5">
-            <h3 className="text-sm font-bold text-primary-ink">How it works</h3>
-            <ol className="mt-3 space-y-3 text-sm text-ink-soft">
-              <li className="flex gap-2"><span className="msym text-[18px] text-primary">looks_one</span>Pick your cities, dates and interests.</li>
-              <li className="flex gap-2"><span className="msym text-[18px] text-primary">looks_two</span>Four short screens about the group, the budget and the pace.</li>
-              <li className="flex gap-2"><span className="msym text-[18px] text-primary">looks_3</span>Get a day-by-day itinerary with an estimated budget, then change anything you like.</li>
+          <aside className="card h-fit p-gutter-lg">
+            <h3 className="font-headline text-title-md text-on-surface dark:text-dark-on-surface">How it works</h3>
+            <ol className="mt-3 space-y-3 font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+              <li className="flex gap-2"><span className="msym text-[18px] text-secondary dark:text-dark-secondary">looks_one</span>Pick your cities, dates and interests.</li>
+              <li className="flex gap-2"><span className="msym text-[18px] text-secondary dark:text-dark-secondary">looks_two</span>Four short screens about the group, the budget and the pace.</li>
+              <li className="flex gap-2"><span className="msym text-[18px] text-secondary dark:text-dark-secondary">looks_3</span>Get a day-by-day itinerary with an estimated budget, then change anything you like.</li>
             </ol>
-            <p className="mt-4 rounded-xl bg-muted p-3 text-xs text-ink-soft">Budget figures are estimates, not confirmed prices.</p>
+            <p className="mt-4 rounded-lg bg-surface-container-low dark:bg-dark-surface-container-low p-gutter-md font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Budget figures are estimates, not confirmed prices.</p>
           </aside>
         </div>
       </section>
       </div>
       <Footer onNavigate={onNavigate} onExploreCategory={() => onNavigate('explore')} onNotify={onNotify} />
-      <PlannerAssistant />
     </div>
   )
 }

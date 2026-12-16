@@ -6,6 +6,7 @@ import { api } from '../../lib/api';
 
 export function SignUp({
   pendingActionLabel,
+  pendingActionMessage,
   onCompleteAuth,
   onSwitchMode,
   onCancel,
@@ -17,6 +18,7 @@ export function SignUp({
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isRegistered, setIsRegistered] = useState(false);
 
   const passwordChecks = {
     length: password.length >= 8,
@@ -53,18 +55,20 @@ export function SignUp({
       return;
     }
 
-    onCompleteAuth({ name: name.trim(), email: email.trim() });
+    setIsRegistered(true);
   };
 
   return (
     <div className="max-w-lg mx-auto w-full px-4 sm:px-6 py-section-sm flex flex-col gap-gutter-lg">
-      {pendingActionLabel && (
+      {(pendingActionMessage || pendingActionLabel) && (
         <div className="p-gutter-md rounded-md bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container border border-primary/20 dark:border-brand-sky/30 flex items-center gap-gutter-sm">
           <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
             redo
           </span>
           <p className="font-body text-body-sm">
-            Sign up to continue: <span className="font-semibold">{pendingActionLabel}</span>
+            {pendingActionMessage ?? (
+              <>Sign up to continue: <span className="font-semibold">{pendingActionLabel}</span></>
+            )}
           </p>
         </div>
       )}
@@ -77,7 +81,17 @@ export function SignUp({
           </div>
         )}
 
-        <form onSubmit={handleSignupSubmit} className="flex flex-col gap-gutter-md">
+        {isRegistered ? (
+          <div className="flex flex-col gap-gutter-md">
+            <h1 className="font-headline text-headline-md">Check Your Email</h1>
+            <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+              Your account was created. Verify your email, then log in to continue.
+            </p>
+            <Button type="button" variant="primary" size="lg" fullWidth onClick={() => onSwitchMode('login')}>
+              Go to Login
+            </Button>
+          </div>
+        ) : <form onSubmit={handleSignupSubmit} className="flex flex-col gap-gutter-md">
           <div>
             <h1 className="font-headline text-headline-md">Create Your Traveler Account</h1>
             <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
@@ -167,7 +181,7 @@ export function SignUp({
           <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting}>
             {isSubmitting ? 'Creating Account…' : 'Create Account & Continue'}
           </Button>
-        </form>
+        </form>}
 
         <div className="pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant flex justify-between items-center">
           <button

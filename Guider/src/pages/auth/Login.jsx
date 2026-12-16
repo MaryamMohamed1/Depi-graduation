@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { DEFAULT_USER } from '../../data/guiderData';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { api } from '../../lib/api';
 
 export function Login({
   pendingActionLabel,
+  pendingActionMessage,
   onCompleteAuth,
   onSwitchMode,
   onCancel,
@@ -13,29 +15,41 @@ export function Login({
   const [password, setPassword] = useState('GuiderEgypt2026!');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
     if (!email.includes('@') || password.length < 6) {
       setErrorMsg('Please enter a valid email address and password (6+ characters).');
       return;
     }
     setErrorMsg('');
+    setIsSubmitting(true);
+    const result = await api.login({ email: email.trim(), password });
+    setIsSubmitting(false);
+    if (result.error) {
+      setErrorMsg(result.error);
+      return;
+    }
     onCompleteAuth({
-      name: DEFAULT_USER.name,
-      email: email.trim(),
+      name: result.user.username,
+      email: result.user.email,
+      id: result.user.id,
+      role: result.user.role,
     });
   };
 
   return (
     <div className="max-w-lg mx-auto w-full px-4 sm:px-6 py-section-sm flex flex-col gap-gutter-lg">
-      {pendingActionLabel && (
+      {(pendingActionMessage || pendingActionLabel) && (
         <div className="p-gutter-md rounded-md bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container border border-primary/20 dark:border-brand-sky/30 flex items-center gap-gutter-sm">
           <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
             redo
           </span>
           <p className="font-body text-body-sm">
-            Sign in to continue: <span className="font-semibold">{pendingActionLabel}</span>
+            {pendingActionMessage ?? (
+              <>Sign in to continue: <span className="font-semibold">{pendingActionLabel}</span></>
+            )}
           </p>
         </div>
       )}
@@ -105,8 +119,8 @@ export function Login({
             </div>
           </div>
 
-          <Button type="submit" variant="primary" size="lg" fullWidth>
-            Log In to Guider
+          <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting}>
+            {isSubmitting ? 'Signing In…' : 'Log In to Guider'}
           </Button>
         </form>
 
