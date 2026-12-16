@@ -231,7 +231,7 @@ export function Navbar({
             })}
           </div>
 
-          <div className="sm:hidden flex gap-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant mt-gutter-sm pt-gutter-sm">
+          <div className="sm:hidden flex flex-col gap-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant mt-gutter-sm pt-gutter-sm">
             {isLoggedIn ? (
               <Button variant="outline" fullWidth onClick={openAccount}>
                 My Account
