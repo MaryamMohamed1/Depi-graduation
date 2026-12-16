@@ -1,6 +1,7 @@
 const ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
   { id: 'trips', label: 'My Trips', icon: 'luggage' },
+  { id: 'ai-trips', label: 'Saved AI Trips', icon: 'bookmark' },
   { id: 'wishlist', label: 'Wishlist', icon: 'favorite' },
   { id: 'requests', label: 'My Booking Requests', icon: 'event_note' },
   { id: 'contributions', label: 'My Contributions', icon: 'auto_awesome' },

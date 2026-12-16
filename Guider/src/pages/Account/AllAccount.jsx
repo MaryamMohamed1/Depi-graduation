@@ -5,12 +5,13 @@ import {
   DESTINATIONS,
   DEFAULT_USER,
   INITIAL_BOOKING_REQUESTS,
-  INITIAL_SAVED_AI_TRIPS,
   INITIAL_CONTRIBUTIONS,
 } from '../../data/guiderData';
+import { listSavedTrips, removeSavedTrip } from '../../lib/savedTrips';
 import { AccountSidebar } from './AccountSidebar';
 import { AccountOverviewSection } from './AccountOverviewSection';
 import { AccountTripsSection } from './AccountTripsSection';
+import { AccountSavedAITripsSection } from './AccountSavedAITripsSection';
 import { AccountWishlistSection } from './AccountWishlistSection';
 import { AccountRequestsSection } from './AccountRequestsSection';
 import { AccountContributionsSection } from './AccountContributionsSection';
@@ -23,9 +24,14 @@ const SAVED_GUIDES = [];
 export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = INITIAL_CONTRIBUTIONS, requests = INITIAL_BOOKING_REQUESTS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
   const location = useLocation();
   const [section, setSection] = useState(() =>
-    location.state?.section === 'contributions' ? 'contributions' : 'overview'
+    ['contributions', 'ai-trips'].includes(location.state?.section)
+      ? location.state.section
+      : 'overview'
   );
   const [toast, setToast] = useState('');
+  // Saved AI trips live in the browser: the planner writes them there, so the
+  // account reads them when it opens and keeps the list in state afterwards.
+  const [aiTrips, setAiTrips] = useState(() => listSavedTrips());
   const [profile, setProfile] = useState(() => ({
     name: user?.name ?? DEFAULT_USER.name,
     email: user?.email ?? DEFAULT_USER.email,
@@ -50,7 +56,6 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
   );
 
   const savedDestinations = DESTINATIONS.filter((d) => wishlist.has(d.id));
-  const aiTrips = INITIAL_SAVED_AI_TRIPS;
   const upcomingTrips = requests.filter((b) => b.type === 'trip' && b.status === 'Accepted');
   const pending = requests.filter((b) => b.status === 'Pending');
   const firstName = user.name.split(' ')[0];
@@ -112,8 +117,18 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
               aiTrips={aiTrips}
               upcomingTrips={upcomingTrips}
               onViewTrip={(b) => onNavigate('trips')}
-              onEditAi={() => notify('Editing saved AI trips is coming soon')}
-              onViewAi={() => notify('Saved AI trip view is coming soon')}
+              onEditAi={() => setSection('ai-trips')}
+              onViewAi={() => setSection('ai-trips')}
+            />
+          )}
+          {section === 'ai-trips' && (
+            <AccountSavedAITripsSection
+              trips={aiTrips}
+              onRemove={(trip) => {
+                setAiTrips(removeSavedTrip(trip.id));
+                notify(`“${trip.title}” removed from your saved trips.`);
+              }}
+              onPlanNew={() => onNavigate('ai-planner')}
             />
           )}
           {section === 'wishlist' && (
