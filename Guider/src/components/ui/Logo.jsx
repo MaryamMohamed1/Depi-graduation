@@ -1,6 +1,6 @@
 
 const guiderLogo = new URL(
-  '../../assets/brand/guider-logo.png',
+  '../../assets/brand/Guider-logo.png',
   import.meta.url
 ).href;
 
