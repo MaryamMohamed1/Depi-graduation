@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Navbar } from '../../components/Navbar'
 import { Footer } from '../../components/Footer'
 import '../../styles/planner.css'
 import { buildPlan } from '../../lib/planner/engine.js'
 import { loadPlan, savePlan, requestEdit, requestPlan } from '../../lib/planner/client.js'
+import { findSavedTrip, saveTrip } from '../../lib/savedTrips.js'
 import { govName } from '../../lib/planner/places.js'
 import PlannerAssistant from './PlannerAssistant.jsx'
 
@@ -93,10 +94,13 @@ function PlaceCard({ place, gov }) {
 
 export default function AllItinerary({ user, onNavigate, onNotify, theme, onThemeChange }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const [plan, setPlan] = useState(() => loadPlan() || buildPlan({ cities: ['Cairo', 'Luxor'], travellers: 2, interests: ['History & Culture'], who: 'couple', budgetLevel: 'mid', tripKind: 'history', govs: [], food: 'some', firstVisit: 'first', pace: 'balanced', mobility: 'none', transport: 'flight', earlyBird: 'early' }))
   const [active, setActive] = useState(1)
   const [showAllPlaces, setShowAllPlaces] = useState(true)
-  const [saved, setSaved] = useState(false)
+  // the plan as it sits in the account, or null while it is not saved yet
+  const [savedTrip, setSavedTrip] = useState(() => findSavedTrip(plan))
+  const [savedNotice, setSavedNotice] = useState('')
   const [draft, setDraft] = useState('')
   const [reply, setReply] = useState('')
   const [working, setWorking] = useState(false)
@@ -146,6 +150,34 @@ export default function AllItinerary({ user, onNavigate, onNotify, theme, onThem
   const apply = (next) => {
     setPlan(next)
     savePlan(next)
+    // a reworked plan is a different trip, so it starts unsaved unless it is
+    // one the traveller already kept
+    setSavedTrip(findSavedTrip(next))
+    setSavedNotice('')
+  }
+
+  useEffect(() => {
+    if (!savedNotice) return undefined
+    const timer = setTimeout(() => setSavedNotice(''), 6000)
+    return () => clearTimeout(timer)
+  }, [savedNotice])
+
+  // Saving keeps the plan in the account, so it survives a reload. A guest is
+  // sent to log in first, the same way the account page does it, and comes
+  // back to this page with the plan still in front of them.
+  const save = () => {
+    if (!user) {
+      savePlan(plan)
+      navigate('/login', { state: { from: location.pathname, label: 'Saving this AI trip' } })
+      return
+    }
+    const result = saveTrip(plan)
+    setSavedTrip(result.trip)
+    setSavedNotice(
+      result.added
+        ? 'Trip saved. You will find it in My Account under Saved AI Trips.'
+        : 'This trip is already in your saved trips.'
+    )
   }
 
   // Same answers, different trip: the previous places are handed back as
@@ -204,8 +236,8 @@ export default function AllItinerary({ user, onNavigate, onNotify, theme, onThem
             <button type="button" onClick={changeAnswers} className="inline-flex items-center gap-1.5 rounded border border-outline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-surface-low">
               <span className="msym text-[18px]">tune</span> Change the answers
             </button>
-            <button type="button" onClick={() => setSaved(true)} className="inline-flex items-center gap-1.5 rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-ink">
-              <span className="msym text-[18px]">bookmark</span> {saved ? 'Trip Saved' : 'Save Trip'}
+            <button type="button" onClick={save} className="inline-flex items-center gap-1.5 rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-ink">
+              <span className="msym text-[18px]">{savedTrip ? 'bookmark_added' : 'bookmark'}</span> {savedTrip ? 'Saved to My Trips' : 'Save Trip'}
             </button>
           </div>
         </section>
@@ -447,9 +479,12 @@ export default function AllItinerary({ user, onNavigate, onNotify, theme, onThem
       </main>
       </div>
 
-      {saved && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-md bg-success px-4 py-3 text-sm font-semibold text-white shadow-lg">
-          Your trip has been saved successfully!
+      {savedNotice && (
+        <div role="status" aria-live="polite" className="fixed bottom-6 right-6 z-50 flex flex-wrap items-center gap-3 rounded-md bg-success px-4 py-3 text-sm font-semibold text-white shadow-lg">
+          <span>{savedNotice}</span>
+          <button type="button" onClick={() => navigate('/account', { state: { section: 'ai-trips' } })} className="underline underline-offset-2">
+            View saved trips
+          </button>
         </div>
       )}
       <Footer onNavigate={onNavigate} onExploreCategory={() => onNavigate('explore')} onNotify={onNotify} />
