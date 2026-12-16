@@ -9,6 +9,8 @@ import authRoutes from "./routes/authentication.js"
 
 const app = express()
 
+app.set("trust proxy", 1)
+
 app.use(helmet())
 app.use(cors({
   origin: process.env.CLIENT_URL,
@@ -33,6 +35,7 @@ try {
 }
 
 const PORT = process.env.PORT || 3036
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`)
+const HOST = process.env.HOST || "0.0.0.0"
+app.listen(PORT, HOST, () => {
+  console.log(`Server is running on ${HOST}:${PORT}`)
 })
