@@ -42,7 +42,7 @@ export function Navbar({
     theme === "dark" || (theme === "system" && systemPrefersDark);
   const toggleTheme = () => onThemeChange(isDarkTheme ? "light" : "dark");
 
-  const firstName = (user?.name || "Nadia").split(" ")[0];
+  const firstName = (user?.name || "").split(" ")[0];
 
   const isNavItemActive = (itemId) => {
     if (activePage === itemId) return true;

@@ -117,7 +117,7 @@ export default function Contact({ user, onNavigate, onNotify, theme, onThemeChan
 
           {/* Form */}
           <div className="lg:col-span-8 order-1 lg:order-2">
-            <ContactForm />
+            <ContactForm user={user} />
           </div>
         </section>
       </main>

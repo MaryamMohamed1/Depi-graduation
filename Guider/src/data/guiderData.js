@@ -1164,13 +1164,6 @@ export const FAQS = [
   },
 ];
 
-export const DEFAULT_USER = {
-  name: 'Nadia El-Masry',
-  email: 'nadia.elmasry@example.com',
-  phone: '+20 100 555 0194',
-  city: 'Cairo, Egypt',
-};
-
 export const INITIAL_BOOKING_REQUESTS = [
   {
     id: 'GDR-G-2026-3912',

@@ -57,7 +57,7 @@ function ReviewItem({ label, children, wide = false }) {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ user }) {
   const navigate = useNavigate();
   const [step, setStep] = useState('form');
   const [name, setName] = useState('');
@@ -76,9 +76,8 @@ export function ContactForm() {
   });
 
   const handlePrefill = () => {
-    // TODO: Replace with actual logged-in user data when available
-    setName('Nadia El-Masry');
-    setEmail('nadia.elmasry@example.com');
+    setName(user?.name ?? '');
+    setEmail(user?.email ?? '');
     setErrors((prev) => ({ ...prev, name: '', email: '' }));
   };
 
@@ -177,9 +176,11 @@ export function ContactForm() {
             No account required. Fields marked with * are required.
           </p>
         </div>
-        <Button variant="ghost" size="sm" onClick={handlePrefill}>
-          Prefill as Logged-in User
-        </Button>
+        {user && (
+          <Button variant="ghost" size="sm" onClick={handlePrefill}>
+            Use my account details
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">

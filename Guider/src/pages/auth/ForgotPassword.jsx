@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { DEFAULT_USER } from '../../data/guiderData';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { api } from '../../lib/api';
@@ -11,7 +10,7 @@ export function ForgotPassword({
   onCancel,
 }) {
   const [recoveryStep, setRecoveryStep] = useState('email'); // 'email' | 'sent' | 'done'
-  const [email, setEmail] = useState(DEFAULT_USER.email);
+  const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 

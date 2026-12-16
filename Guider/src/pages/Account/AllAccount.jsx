@@ -3,7 +3,6 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from '../../components/Navbar';
 import {
   DESTINATIONS,
-  DEFAULT_USER,
   INITIAL_BOOKING_REQUESTS,
   INITIAL_CONTRIBUTIONS,
 } from '../../data/guiderData';
@@ -33,10 +32,10 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
   // account reads them when it opens and keeps the list in state afterwards.
   const [aiTrips, setAiTrips] = useState(() => listSavedTrips());
   const [profile, setProfile] = useState(() => ({
-    name: user?.name ?? DEFAULT_USER.name,
-    email: user?.email ?? DEFAULT_USER.email,
-    phone: DEFAULT_USER.phone,
-    city: DEFAULT_USER.city,
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: user?.phone ?? '',
+    city: user?.city ?? '',
   }));
 
   useEffect(() => {

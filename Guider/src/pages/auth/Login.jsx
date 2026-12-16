@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { DEFAULT_USER } from '../../data/guiderData';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { api } from '../../lib/api';
@@ -11,8 +10,8 @@ export function Login({
   onSwitchMode,
   onCancel,
 }) {
-  const [email, setEmail] = useState(DEFAULT_USER.email);
-  const [password, setPassword] = useState('GuiderEgypt2026!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
