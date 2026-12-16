@@ -9,7 +9,7 @@ const INPUT =
   'w-full py-2.5 px-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface-container-low text-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-secondary dark:focus:border-dark-secondary focus:ring-1 focus:ring-secondary dark:focus:ring-dark-secondary';
 const ERROR = 'font-body text-body-sm text-error dark:text-dark-error';
 
-export function BookingRequestForm({ form, errors, today, maxTravelers, onChange, onSubmit, onBack }) {
+export function BookingRequestForm({ form, errors, today, maxTravelers, onChange, onSubmit, onBack, backLabel = 'Back to Trip Details' }) {
   return (
     <form onSubmit={onSubmit} noValidate className={`${PANEL} lg:col-span-8 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg`}>
       <div>
@@ -94,7 +94,7 @@ export function BookingRequestForm({ form, errors, today, maxTravelers, onChange
       </div>
 
       <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-sm">
-        <Button variant="outline" size="lg" onClick={onBack}>Back to Trip Details</Button>
+        <Button variant="outline" size="lg" onClick={onBack}>{backLabel}</Button>
         <Button type="submit" size="lg">Continue to Booking Summary</Button>
       </div>
     </form>

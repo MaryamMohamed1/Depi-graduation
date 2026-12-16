@@ -1,6 +1,7 @@
 const ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
   { id: 'trips', label: 'My Trips', icon: 'luggage' },
+  { id: 'ai-trips', label: 'Saved AI Trips', icon: 'bookmark' },
   { id: 'wishlist', label: 'Wishlist', icon: 'favorite' },
   { id: 'requests', label: 'My Booking Requests', icon: 'event_note' },
   { id: 'contributions', label: 'My Contributions', icon: 'auto_awesome' },
@@ -22,8 +23,8 @@ export function AccountSidebar({ user, active, onSelect, onLogout }) {
         </div>
       </div>
 
-      {/* Horizontal scroll on mobile, stacked list on desktop */}
-      <nav className="flex lg:flex-col gap-gutter-xs overflow-x-auto lg:overflow-visible bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xs">
+      {/* Grid on mobile, stacked list on desktop */}
+      <nav className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-gutter-xs bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xs">
         {ITEMS.map((item) => {
           const isActive = active === item.id;
           return (
@@ -32,14 +33,14 @@ export function AccountSidebar({ user, active, onSelect, onLogout }) {
               type="button"
               aria-current={isActive ? 'page' : undefined}
               onClick={() => onSelect(item.id)}
-              className={`shrink-0 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md font-label text-label-lg text-left transition-colors cursor-pointer ${
+              className={`min-w-0 w-full flex items-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-2.5 rounded-md font-label text-label-lg text-left transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary'
                   : 'text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low'
               }`}
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">{item.icon}</span>
-              <span className="whitespace-nowrap">{item.label}</span>
+              <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">{item.icon}</span>
+              <span className="min-w-0 whitespace-normal wrap-break-words">{item.label}</span>
             </button>
           );
         })}

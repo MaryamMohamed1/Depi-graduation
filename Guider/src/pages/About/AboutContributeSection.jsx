@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 
-export function AboutContributeSection({ onNotify }) {
+export function AboutContributeSection({ onNavigate }) {
   const navigate = useNavigate();
   return (
     <section aria-labelledby="about-contribute-heading" className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-gutter-xl pb-gutter-lg lg:pb-section-sm">
@@ -19,7 +19,7 @@ export function AboutContributeSection({ onNotify }) {
           <Button
             variant="outline"
             size="lg"
-            onClick={() => onNotify?.('Hidden gem submissions are coming soon')}
+            onClick={() => onNavigate('share-hidden-gem')}
           >
             Share a Hidden Gem
           </Button>

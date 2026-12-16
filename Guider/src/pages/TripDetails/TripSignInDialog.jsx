@@ -9,7 +9,7 @@ export function TripSignInDialog({ ref, tripTitle, onClose, onSignIn }) {
     <dialog
       ref={ref}
       aria-labelledby="td-gate-title"
-      className="w-[calc(100%-2rem)] max-w-md rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-xl backdrop:bg-scrim/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-xl backdrop:bg-scrim/50"
     >
       <header className="flex items-start justify-between gap-gutter-md mb-gutter-md">
         <div>

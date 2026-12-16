@@ -1,4 +1,5 @@
 import { Button } from '../../components/ui/Button';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { AccountStatusPill } from './AccountStatusPill';
 import { AccountHeader } from './AccountHeader';
 
@@ -21,6 +22,21 @@ export function AccountContributionsSection({ contributions, onShareGem, onViewP
               <AccountStatusPill status={c.status} />
             </div>
             <h2 className="font-headline text-title-md text-on-surface dark:text-dark-on-surface">{c.name}</h2>
+            {c.image && (
+              <div className="aspect-video overflow-hidden rounded-md">
+                <ImageWithFallback
+                  src={c.image}
+                  alt={c.name}
+                  fallbackTitle={c.name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
+            {c.desc && (
+              <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+                {c.desc}
+              </p>
+            )}
             {c.status === 'Published' ? (
               <div className="pt-gutter-sm"><Button variant="outline" size="md" onClick={() => onViewPlace(c)}>View Place</Button></div>
             ) : (

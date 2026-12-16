@@ -53,7 +53,7 @@ export function AccountTripsSection({ aiTrips, upcomingTrips, onViewTrip, onEdit
                 <span className="font-label text-label-md text-secondary dark:text-dark-secondary">{t.cities.join(' & ')} • {t.days.length} Days</span>
                 <h3 className="font-headline text-title-md text-on-surface dark:text-dark-on-surface">{t.title}</h3>
                 <p className="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">
-                  {t.startDate} – {t.endDate} • {t.travelers} Travelers • Est. {formatPrice(t.budgetUsd, 'USD')}
+                  {t.startDate && t.endDate ? `${t.startDate} – ${t.endDate}` : 'Dates to be set'} • {t.travelers} Travelers • Est. {t.budgetLabel || formatPrice(t.budgetUsd, 'USD')}
                 </p>
                 <div className="flex gap-gutter-sm pt-gutter-sm mt-auto">
                   <Button size="md" onClick={() => onViewAi(t)}>View Trip</Button>

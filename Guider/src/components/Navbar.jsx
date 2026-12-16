@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { id: "explore", label: "Explore" },
   { id: "tour-guides", label: "Tour Guides" },
   { id: "trips", label: "Trips" },
-  { id: "ai-planner", label: "AI Trip Planner" },
+  { id: "ai-planner", label: "AI Trip Planner", icon: "auto_awesome" },
   { id: "about", label: "About" },
 ];
 
@@ -65,6 +65,10 @@ export function Navbar({
       return true;
     }
 
+    if (itemId === "ai-planner" && ["ai-planner", "itinerary", "plan-booking"].includes(activePage)) {
+      return true;
+    }
+
     return false;
   };
 
@@ -99,6 +103,14 @@ export function Navbar({
                     : "text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-brand-sky border-b-2 border-transparent"
                 }`}
               >
+                {item.icon && (
+                  <span
+                    className="material-symbols-outlined mr-1 text-accent dark:text-dark-accent"
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                )}
                 {item.label}
               </button>
             );
@@ -129,17 +141,17 @@ export function Navbar({
               variant="outline"
               size="md"
               onClick={openAccount}
-              className="hidden sm:inline-flex"
+              className="hidden! h-9 sm:inline-flex! py-0!"
             >
               <span
-                className="material-symbols-outlined text-headline-sm text-secondary dark:text-dark-secondary"
+                className="material-symbols-outlined text-title-md text-secondary dark:text-dark-secondary"
                 aria-hidden="true"
               >
                 account_circle
               </span>
 
               <span id="account-label" className="whitespace-nowrap">
-                {firstName} • My Account
+                {firstName}
                 {wishlistCount > 0 ? ` (${wishlistCount})` : ""}
               </span>
             </Button>
@@ -205,6 +217,14 @@ export function Navbar({
                       : "text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-primary dark:hover:text-brand-sky"
                   }`}
                 >
+                  {item.icon && (
+                    <span
+                      className="material-symbols-outlined mr-2 text-accent dark:text-dark-accent"
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </span>
+                  )}
                   {item.label}
                 </button>
               );

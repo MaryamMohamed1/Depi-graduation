@@ -6,8 +6,8 @@ const  refreshTokenSchema = new mongoose.Schema({
     expiresAt: { type: Date, required: true },
 })
 
-const RefreshToken = mongoose.model("RefreshToken", refreshTokenSchema);
-
 refreshTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+
+const RefreshToken = mongoose.model("RefreshToken", refreshTokenSchema);
 
 export default RefreshToken;
