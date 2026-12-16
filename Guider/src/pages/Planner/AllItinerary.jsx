@@ -7,7 +7,6 @@ import { buildPlan } from '../../lib/planner/engine.js'
 import { loadPlan, savePlan, requestEdit, requestPlan } from '../../lib/planner/client.js'
 import { findSavedTrip, saveTrip } from '../../lib/savedTrips.js'
 import { govName } from '../../lib/planner/places.js'
-import PlannerAssistant from './PlannerAssistant.jsx'
 
 const shortDate = (iso) => {
   if (!iso) return ''
@@ -488,7 +487,6 @@ export default function AllItinerary({ user, onNavigate, onNotify, theme, onThem
         </div>
       )}
       <Footer onNavigate={onNavigate} onExploreCategory={() => onNavigate('explore')} onNotify={onNotify} />
-      <PlannerAssistant />
     </div>
   )
 }

@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { getReply } from '../../lib/planner/chatBrain.js'
 import { loadPlan } from '../../lib/planner/client.js'
+import { Button } from '../../components/ui/Button.jsx'
 
-// The Guider assistant, opened from the planner screens. It talks to the same
-// chatbot service the project already runs (POST /api/chat); when that service
-// is asleep or unreachable the local helper answers instead, so the button
-// always replies.
+// The global Guider assistant talks to the existing chatbot service (POST
+// /api/chat); when it is asleep or unreachable, the local helper answers.
 const SERVICE = (import.meta.env.VITE_CHAT_URL || 'https://guider-chatbot.onrender.com').replace(/\/$/, '') + '/api/chat'
 
 const COPY = {
@@ -37,9 +36,8 @@ const PANEL = 'bg-surface-container-lowest dark:bg-dark-surface-container-lowest
 const LINE = 'border-outline-variant dark:border-dark-outline-variant'
 const INK = 'text-on-surface dark:text-dark-on-surface'
 const MUTED = 'text-on-surface-variant dark:text-dark-on-surface-variant'
-const BRAND = 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
 const INPUT =
-  'w-full py-2.5 px-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface-container-low text-on-surface dark:text-dark-on-surface font-body text-body-md placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-secondary dark:focus:border-dark-secondary focus:ring-1 focus:ring-secondary dark:focus:ring-dark-secondary'
+  'w-full rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface-container-low px-gutter-md py-2.5 font-body text-body-md text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-secondary dark:focus:border-dark-secondary focus:ring-1 focus:ring-secondary dark:focus:ring-dark-secondary'
 
 // What the assistant is told about the plan on screen, so its answers agree
 // with it instead of inventing a different trip.
@@ -50,7 +48,7 @@ function planContext() {
   return `My current Guider plan is: ${plan.title}. Governorates: ${(plan.govs || []).join(', ')}. ${plan.days.length} days. Estimated budget ${plan.budget && plan.budget.total}. Stops: ${stops.join('; ')}.`
 }
 
-export default function PlannerAssistant() {
+export default function PlannerAssistant({ user, onRequireLogin }) {
   const [open, setOpen] = useState(false)
   const [lang, setLang] = useState('')
   const [messages, setMessages] = useState([])
@@ -59,11 +57,27 @@ export default function PlannerAssistant() {
   const [waking, setWaking] = useState(false)
   const [offline, setOffline] = useState(false)
   const listRef = useRef(null)
+  const requestRef = useRef(null)
+  const userRef = useRef(user)
+  userRef.current = user
   const copy = COPY[lang || 'en']
 
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight
   }, [messages, busy, open])
+
+  useEffect(() => {
+    if (user) return
+    requestRef.current?.abort()
+    requestRef.current = null
+    setOpen(false)
+    setLang('')
+    setMessages([])
+    setDraft('')
+    setBusy(false)
+    setWaking(false)
+    setOffline(false)
+  }, [user])
 
   useEffect(() => {
     if (!open) return undefined
@@ -80,6 +94,11 @@ export default function PlannerAssistant() {
   }
 
   const send = async (text) => {
+    if (!user) {
+      onRequireLogin()
+      return
+    }
+
     const body = (text || draft).trim()
     if (!body || busy) return
     const history = [
@@ -93,6 +112,8 @@ export default function PlannerAssistant() {
     setOffline(false)
     const wakingTimer = setTimeout(() => setWaking(true), 6000)
     const controller = new AbortController()
+    const requestEmail = user.email
+    requestRef.current = controller
     const stop = setTimeout(() => controller.abort(), 60000)
     try {
       const response = await fetch(SERVICE, {
@@ -102,6 +123,7 @@ export default function PlannerAssistant() {
         signal: controller.signal,
       })
       const data = response.ok ? await response.json() : null
+      if (userRef.current?.email !== requestEmail) return
       if (data && data.text) {
         setMessages((list) => [...list, { from: 'ai', text: data.text }])
       } else {
@@ -109,54 +131,68 @@ export default function PlannerAssistant() {
         setMessages((list) => [...list, { from: 'ai', text: getReply(body, lang || 'en') }])
       }
     } catch {
+      if (userRef.current?.email !== requestEmail) return
       setOffline(true)
       setMessages((list) => [...list, { from: 'ai', text: getReply(body, lang || 'en') }])
     } finally {
       clearTimeout(wakingTimer)
       clearTimeout(stop)
-      setWaking(false)
-      setBusy(false)
+      if (requestRef.current === controller) {
+        requestRef.current = null
+        setWaking(false)
+        setBusy(false)
+      }
     }
+  }
+
+  const openAssistant = () => {
+    if (!user) {
+      onRequireLogin()
+      return
+    }
+    setOpen(true)
   }
 
   return (
     <>
       {!open && (
-        <button
+        <Button
           type="button"
-          onClick={() => setOpen(true)}
+          variant="accent"
+          size="lg"
+          onClick={openAssistant}
           aria-label={copy.open}
-          className={`fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 font-label text-label-lg shadow-lg transition-opacity hover:opacity-90 cursor-pointer ${BRAND}`}
+          className="fixed bottom-4 right-4 z-40 gap-gutter-sm rounded-full shadow-lg md:bottom-6 md:right-6"
         >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span className="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
           <span className="hidden sm:inline">Guider Assistant</span>
-        </button>
+        </Button>
       )}
 
       {open && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/30" onClick={() => setOpen(false)} role="presentation">
+        <div className="fixed inset-0 z-50 flex justify-end bg-scrim/30" onClick={() => setOpen(false)} role="presentation">
           <section
             dir={lang === 'ar' ? 'rtl' : 'ltr'}
             onClick={(event) => event.stopPropagation()}
             aria-label={copy.title}
-            className={`flex h-full w-full flex-col border-l shadow-xl sm:max-w-[400px] ${PANEL} ${LINE}`}
+            className={`flex h-full w-full flex-col border-l shadow-xl sm:max-w-100px sm:rounded-l-lg ${PANEL} ${LINE}`}
           >
-            <header className={`flex items-center justify-between gap-2 px-4 py-3 ${BRAND}`}>
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <header className="flex items-center justify-between gap-gutter-sm border-b border-outline-variant dark:border-dark-outline-variant bg-accent-container dark:bg-dark-accent-container px-gutter-md py-gutter-sm text-on-accent-container dark:text-dark-on-accent-container">
+              <div className="flex items-center gap-gutter-sm">
+                <span className="material-symbols-outlined text-title-md text-accent dark:text-dark-accent" aria-hidden="true">auto_awesome</span>
                 <h2 className="font-headline text-title-md">{copy.title}</h2>
               </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label={copy.close} className="rounded-full p-1 hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer">
+              <button type="button" onClick={() => setOpen(false)} aria-label={copy.close} className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-state-change hover:bg-on-accent-container/10 dark:hover:bg-dark-on-accent-container/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-dark-accent cursor-pointer">
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
               </button>
             </header>
 
             {!lang ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-gutter-md p-6">
+              <div className="flex flex-1 flex-col items-center justify-center gap-gutter-md p-gutter-lg">
                 <p className={`font-label text-label-lg ${INK}`}>{COPY.en.pick}</p>
                 <div className="flex gap-gutter-sm">
-                  <button type="button" onClick={() => start('ar')} className={`px-6 py-2.5 rounded font-label text-label-lg cursor-pointer ${BRAND}`}>العربية</button>
-                  <button type="button" onClick={() => start('en')} className={`px-6 py-2.5 rounded border font-label text-label-lg cursor-pointer ${LINE} ${INK}`}>English</button>
+                  <Button variant="accent" size="md" onClick={() => start('ar')}>العربية</Button>
+                  <Button variant="outline" size="md" onClick={() => start('en')}>English</Button>
                 </div>
               </div>
             ) : (
@@ -179,7 +215,7 @@ export default function PlannerAssistant() {
                   {offline && !busy && <p className={`font-body text-body-sm ${MUTED}`}>{copy.offline}</p>}
                 </div>
 
-                <div className={`flex items-end gap-2 border-t p-3 ${LINE} ${PANEL}`}>
+                <div className={`flex items-end gap-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant p-gutter-md ${PANEL}`}>
                   <textarea
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
@@ -193,9 +229,9 @@ export default function PlannerAssistant() {
                     placeholder={copy.placeholder}
                     className={`${INPUT} max-h-28 flex-1 resize-none`}
                   />
-                  <button type="button" onClick={() => send()} disabled={busy} className={`shrink-0 rounded px-4 py-2.5 font-label text-label-lg cursor-pointer disabled:opacity-60 ${BRAND}`}>
+                  <Button variant="accent" size="md" onClick={() => send()} disabled={busy}>
                     {copy.send}
-                  </button>
+                  </Button>
                 </div>
               </>
             )}

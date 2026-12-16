@@ -6,6 +6,7 @@ import Signup from './pages/auth/Signup.jsx'
 import ForgotPassword from './pages/auth/ForgotPassword.jsx'
 import Explore from "./pages/Explore/AllExplore.jsx";
 import CreatePassword from './pages/auth/CreatePassword.jsx'
+import VerifyEmail from './pages/auth/VerifyEmail.jsx'
 import Contact from './pages/Contact/Contact.jsx'
 import Error404 from './pages/Error/Error404.jsx'
 import TripDetails from './pages/TripDetails/AllTripDetails.jsx'
@@ -24,11 +25,15 @@ import AllItinerary from './pages/Planner/AllItinerary.jsx'
 import AllPlanBooking from './pages/Planner/AllPlanBooking.jsx'
 import { INITIAL_CONTRIBUTIONS, INITIAL_BOOKING_REQUESTS } from './data/guiderData.js'
 import { WishlistSignInDialog } from './components/WishlistSignInDialog.jsx'
+import PlannerAssistant from './pages/Planner/PlannerAssistant.jsx'
+import { api } from './lib/api.js'
 
 const CONTRIBUTIONS_STORAGE_KEY = 'guider-contributions';
 const PROFILE_STORAGE_KEY = 'guider-profile';
 const INITIAL_CONTRIBUTION_IDS = new Set(INITIAL_CONTRIBUTIONS.map(({ id }) => id));
 const REQUESTS_STORAGE_KEY = 'guider-booking-requests';
+const AI_FEATURE_LOGIN_MESSAGE = 'Please log in to use the AI Planner and Guider Assistant.';
+const AUTH_PATHS = new Set(['/login', '/signup', '/forgot-password', '/create-password']);
 
 // Booking requests made in this browser, on top of the sample ones.
 function loadRequests() {
@@ -112,6 +117,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [wishlist, setWishlist] = useState(() => new Set());
   const [pendingWishlistDestination, setPendingWishlistDestination] = useState(null);
+  const [pendingAuthPrompt, setPendingAuthPrompt] = useState(null);
   const [contributions, setContributions] = useState(loadContributions);
   const [requests, setRequests] = useState(loadRequests);
   const [notification, setNotification] = useState('');
@@ -125,8 +131,32 @@ export default function App() {
   });
 
   useEffect(() => {
+    let active = true;
+    api.refreshToken().then((result) => {
+      if (!active || result.error || !result.user) return;
+      setUser({
+        id: result.user.id,
+        name: result.user.username,
+        email: result.user.email,
+        role: result.user.role,
+      });
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.key]);
+
+  useEffect(() => {
+    const prompt = location.state?.authPrompt;
+    if (!prompt) return;
+
+    setPendingWishlistDestination(null);
+    setPendingAuthPrompt(prompt);
+    wishlistGateRef.current?.showModal();
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location.key, location.pathname, location.state, navigate]);
 
   useEffect(() => {
     const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -152,6 +182,7 @@ export default function App() {
 
   const onToggleWishlist = (destination) => {
     if (!user) {
+      setPendingAuthPrompt(null);
       setPendingWishlistDestination(destination);
       wishlistGateRef.current?.showModal();
       return;
@@ -167,8 +198,20 @@ export default function App() {
 
   const handleWishlistSignIn = () => {
     const destination = pendingWishlistDestination;
+    const authPrompt = pendingAuthPrompt;
     wishlistGateRef.current?.close();
     setPendingWishlistDestination(null);
+    setPendingAuthPrompt(null);
+    if (authPrompt) {
+      navigate('/login', {
+        state: {
+          from: safeReturnPath(authPrompt.from),
+          message: authPrompt.message,
+        },
+      });
+      return;
+    }
+
     navigate('/login', {
       state: {
         from: location.pathname,
@@ -181,6 +224,13 @@ export default function App() {
   const closeWishlistSignIn = () => {
     wishlistGateRef.current?.close();
     setPendingWishlistDestination(null);
+    setPendingAuthPrompt(null);
+  };
+
+  const openAiFeatureSignInPrompt = (from) => {
+    setPendingWishlistDestination(null);
+    setPendingAuthPrompt({ from, message: AI_FEATURE_LOGIN_MESSAGE });
+    wishlistGateRef.current?.showModal();
   };
 
   // Every destination the navbar and footer can ask for. Unknown names do nothing.
@@ -224,6 +274,13 @@ export default function App() {
     }
     const path = ROUTES[destination];
     if (path) navigate(path);
+  };
+
+  const requestAssistantLogin = () => {
+    const from = AUTH_PATHS.has(location.pathname)
+      ? safeReturnPath(location.state?.from)
+      : `${location.pathname}${location.search}`;
+    openAiFeatureSignInPrompt(from);
   };
 
   const onSelectDestination = (destination) =>
@@ -272,6 +329,7 @@ export default function App() {
   // with state.from, so they land back on the page they came from.
   const authProps = {
     pendingActionLabel: location.state?.label,
+    pendingActionMessage: location.state?.message,
     onCompleteAuth: (account) => {
       const savedProfile = account?.email ? loadSavedProfile(account.email) : null;
       setUser(savedProfile ?? account ?? null);
@@ -297,7 +355,8 @@ export default function App() {
     onCancel: () => navigate('/home'),
   };
 
-  const onLogout = () => {
+  const onLogout = async () => {
+    await api.logout();
     setUser(null);
     navigate('/login');
   };
@@ -350,6 +409,8 @@ export default function App() {
       <WishlistSignInDialog
         ref={wishlistGateRef}
         destinationName={pendingWishlistDestination?.name ?? ''}
+        title={pendingAuthPrompt ? 'Sign in to continue' : undefined}
+        message={pendingAuthPrompt?.message}
         onClose={closeWishlistSignIn}
         onSignIn={handleWishlistSignIn}
       />
@@ -366,6 +427,7 @@ export default function App() {
         <Route path="/signup" element={<Signup {...authProps} />} />
         <Route path="/forgot-password" element={<ForgotPassword {...authProps} />} />
         <Route path="/create-password" element={<CreatePassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/contact-support" element={<Contact {...tripProps} />} />
         <Route
           path="/explore"
@@ -412,17 +474,22 @@ export default function App() {
         <Route path="/trips/:tripId" element={<TripDetails {...tripProps} />} />
         <Route path="/trips/:tripId/book" element={<TripBooking {...tripProps} />} />
         {/* AI trip planner: the plan is generated, then booked as a request */}
-        {/* The planner is open to guests: they can answer the questions and see
-            the plan. Only turning it into a booking request needs an account. */}
-        <Route path="/planner" element={<AllPlanner {...tripProps} />} />
-        <Route path="/planner/itinerary" element={<AllItinerary {...tripProps} />} />
+        {/* Guests can view the planner form; editing and generated plans need login. */}
+        <Route
+          path="/planner"
+          element={<AllPlanner {...tripProps} onRequireLogin={() => openAiFeatureSignInPrompt('/planner')} />}
+        />
+        <Route
+          path="/planner/itinerary"
+          element={user ? <AllItinerary {...tripProps} /> : <Navigate to="/home" replace state={{ authPrompt: { from: '/planner/itinerary', message: AI_FEATURE_LOGIN_MESSAGE } }} />}
+        />
         <Route
           path="/planner/book"
           element={
             user ? (
               <AllPlanBooking {...tripProps} />
             ) : (
-              <Navigate to="/login" replace state={{ from: '/planner/book', label: 'Booking your AI itinerary' }} />
+              <Navigate to="/home" replace state={{ authPrompt: { from: '/planner/book', message: AI_FEATURE_LOGIN_MESSAGE } }} />
             )
           }
         />
@@ -435,6 +502,7 @@ export default function App() {
         {/* any other address goes back home instead of showing a blank page */}
         <Route path="*" element={<Error404 />} />
       </Routes>
+      <PlannerAssistant user={user} onRequireLogin={requestAssistantLogin} />
     </>
   );
 }

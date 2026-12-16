@@ -5,18 +5,20 @@ import { Link } from 'react-router-dom'
 
 export function PageHero({ eyebrow, title, subtitle, image, children, align = 'left' }) {
   return (
-    <section className="relative overflow-hidden bg-primary text-white">
-      {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
-      <div className={`container-page relative z-10 flex flex-col gap-3 py-12 md:py-16 ${align === 'center' ? 'items-center text-center' : ''}`}>
+    <section className="relative overflow-hidden bg-primary text-on-primary dark:bg-dark-surface dark:text-dark-on-surface">
+      {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      {image && <div className="absolute inset-0 bg-scrim/55" />}
+      <div className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-gutter-sm px-4 py-section-lg sm:px-6 lg:px-gutter-xl ${align === 'center' ? 'items-center text-center' : ''}`}>
         {eyebrow && (
-          <span className={`inline-flex items-center gap-1.5 ${align === 'center' ? 'self-center' : 'self-start'} rounded-full bg-gold px-3 py-1 text-xs font-semibold text-on-gold`}>
+          <span className={`inline-flex items-center gap-1.5 ${align === 'center' ? 'self-center' : 'self-start'} rounded-full bg-accent-container dark:bg-dark-accent-container px-3 py-1 font-label text-label-md text-on-accent-container dark:text-dark-on-accent-container`}>
+            <span className="material-symbols-outlined text-body-md text-accent dark:text-dark-accent" aria-hidden="true">auto_awesome</span>
             {eyebrow}
           </span>
         )}
-        <h1 className={`${align === 'center' ? 'mx-auto' : ''} max-w-3xl font-headline text-[32px] font-bold leading-[38px] tracking-[-0.5px] md:text-[48px] md:leading-[56px] md:tracking-[-0.75px]`}>
+        <h1 className={`${align === 'center' ? 'mx-auto' : ''} max-w-3xl font-headline text-display-lg-mobile sm:text-display-lg text-balance`}>
           {title}
         </h1>
-        {subtitle && <p className={`${align === 'center' ? 'mx-auto' : ''} max-w-2xl text-sm leading-6 text-white md:text-base`}>{subtitle}</p>}
+        {subtitle && <p className={`${align === 'center' ? 'mx-auto' : ''} max-w-2xl font-body text-body-lg text-on-primary/90 dark:text-dark-on-surface-variant text-pretty`}>{subtitle}</p>}
         {children && <div className="mt-3">{children}</div>}
       </div>
     </section>
@@ -53,13 +55,15 @@ export function Stepper({ steps, current }) {
           <li key={step} className="flex items-center gap-2">
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-                done || active ? 'bg-primary text-white' : 'bg-muted text-ink-muted'
+                done || active
+                  ? 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
+                  : 'bg-surface-container dark:bg-dark-surface-container text-on-surface-variant dark:text-dark-on-surface-variant'
               }`}
             >
               {done ? <span className="msym text-[16px]">check</span> : number}
             </span>
-            <span className={`text-xs font-semibold ${active || done ? 'text-primary-ink' : 'text-ink-muted'}`}>{step}</span>
-            {index < steps.length - 1 && <span className="mx-1 hidden h-px w-8 bg-outline sm:block" />}
+            <span className={`font-label text-label-md ${active || done ? 'text-on-surface dark:text-dark-on-surface' : 'text-on-surface-variant dark:text-dark-on-surface-variant'}`}>{step}</span>
+            {index < steps.length - 1 && <span className="mx-1 hidden h-px w-8 bg-outline-variant dark:bg-dark-outline-variant sm:block" />}
           </li>
         )
       })}
@@ -70,17 +74,17 @@ export function Stepper({ steps, current }) {
 export function Field({ label, required, error, hint, children }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-semibold text-primary-ink">
-        {label} {required && <span className="text-danger">*</span>}
+      <span className="mb-1 block font-label text-label-lg text-on-surface dark:text-dark-on-surface">
+        {label} {required && <span className="text-error dark:text-dark-error">*</span>}
       </span>
       {children}
       {error ? (
-        <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-danger">
+        <span className="mt-1 flex items-center gap-1 font-label text-label-md text-error dark:text-dark-error">
           <span className="msym text-[14px]">error</span>
           {error}
         </span>
       ) : (
-        hint && <span className="mt-1 block text-xs text-ink-muted">{hint}</span>
+        hint && <span className="mt-1 block font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">{hint}</span>
       )}
     </label>
   )

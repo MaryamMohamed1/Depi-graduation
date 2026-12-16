@@ -2,35 +2,47 @@ import { useState } from 'react';
 import { DEFAULT_USER } from '../../data/guiderData';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { api } from '../../lib/api';
 
 export function ForgotPassword({
   pendingActionLabel,
+  pendingActionMessage,
   onSwitchMode,
   onCancel,
 }) {
   const [recoveryStep, setRecoveryStep] = useState('email'); // 'email' | 'sent' | 'done'
   const [email, setEmail] = useState(DEFAULT_USER.email);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleRecoverySubmit = (e) => {
+  const handleRecoverySubmit = async (e) => {
     e.preventDefault();
     if (!email.includes('@')) {
       setErrorMsg('Enter the email address associated with your Guider account.');
       return;
     }
     setErrorMsg('');
+    setIsSubmitting(true);
+    const result = await api.forgotPassword(email.trim());
+    setIsSubmitting(false);
+    if (result.error) {
+      setErrorMsg(result.error);
+      return;
+    }
     setRecoveryStep('sent');
   };
 
   return (
     <div className="max-w-lg mx-auto w-full px-4 sm:px-6 py-section-sm flex flex-col gap-gutter-lg">
-      {pendingActionLabel && (
+      {(pendingActionMessage || pendingActionLabel) && (
         <div className="p-gutter-md rounded-md bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container border border-primary/20 dark:border-brand-sky/30 flex items-center gap-gutter-sm">
           <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
             redo
           </span>
           <p className="font-body text-body-sm">
-            Sign in after recovery to continue: <span className="font-semibold">{pendingActionLabel}</span>
+            {pendingActionMessage ?? (
+              <>Sign in after recovery to continue: <span className="font-semibold">{pendingActionLabel}</span></>
+            )}
           </p>
         </div>
       )}
@@ -66,8 +78,8 @@ export function ForgotPassword({
                   required
                 />
               </div>
-              <Button type="submit" variant="primary" size="lg" fullWidth>
-                Send Recovery Link
+              <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting}>
+                {isSubmitting ? 'Sending…' : 'Send Recovery Link'}
               </Button>
             </form>
           )}
@@ -83,9 +95,7 @@ export function ForgotPassword({
               <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
                 A recovery link has been sent to <span className="font-semibold">{email}</span>.
               </p>
-              <Button variant="primary" size="md" onClick={() => setRecoveryStep('done')}>
-                Simulate Reset Complete
-              </Button>
+              <p className="font-body text-body-sm text-on-surface-variant">Use the link in the email to choose a new password.</p>
             </div>
           )}
 
