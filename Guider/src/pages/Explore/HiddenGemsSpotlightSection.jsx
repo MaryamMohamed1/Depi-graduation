@@ -14,7 +14,7 @@ export function HiddenGemsSpotlightSection({ onExploreHiddenGems, onSelectDestin
           <div className="max-w-xl flex flex-col gap-gutter-xs">
             <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-accent-container dark:bg-dark-accent-container text-on-accent-container dark:text-dark-on-accent-container font-label text-label-md">
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                auto_awesome
+                diamond
               </span>
               <span>Curated Discovery</span>
             </span>
@@ -62,7 +62,7 @@ export function HiddenGemsSpotlightSection({ onExploreHiddenGems, onSelectDestin
                   />
                   <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-container dark:bg-dark-accent-container text-on-accent-container dark:text-dark-on-accent-container font-label text-label-md shadow-sm">
                     <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                      auto_awesome
+                      diamond
                     </span>
                     <span>Hidden Gem</span>
                   </span>

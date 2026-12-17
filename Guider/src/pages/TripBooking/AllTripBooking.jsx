@@ -112,11 +112,11 @@ export function AllTripBooking({ user, onNavigate, onNotify, theme, onThemeChang
 
   const validate = () => {
     const next = {};
-    if (!form.date) next.date = 'Please select a preferred date.';
-    else if (form.date < today) next.date = 'Pick today or a later date.';
-    if (!form.name.trim()) next.name = 'Full name is required.';
-    if (!EMAIL_REGEX.test(form.email.trim())) next.email = 'Enter a valid email address.';
-    if ((form.phone.match(/\d/g) ?? []).length < 7) next.phone = 'Enter a phone number with at least 7 digits.';
+    if (!form.date) next.date = 'Please choose the date you would like to travel.';
+    else if (form.date < today) next.date = 'Choose today or a future date.';
+    if (!form.name.trim()) next.name = 'Please enter your full name.';
+    if (!EMAIL_REGEX.test(form.email.trim())) next.email = 'Please enter a valid email, such as name@example.com.';
+    if ((form.phone.match(/\d/g) ?? []).length < 7) next.phone = 'Please enter a valid phone number with at least 7 digits.';
     setErrors(next);
     return Object.values(next).every((msg) => !msg);
   };

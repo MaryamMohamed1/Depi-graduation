@@ -39,6 +39,20 @@ const MUTED = 'text-on-surface-variant dark:text-dark-on-surface-variant'
 const INPUT =
   'w-full rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface-container-low px-gutter-md py-2.5 font-body text-body-md text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-secondary dark:focus:border-dark-secondary focus:ring-1 focus:ring-secondary dark:focus:ring-dark-secondary'
 
+const LANGUAGE_STORAGE_KEY = 'guider-assistant-language'
+
+function getInitialLanguage() {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    if (saved === 'ar' || saved === 'en') return saved
+  } catch {
+    // The device language is still used when browser storage is unavailable.
+  }
+
+  const deviceLanguage = navigator.language || navigator.userLanguage || 'en'
+  return deviceLanguage.toLowerCase().startsWith('ar') ? 'ar' : 'en'
+}
+
 // What the assistant is told about the plan on screen, so its answers agree
 // with it instead of inventing a different trip.
 function planContext() {
@@ -50,8 +64,11 @@ function planContext() {
 
 export default function PlannerAssistant({ user, onRequireLogin }) {
   const [open, setOpen] = useState(false)
-  const [lang, setLang] = useState('')
-  const [messages, setMessages] = useState([])
+  const [lang, setLang] = useState(getInitialLanguage)
+  const [messages, setMessages] = useState(() => {
+    const initial = getInitialLanguage()
+    return [{ from: 'ai', text: COPY[initial].intro }]
+  })
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const [waking, setWaking] = useState(false)
@@ -71,8 +88,6 @@ export default function PlannerAssistant({ user, onRequireLogin }) {
     requestRef.current?.abort()
     requestRef.current = null
     setOpen(false)
-    setLang('')
-    setMessages([])
     setDraft('')
     setBusy(false)
     setWaking(false)
@@ -89,8 +104,16 @@ export default function PlannerAssistant({ user, onRequireLogin }) {
   }, [open])
 
   const start = (chosen) => {
+    if (chosen === lang && messages.length) return
     setLang(chosen)
     setMessages([{ from: 'ai', text: COPY[chosen].intro }])
+    setDraft('')
+    setOffline(false)
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, chosen)
+    } catch {
+      // Language switching still works for this session.
+    }
   }
 
   const send = async (text) => {
@@ -175,16 +198,21 @@ export default function PlannerAssistant({ user, onRequireLogin }) {
             dir={lang === 'ar' ? 'rtl' : 'ltr'}
             onClick={(event) => event.stopPropagation()}
             aria-label={copy.title}
-            className={`flex h-full w-full flex-col border-l shadow-xl sm:max-w-100px sm:rounded-l-lg ${PANEL} ${LINE}`}
+            className={`flex h-full w-full flex-col border-l shadow-xl sm:h-[calc(100%-3rem)] sm:w-110 sm:max-w-[calc(100%-3rem)] sm:self-center sm:rounded-lg sm:me-6 ${PANEL} ${LINE}`}
           >
             <header className="flex items-center justify-between gap-gutter-sm border-b border-outline-variant dark:border-dark-outline-variant bg-accent-container dark:bg-dark-accent-container px-gutter-md py-gutter-sm text-on-accent-container dark:text-dark-on-accent-container">
               <div className="flex items-center gap-gutter-sm">
                 <span className="material-symbols-outlined text-title-md text-accent dark:text-dark-accent" aria-hidden="true">auto_awesome</span>
                 <h2 className="font-headline text-title-md">{copy.title}</h2>
               </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label={copy.close} className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-state-change hover:bg-on-accent-container/10 dark:hover:bg-dark-on-accent-container/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-dark-accent cursor-pointer">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-              </button>
+              <div className="flex items-center gap-gutter-xs">
+                <button type="button" onClick={() => start(lang === 'ar' ? 'en' : 'ar')} aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل للعربية'} className="inline-flex h-9 items-center rounded-full px-3 font-label text-label-md transition-colors duration-state-change hover:bg-on-accent-container/10 dark:hover:bg-dark-on-accent-container/10 cursor-pointer">
+                  {lang === 'ar' ? 'EN' : 'AR'}
+                </button>
+                <button type="button" onClick={() => setOpen(false)} aria-label={copy.close} className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-state-change hover:bg-on-accent-container/10 dark:hover:bg-dark-on-accent-container/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-dark-accent cursor-pointer">
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+              </div>
             </header>
 
             {!lang ? (

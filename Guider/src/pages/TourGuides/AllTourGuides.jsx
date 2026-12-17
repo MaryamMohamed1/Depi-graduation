@@ -25,6 +25,9 @@ export function AllTourGuides({ user, onNavigate, onNotify, theme, onThemeChange
   const updateFilters = (patch) => setFilters((f) => ({ ...f, ...patch }));
   const clearAll = () => setFilters(EMPTY_FILTERS);
   const viewProfile = (id) => navigate(`/tour-guides/${id}`);
+  const scrollToGuides = () => {
+    document.getElementById('all-guides-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const openContact = (guide) => {
     setContactGuide(guide);
@@ -59,7 +62,11 @@ export function AllTourGuides({ user, onNavigate, onNotify, theme, onThemeChange
       />
 
       <main className="flex-1">
-        <TourGuidesHeroSection search={filters.search} onSearchChange={(v) => updateFilters({ search: v })} />
+        <TourGuidesHeroSection
+          search={filters.search}
+          onSearchChange={(v) => updateFilters({ search: v })}
+          onSubmit={scrollToGuides}
+        />
         <TourGuidesSpecChips
           specializations={SPECIALIZATIONS}
           selected={filters.specialization}

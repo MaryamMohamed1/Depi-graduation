@@ -76,7 +76,7 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
     };
 
     if (!updatedProfile.name || !updatedProfile.email) {
-      notify('Name and email are required.');
+      notify('Please complete your name and email address.');
       return;
     }
 

@@ -84,10 +84,10 @@ export function ContactForm({ user }) {
   const handleReview = (e) => {
     e.preventDefault();
     const nextErrors = {};
-    if (!name.trim()) nextErrors.name = 'Please enter your full name.';
-    if (!EMAIL_REGEX.test(email.trim())) nextErrors.email = 'Please enter a valid email address.';
-    if (!subject) nextErrors.subject = 'Please select a subject.';
-    if (!message.trim()) nextErrors.message = 'Please enter your message before continuing.';
+    if (!name.trim()) nextErrors.name = 'Please add your name so we know how to address you.';
+    if (!EMAIL_REGEX.test(email.trim())) nextErrors.email = 'Please enter a valid email, such as name@example.com.';
+    if (!subject) nextErrors.subject = 'Please choose the topic that best matches your message.';
+    if (!message.trim()) nextErrors.message = 'Tell us a little about how we can help.';
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {

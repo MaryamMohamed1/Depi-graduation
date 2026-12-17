@@ -41,7 +41,7 @@ export function AllFAQs({ user, onNavigate, onNotify, theme, onThemeChange }) {
       <main className="flex-1">
         <FAQsHeroSection search={search} onSearchChange={setSearch} onClear={() => setSearch('')} />
 
-        <section className="max-w-3xl mx-auto w-full px-4 sm:px-6 py-gutter-lg lg:py-section-sm flex flex-col gap-gutter-lg">
+        <section id="faq-results" className="max-w-3xl mx-auto w-full px-4 sm:px-6 py-gutter-lg lg:py-section-sm flex flex-col gap-gutter-lg">
           <FAQsCategoryChips categories={FAQ_CATEGORIES} selected={category} onSelect={setCategory} />
 
           {results.length > 0 ? (

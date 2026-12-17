@@ -15,7 +15,7 @@ export const CATEGORIES = [
   { name: 'Beaches', icon: 'beach_access' },
   { name: 'Nature', icon: 'landscape' },
   { name: 'Religious Sites', icon: 'mosque' },
-  { name: 'Hidden Gems', icon: 'auto_awesome', isAccent: true },
+  { name: 'Hidden Gems', icon: 'diamond', isAccent: true },
 ];
 
 export const CITIES = [
