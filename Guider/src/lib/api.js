@@ -1,3 +1,5 @@
+import { friendlyUserError } from './friendlyMessages';
+
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3036';
 
 async function request(path, options = {}) {
@@ -10,12 +12,12 @@ async function request(path, options = {}) {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      return { error: data.message || data.error || `API ${response.status}` };
+      return { error: friendlyUserError(data.message || data.error || `API ${response.status}`, 'We could not complete that request. Please check your details and try again.') };
     }
 
     return data;
   } catch {
-    return { error: 'Unable to reach the backend. Make sure it is running on port 3036.' };
+    return { error: 'Unable to reach Guider. Please check your connection and try again.' };
   }
 }
 

@@ -15,7 +15,7 @@ export function TourGuidesListingSection({
   ].filter(Boolean);
 
   return (
-    <section aria-labelledby="guides-heading" className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-gutter-xl py-gutter-lg lg:py-section-sm">
+    <section id="all-guides-section" aria-labelledby="guides-heading" className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-gutter-xl py-gutter-lg lg:py-section-sm">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
         {/* Desktop filter sidebar */}

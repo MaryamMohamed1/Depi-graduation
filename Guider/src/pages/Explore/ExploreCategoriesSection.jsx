@@ -15,14 +15,7 @@ export function ExploreCategoriesSection({ category, onCategoryChange }) {
           >
             Explore by Categories
           </h2>
-          <button
-            id="reset-category-btn"
-            type="button"
-            onClick={() => onCategoryChange('All')}
-            className="font-label text-label-md text-secondary dark:text-dark-secondary hover:text-primary dark:hover:text-dark-primary transition-colors duration-state-change whitespace-nowrap cursor-pointer"
-          >
-            View All Categories
-          </button>
+
         </div>
 
         <div

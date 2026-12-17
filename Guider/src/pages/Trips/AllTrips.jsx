@@ -50,6 +50,9 @@ export function AllTrips({ user, onNavigate, onNotify, theme, onThemeChange }) {
   const updateFilters = (patch) => setFilters((f) => ({ ...f, ...patch }));
   const clearAll = () => setFilters(EMPTY_FILTERS);
   const openTrip = (id) => navigate(`/trips/${id}`);
+  const scrollToTrips = () => {
+    document.getElementById('all-trips-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const popularTrips = useMemo(
     () => [...TRIPS].sort((a, b) => b.popular - a.popular).slice(0, 3),
@@ -86,7 +89,11 @@ export function AllTrips({ user, onNavigate, onNotify, theme, onThemeChange }) {
       />
 
       <main className="flex-1">
-        <TripsHeroSection search={filters.search} onSearchChange={(v) => updateFilters({ search: v })} />
+        <TripsHeroSection
+          search={filters.search}
+          onSearchChange={(v) => updateFilters({ search: v })}
+          onSubmit={scrollToTrips}
+        />
         <TripsPopularSection trips={popularTrips} onOpen={openTrip} />
         <TripsCategorySection categories={TRIP_CATEGORIES} selected={filters.category} onSelect={selectCategory} />
         <TripsListingSection

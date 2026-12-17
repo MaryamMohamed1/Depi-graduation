@@ -4,6 +4,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { ShareHiddenGemConfirmation } from './ShareHiddenGemConfirmation';
+import { friendlyUserError } from '../../lib/friendlyMessages';
 
 const CLOUDINARY_CLOUD_NAME =
   import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'nutn4hei';
@@ -85,9 +86,10 @@ export function ShareHiddenGemFormSection({
       setImageUrl(upload.secure_url);
     } catch (error) {
       setUploadError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to upload the image right now. Please try again.'
+        friendlyUserError(
+          error instanceof Error ? error.message : '',
+          'We could not upload that image. Please choose another image and try again.'
+        )
       );
     } finally {
       setUploading(false);

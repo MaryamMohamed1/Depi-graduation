@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { api } from '../../lib/api';
+import { friendlyAuthError } from '../../lib/authMessages';
 
 export function SignUp({
   pendingActionLabel,
@@ -27,16 +28,28 @@ export function SignUp({
 
   const handleSignupSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.includes('@')) {
-      setErrorMsg('Please enter your full name and a valid email address.');
+    if (!name.trim()) {
+      setErrorMsg('Please tell us your name so we can personalize your Guider account.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Please enter a valid email address, such as name@example.com.');
       return;
     }
     if (!passwordChecks.length) {
-      setErrorMsg('Password must be at least 8 characters long.');
+      setErrorMsg('Choose a password with at least 8 characters.');
+      return;
+    }
+    if (!passwordChecks.upper) {
+      setErrorMsg('Add at least one uppercase letter to make your password stronger.');
+      return;
+    }
+    if (!passwordChecks.number) {
+      setErrorMsg('Add at least one number to make your password stronger.');
       return;
     }
     if (password !== confirmPassword) {
-      setErrorMsg('Passwords do not match.');
+      setErrorMsg('The passwords do not match yet. Please enter the same password in both fields.');
       return;
     }
     setErrorMsg('');
@@ -50,7 +63,7 @@ export function SignUp({
 
     setIsSubmitting(false);
     if (result.error) {
-      setErrorMsg(result.error);
+      setErrorMsg(friendlyAuthError(result.error));
       return;
     }
 
@@ -75,8 +88,9 @@ export function SignUp({
       <Card variant="elevated" className="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
 
         {errorMsg && (
-          <div className="p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
-            {errorMsg}
+          <div role="alert" aria-live="polite" className="flex items-start gap-gutter-sm p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
+            <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span>{errorMsg}</span>
           </div>
         )}
 

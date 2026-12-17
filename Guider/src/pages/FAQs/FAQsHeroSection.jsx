@@ -11,7 +11,14 @@ export function FAQsHeroSection({ search, onSearchChange, onClear }) {
           </p>
         </div>
 
-        <div className="w-full max-w-xl flex items-center gap-gutter-xs bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-md p-1.5 lg:p-gutter-xs shadow-lg focus-within:ring-2 focus-within:ring-accent dark:focus-within:ring-dark-accent">
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            document.getElementById('faq-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          className="w-full max-w-xl flex items-center gap-gutter-xs bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-md p-1.5 lg:p-gutter-xs shadow-lg focus-within:ring-2 focus-within:ring-accent dark:focus-within:ring-dark-accent"
+        >
           <span className="material-symbols-outlined text-on-surface-variant dark:text-dark-on-surface-variant pl-2 lg:pl-gutter-md text-headline-sm" aria-hidden="true">
             search
           </span>
@@ -28,12 +35,16 @@ export function FAQsHeroSection({ search, onSearchChange, onClear }) {
             <button
               type="button"
               onClick={onClear}
-              className="shrink-0 px-2 py-1 font-label text-label-md text-secondary dark:text-dark-secondary hover:text-primary dark:hover:text-brand-sky cursor-pointer"
+              aria-label="Clear search"
+              className="shrink-0 p-2 rounded-full text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer"
             >
-              Clear
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
             </button>
           )}
-        </div>
+          <button type="submit" className="shrink-0 px-gutter-md lg:px-gutter-lg py-2 rounded bg-primary dark:bg-brand-sky text-on-primary dark:text-dark-on-primary font-label text-label-md lg:text-label-lg">
+            Search
+          </button>
+        </form>
       </div>
     </section>
   );

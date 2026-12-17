@@ -27,13 +27,14 @@ import { INITIAL_CONTRIBUTIONS, INITIAL_BOOKING_REQUESTS } from './data/guiderDa
 import { WishlistSignInDialog } from './components/WishlistSignInDialog.jsx'
 import PlannerAssistant from './pages/Planner/PlannerAssistant.jsx'
 import { api } from './lib/api.js'
+import { friendlyUserError } from './lib/friendlyMessages'
 
 const CONTRIBUTIONS_STORAGE_KEY = 'guider-contributions';
 const PROFILE_STORAGE_KEY = 'guider-profile';
 const INITIAL_CONTRIBUTION_IDS = new Set(INITIAL_CONTRIBUTIONS.map(({ id }) => id));
 const REQUESTS_STORAGE_KEY = 'guider-booking-requests';
 const AI_FEATURE_LOGIN_MESSAGE = 'Please log in to use the AI Planner and Guider Assistant.';
-const AUTH_PATHS = new Set(['/login', '/signup', '/forgot-password', '/create-password']);
+const AUTH_PATHS = new Set(['/login', '/signup', '/forgot-password', '/create-password', '/verify-email']);
 
 // Booking requests made in this browser, on top of the sample ones.
 function loadRequests() {
@@ -154,7 +155,9 @@ export default function App() {
 
     setPendingWishlistDestination(null);
     setPendingAuthPrompt(prompt);
-    wishlistGateRef.current?.showModal();
+    if (wishlistGateRef.current && !wishlistGateRef.current.open) {
+      wishlistGateRef.current.showModal();
+    }
     navigate(location.pathname, { replace: true, state: null });
   }, [location.key, location.pathname, location.state, navigate]);
 
@@ -184,7 +187,9 @@ export default function App() {
     if (!user) {
       setPendingAuthPrompt(null);
       setPendingWishlistDestination(destination);
-      wishlistGateRef.current?.showModal();
+      if (wishlistGateRef.current && !wishlistGateRef.current.open) {
+        wishlistGateRef.current.showModal();
+      }
       return;
     }
 
@@ -199,7 +204,9 @@ export default function App() {
   const handleWishlistSignIn = () => {
     const destination = pendingWishlistDestination;
     const authPrompt = pendingAuthPrompt;
-    wishlistGateRef.current?.close();
+    if (wishlistGateRef.current?.open) {
+      wishlistGateRef.current.close();
+    }
     setPendingWishlistDestination(null);
     setPendingAuthPrompt(null);
     if (authPrompt) {
@@ -222,7 +229,9 @@ export default function App() {
   };
 
   const closeWishlistSignIn = () => {
-    wishlistGateRef.current?.close();
+    if (wishlistGateRef.current?.open) {
+      wishlistGateRef.current.close();
+    }
     setPendingWishlistDestination(null);
     setPendingAuthPrompt(null);
   };
@@ -230,7 +239,9 @@ export default function App() {
   const openAiFeatureSignInPrompt = (from) => {
     setPendingWishlistDestination(null);
     setPendingAuthPrompt({ from, message: AI_FEATURE_LOGIN_MESSAGE });
-    wishlistGateRef.current?.showModal();
+    if (wishlistGateRef.current && !wishlistGateRef.current.open) {
+      wishlistGateRef.current.showModal();
+    }
   };
 
   // Every destination the navbar and footer can ask for. Unknown names do nothing.
@@ -283,11 +294,18 @@ export default function App() {
     openAiFeatureSignInPrompt(from);
   };
 
+  const isAuthPage = AUTH_PATHS.has(location.pathname);
+
   const onSelectDestination = (destination) =>
     navigate(`/destinations/${destination.id}`);
 
   const handleExploreCategory = (category) =>
     navigate('/explore', { state: { initialCategory: category } });
+
+  const handleExploreSearch = (search) => {
+    const query = search.trim();
+    navigate(query ? `/explore?q=${encodeURIComponent(query)}` : '/explore');
+  };
 
   const onSubmitGem = (gem) => {
     const contribution = {
@@ -305,7 +323,7 @@ export default function App() {
       localStorage.setItem(CONTRIBUTIONS_STORAGE_KEY, JSON.stringify(savedContributions));
     } catch (error) {
       console.error('Unable to save the Hidden Gem contribution.', error);
-      setNotification('Your Hidden Gem could not be saved. Please check your browser storage and try again.');
+      setNotification(friendlyUserError(error, 'We could not save your Hidden Gem. Please try again.'));
       return false;
     }
 
@@ -318,6 +336,7 @@ export default function App() {
       localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
     } catch (error) {
       console.error('Unable to save the profile to local storage.', error);
+      setNotification(friendlyUserError(error, 'We could not save your profile. Please try again.'));
       return false;
     }
 
@@ -358,7 +377,7 @@ export default function App() {
   const onLogout = async () => {
     await api.logout();
     setUser(null);
-    navigate('/login');
+    navigate('/home', { replace: true });
   };
 
   // A booking request made from the AI planner, kept next to the sample ones.
@@ -417,11 +436,11 @@ export default function App() {
       <Routes>
         <Route
           path="/"
-          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={handleExploreCategory} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={onSelectDestination} onSelectTrip={(trip) => navigate(`/trips/${trip.id}`)} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={handleExploreCategory} onExploreSearch={handleExploreSearch} onToggleWishlist={onToggleWishlist} onSelectDestination={onSelectDestination} onSelectTrip={(trip) => navigate(`/trips/${trip.id}`)} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route
           path="/home"
-          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={handleExploreCategory} onExploreSearch={() => navigate('/explore')} onToggleWishlist={onToggleWishlist} onSelectDestination={onSelectDestination} onSelectTrip={(trip) => navigate(`/trips/${trip.id}`)} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
+          element={<Home user={user} wishlist={wishlist} onNavigate={onNavigate} onExploreCategory={handleExploreCategory} onExploreSearch={handleExploreSearch} onToggleWishlist={onToggleWishlist} onSelectDestination={onSelectDestination} onSelectTrip={(trip) => navigate(`/trips/${trip.id}`)} onNotify={setNotification} theme={theme} onThemeChange={setTheme} />}
         />
         <Route path="/login" element={<Login {...authProps} />} />
         <Route path="/signup" element={<Signup {...authProps} />} />
@@ -502,7 +521,9 @@ export default function App() {
         {/* any other address goes back home instead of showing a blank page */}
         <Route path="*" element={<Error404 />} />
       </Routes>
-      <PlannerAssistant user={user} onRequireLogin={requestAssistantLogin} />
+      {!isAuthPage && (
+        <PlannerAssistant user={user} onRequireLogin={requestAssistantLogin} />
+      )}
     </>
   );
 }

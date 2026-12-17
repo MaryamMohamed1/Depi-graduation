@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { api } from '../../lib/api';
+import { friendlyAuthError } from '../../lib/authMessages';
 
 export function ForgotPassword({
   pendingActionLabel,
@@ -16,8 +17,8 @@ export function ForgotPassword({
 
   const handleRecoverySubmit = async (e) => {
     e.preventDefault();
-    if (!email.includes('@')) {
-      setErrorMsg('Enter the email address associated with your Guider account.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Please enter the email address you used when creating your Guider account.');
       return;
     }
     setErrorMsg('');
@@ -25,7 +26,7 @@ export function ForgotPassword({
     const result = await api.forgotPassword(email.trim());
     setIsSubmitting(false);
     if (result.error) {
-      setErrorMsg(result.error);
+      setErrorMsg(friendlyAuthError(result.error));
       return;
     }
     setRecoveryStep('sent');
@@ -50,8 +51,9 @@ export function ForgotPassword({
 
 
         {errorMsg && (
-          <div className="p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
-            {errorMsg}
+          <div role="alert" aria-live="polite" className="flex items-start gap-gutter-sm p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
+            <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span>{errorMsg}</span>
           </div>
         )}
 
@@ -73,7 +75,8 @@ export function ForgotPassword({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="py-2.5 px-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface-container-low text-on-surface dark:text-dark-on-surface font-body text-body-md"
+                  placeholder="name@example.com"
+                  className="w-full py-2.5 px-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-low text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md caret-primary dark:caret-dark-primary focus:outline-none focus:border-secondary dark:focus:border-dark-secondary focus:ring-1 focus:ring-secondary dark:focus:ring-dark-secondary"
                   required
                 />
               </div>

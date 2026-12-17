@@ -26,7 +26,7 @@ export function FeaturedDestinationsSection({
           </p>
         </div>
         <Button variant="outline" size="md" onClick={() => onExploreCategory('All')}>
-          <span>Browse All {DESTINATIONS.length} Places</span>
+          <span>Browse All Places</span>
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             arrow_forward
           </span>
@@ -38,7 +38,7 @@ export function FeaturedDestinationsSection({
           const saved = wishlist.has(d.id);
           return (
             <Card key={d.id} variant="action" className="group flex flex-col h-full">
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface-container dark:bg-dark-surface-container">
+              <div className="relative aspect-4/3 overflow-hidden bg-surface-container dark:bg-dark-surface-container">
                 <ImageWithFallback
                   src={d.image}
                   alt={`${d.name} in ${d.city}`}

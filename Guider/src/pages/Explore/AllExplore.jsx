@@ -23,7 +23,7 @@ export function AllExplore({
   initialCategory = 'All',
   initialSearch = '',
 }) {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const urlCategory = searchParams.get('category') || initialCategory;
   const urlSearch = searchParams.get('q') ?? initialSearch;
 
@@ -83,6 +83,10 @@ export function AllExplore({
   const handleCategoryChange = (nextCategory) => {
     setCategory(nextCategory);
     setPage(1);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextCategory === 'All') nextParams.delete('category');
+    else nextParams.set('category', nextCategory);
+    setSearchParams(nextParams, { replace: true });
   };
 
   const handleClearAll = () => {
@@ -90,12 +94,22 @@ export function AllExplore({
     setCity('All');
     setCategory('All');
     setPage(1);
+    setSearchParams({}, { replace: true });
+  };
+
+  const handleSearchChange = (value) => {
+    setSearch(value);
+    setPage(1);
+    const nextParams = new URLSearchParams(searchParams);
+    if (value.trim()) nextParams.set('q', value);
+    else nextParams.delete('q');
+    setSearchParams(nextParams, { replace: true });
   };
 
   const handleClearChip = (key) => {
-    if (key === 'search') setSearch('');
+    if (key === 'search') handleSearchChange('');
     if (key === 'city') setCity('All');
-    if (key === 'category') setCategory('All');
+    if (key === 'category') handleCategoryChange('All');
     setPage(1);
   };
 
@@ -119,10 +133,7 @@ export function AllExplore({
 
       <ExploreHeroSection
         search={search}
-        onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
-        }}
+        onSearchChange={handleSearchChange}
         onSubmit={(e) => {
           e.preventDefault();
           scrollToListing();
@@ -146,8 +157,7 @@ export function AllExplore({
         activeChips={activeChips}
         wishlist={wishlist}
         onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
+          handleSearchChange(val);
         }}
         onCityChange={(val) => {
           setCity(val);

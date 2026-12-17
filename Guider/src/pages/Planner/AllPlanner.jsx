@@ -154,7 +154,7 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
   const addTyped = () => {
     if (!requireLogin()) return
     const name = typed.trim().replace(/\s+/g, ' ')
-    if (name.length < 2) return setError('Type the name of a city or a place.')
+    if (name.length < 2) return setError('Please type a city or place name with at least 2 characters.')
     const known = cityOptions.find((city) => city.toLowerCase() === name.toLowerCase())
     if (known) {
       setTyped('')
@@ -165,7 +165,7 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
       setTyped('')
       return
     }
-    if ((answers.customPlaces || []).length >= 4) return setError('Four places of your own is the most the plan can carry.')
+    if ((answers.customPlaces || []).length >= 4) return setError('You can add up to 4 custom places. Remove one before adding another.')
     setError('')
     setTyped('')
     setAnswers((prev) => ({ ...prev, customPlaces: [...(prev.customPlaces || []), name] }))
@@ -253,6 +253,7 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
                         key={city}
                         type="button"
                         onClick={() => toggleCity(city)}
+                        aria-pressed={answers.cities.includes(city)}
                         className={answers.cities.includes(city) ? 'btn-primary city-option-selected px-3 py-1.5 font-label text-label-md' : 'btn-outline px-3 py-1.5 font-label text-label-md'}
                       >
                         {answers.cities.includes(city) ? <span className="msym text-[14px]">check</span> : <span className="msym text-[14px]">add</span>}
@@ -348,7 +349,12 @@ export default function AllPlanner({ user, onNavigate, onNotify, theme, onThemeC
                         key={item}
                         type="button"
                         onClick={() => toggleInterest(item)}
-                        className={answers.interests.includes(item) ? 'rounded-full bg-primary-container px-3 py-1.5 text-xs font-bold text-primary-ink' : 'rounded-full border border-outline px-3 py-1.5 text-xs font-semibold text-ink-soft'}
+                        aria-pressed={answers.interests.includes(item)}
+                        className={
+                          answers.interests.includes(item)
+                            ? 'rounded-full border border-primary dark:border-dark-primary bg-primary dark:bg-brand-sky px-3 py-1.5 text-xs font-bold text-on-primary dark:text-dark-on-primary'
+                            : 'rounded-full border border-outline px-3 py-1.5 text-xs font-semibold text-ink-soft'
+                        }
                       >
                         {item}
                       </button>

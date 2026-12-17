@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { api } from '../../lib/api';
+import { friendlyAuthError } from '../../lib/authMessages';
 
 export function Login({
   pendingActionLabel,
@@ -18,8 +19,8 @@ export function Login({
 
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
-    if (!email.includes('@') || password.length < 6) {
-      setErrorMsg('Please enter a valid email address and password (6+ characters).');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || password.length < 6) {
+      setErrorMsg('Please check your email address and enter a password with at least 6 characters.');
       return;
     }
     setErrorMsg('');
@@ -27,7 +28,7 @@ export function Login({
     const result = await api.login({ email: email.trim(), password });
     setIsSubmitting(false);
     if (result.error) {
-      setErrorMsg(result.error);
+      setErrorMsg(friendlyAuthError(result.error));
       return;
     }
     onCompleteAuth({
@@ -56,8 +57,9 @@ export function Login({
       <Card variant="elevated" className="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
 
         {errorMsg && (
-          <div className="p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
-            {errorMsg}
+          <div role="alert" aria-live="polite" className="flex items-start gap-gutter-sm p-3 rounded bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container font-body text-body-sm">
+            <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span>{errorMsg}</span>
           </div>
         )}
 
