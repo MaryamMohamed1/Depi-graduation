@@ -1,8 +1,9 @@
+import jwt from "jsonwebtoken";
 import RefreshToken from "../models/refreshToken.js";
 import User from "../models/user.js";
 import { getRandomToken, hash } from "./helpers.js";
 
-export const REFRESH_COOKIE = "guider_refresh_token";
+export const REFRESH_COOKIE = "refresh_token";
 const REFRESH_TOKEN_DAYS = 30;
 
 export function cookieOptions() {
@@ -10,7 +11,6 @@ export function cookieOptions() {
   return {
     httpOnly: true,
     secure: isProduction,
-    // Vercel frontend and hosted backend normally use different origins.
     sameSite: isProduction ? "none" : "lax",
     path: "/api/auth",
     maxAge: REFRESH_TOKEN_DAYS * 24 * 60 * 60 * 1000,
@@ -25,6 +25,10 @@ export async function createSession(user, res) {
     expiresAt: new Date(Date.now() + REFRESH_TOKEN_DAYS * 24 * 60 * 60 * 1000),
   });
   res.cookie(REFRESH_COOKIE, rawToken, cookieOptions());
+}
+
+export function createAccessToken(user) {
+  return jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "15m" });
 }
 
 export function publicUser(user) {

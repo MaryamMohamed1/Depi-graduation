@@ -28,24 +28,21 @@ export function planPriceLabel(plan) {
   return perPerson ? `${perPerson} (estimate)` : 'Estimate only'
 }
 
-// One booking request in the shape INITIAL_BOOKING_REQUESTS uses, so
-// AccountRequestsSection lists it without any change.
-export function planToRequest(plan, form, reference) {
+// The body of POST /api/me/booking-requests. The backend adds the reference,
+// the Pending status and the date it was made.
+export function planToRequest(plan, form) {
+  
   const start = plan?.answers?.start || form.date
   const end = plan?.answers?.end || form.date
+  
   return {
-    id: reference,
-    type: 'trip',
     title: `AI itinerary: ${govLabel(plan)}`,
-    targetId: 'ai-plan',
     location: govLabel(plan),
     date: start,
     endDate: end,
-    travelers: Number(form.travelers) || 2,
-    totalUsd: null,
-    status: 'Pending',
-    notes: (form.notes || '').trim(),
-    createdAt: new Date().toISOString().slice(0, 10),
+    travelers: form.travelers,
+    notes: form.notes,
+    contact: { name: form.name, email: form.email, phone: form.phone },
   }
 }
 

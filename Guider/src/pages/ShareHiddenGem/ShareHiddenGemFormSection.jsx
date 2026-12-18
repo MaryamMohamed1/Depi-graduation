@@ -97,7 +97,7 @@ export function ShareHiddenGemFormSection({
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (uploading || submitting) return;
 
@@ -110,7 +110,7 @@ export function ShareHiddenGemFormSection({
     if (Object.values(errors).some(Boolean)) return;
 
     setSubmitting(true);
-    const saved = onSubmitGem({
+    const saved = await onSubmitGem({
       name: form.name.trim(),
       city: form.city,
       category: form.category,

@@ -41,7 +41,9 @@ export function AccountContributionsSection({ contributions, onShareGem, onViewP
               <div className="pt-gutter-sm"><Button variant="outline" size="md" onClick={() => onViewPlace(c)}>View Place</Button></div>
             ) : (
               <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
-                Your recommendation has been submitted and is currently under review.
+                {c.status === 'Rejected'
+                  ? 'This recommendation was not approved for publishing.'
+                  : 'Your recommendation has been submitted and is currently under review.'}
               </p>
             )}
           </article>

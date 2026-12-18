@@ -7,6 +7,9 @@ const userSchema = new mongoose.Schema({
     role: { type: String, enum: ["user", "admin"], default: "user" },
     isVerified: { type: Boolean, default: false },
 
+    // Ids of saved destinations (the frontend's DESTINATIONS list).
+    wishlist: { type: [String], default: [] },
+
     // For email verification.
     verifyTokenHash: String,
     verifyTokenExpires: Date,

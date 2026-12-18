@@ -61,6 +61,7 @@ export function AllPlanBooking({ user, onNavigate, onNotify, theme, onThemeChang
   }))
   const [errors, setErrors] = useState({})
   const [submission, setSubmission] = useState(null)
+  const [sending, setSending] = useState(false)
 
   const navbar = (
     <Navbar activePage="ai-planner" onNavigate={onNavigate} onOpenAuth={onNavigate} isLoggedIn={Boolean(user)} user={user} theme={theme} onThemeChange={onThemeChange} />
@@ -103,13 +104,14 @@ export function AllPlanBooking({ user, onNavigate, onNotify, theme, onThemeChang
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // Same behaviour as the trip booking request: the reference is made in the
-  // browser and the request is kept on this device until there is a backend.
-  const handleConfirm = () => {
-    const reference = `GDR-AI-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`
-    const request = planToRequest(plan, form, reference)
-    if (onSubmitRequest) onSubmitRequest(request)
-    setSubmission({ reference })
+  // The backend saves the request as Pending and gives it its reference.
+  const handleConfirm = async () => {
+    if (sending || !onSubmitRequest) return
+    setSending(true)
+    const saved = await onSubmitRequest(planToRequest(plan, form))
+    setSending(false)
+    if (!saved) return
+    setSubmission({ reference: saved.id })
     setStep(3)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }

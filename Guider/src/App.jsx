@@ -23,36 +23,14 @@ import AllShareHiddenGem from './pages/ShareHiddenGem/AllShareHiddenGem.jsx'
 import AllPlanner from './pages/Planner/AllPlanner.jsx'
 import AllItinerary from './pages/Planner/AllItinerary.jsx'
 import AllPlanBooking from './pages/Planner/AllPlanBooking.jsx'
-import { INITIAL_CONTRIBUTIONS, INITIAL_BOOKING_REQUESTS } from './data/guiderData.js'
 import { WishlistSignInDialog } from './components/WishlistSignInDialog.jsx'
 import PlannerAssistant from './pages/Planner/PlannerAssistant.jsx'
-import { api } from './lib/api.js'
+import { api, refreshSession } from './lib/api.js'
 import { friendlyUserError } from './lib/friendlyMessages'
 
-const CONTRIBUTIONS_STORAGE_KEY = 'guider-contributions';
 const PROFILE_STORAGE_KEY = 'guider-profile';
-const INITIAL_CONTRIBUTION_IDS = new Set(INITIAL_CONTRIBUTIONS.map(({ id }) => id));
-const REQUESTS_STORAGE_KEY = 'guider-booking-requests';
 const AI_FEATURE_LOGIN_MESSAGE = 'Please log in to use the AI Planner and Guider Assistant.';
 const AUTH_PATHS = new Set(['/login', '/signup', '/forgot-password', '/create-password', '/verify-email']);
-
-// Booking requests made in this browser, on top of the sample ones.
-function loadRequests() {
-  try {
-    const stored = localStorage.getItem(REQUESTS_STORAGE_KEY);
-    if (!stored) return INITIAL_BOOKING_REQUESTS;
-    const saved = JSON.parse(stored);
-    if (!Array.isArray(saved)) throw new Error('Saved requests must be an array.');
-    const sampleIds = new Set(INITIAL_BOOKING_REQUESTS.map(({ id }) => id));
-    return [
-      ...saved.filter((request) => request && typeof request.id === 'string' && !sampleIds.has(request.id)),
-      ...INITIAL_BOOKING_REQUESTS,
-    ];
-  } catch (error) {
-    console.error('Unable to load the saved booking requests from local storage.', error);
-    return INITIAL_BOOKING_REQUESTS;
-  }
-}
 
 function loadSavedProfile(email) {
   try {
@@ -77,31 +55,6 @@ function loadSavedProfile(email) {
   }
 }
 
-function loadContributions() {
-  try {
-    const stored = localStorage.getItem(CONTRIBUTIONS_STORAGE_KEY);
-    if (!stored) return INITIAL_CONTRIBUTIONS;
-
-    const savedContributions = JSON.parse(stored);
-    if (!Array.isArray(savedContributions)) {
-      throw new Error('Saved contributions must be an array.');
-    }
-
-    return [
-      ...INITIAL_CONTRIBUTIONS,
-      ...savedContributions.filter(
-        (contribution) =>
-          contribution &&
-          typeof contribution.id === 'string' &&
-          !INITIAL_CONTRIBUTION_IDS.has(contribution.id)
-      ),
-    ];
-  } catch (error) {
-    console.error('Unable to load saved contributions from local storage.', error);
-    return INITIAL_CONTRIBUTIONS;
-  }
-}
-
 // Only accept in-app paths as a post-login destination.
 function safeReturnPath(from) {
   return typeof from === 'string' && from.startsWith('/') && !from.startsWith('//')
@@ -116,11 +69,13 @@ export default function App() {
   const location = useLocation();
   const wishlistGateRef = useRef(null);
   const [user, setUser] = useState(null);
+
+  const [checkingSession, setCheckingSession] = useState(true);
   const [wishlist, setWishlist] = useState(() => new Set());
   const [pendingWishlistDestination, setPendingWishlistDestination] = useState(null);
   const [pendingAuthPrompt, setPendingAuthPrompt] = useState(null);
-  const [contributions, setContributions] = useState(loadContributions);
-  const [requests, setRequests] = useState(loadRequests);
+  const [contributions, setContributions] = useState([]);
+  const [requests, setRequests] = useState([]);
   const [notification, setNotification] = useState('');
   const [theme, setTheme] = useState(() => {
     try {
@@ -133,17 +88,43 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    api.refreshToken().then((result) => {
-      if (!active || result.error || !result.user) return;
-      setUser({
-        id: result.user.id,
-        name: result.user.username,
-        email: result.user.email,
-        role: result.user.role,
-      });
+    refreshSession().then((result) => {
+      if (!active) return;
+      if (result.user) {
+        setUser({
+          id: result.user.id,
+          name: result.user.username,
+          email: result.user.email,
+          role: result.user.role,
+        });
+      }
+      setCheckingSession(false);
     });
     return () => { active = false; };
   }, []);
+
+  // The wishlist, booking requests and contributions are kept by the backend
+  // for each account: load them when someone signs in, drop them on sign-out.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId) {
+      setWishlist(new Set());
+      setRequests([]);
+      setContributions([]);
+      return undefined;
+    }
+
+    let active = true;
+    Promise.all([api.getWishlist(), api.getBookingRequests(), api.getContributions()]).then(
+      ([wishlistResult, requestsResult, contributionsResult]) => {
+        if (!active) return;
+        setWishlist(new Set(wishlistResult.wishlist || []));
+        setRequests(requestsResult.requests || []);
+        setContributions(contributionsResult.contributions || []);
+      }
+    );
+    return () => { active = false; };
+  }, [userId]);
 
   useEffect(() => {
     if (location.pathname === '/explore') {
@@ -196,11 +177,11 @@ export default function App() {
       return;
     }
 
-    setWishlist((current) => {
-      const next = new Set(current);
-      if (next.has(destination.id)) next.delete(destination.id);
-      else next.add(destination.id);
-      return next;
+    const call = wishlist.has(destination.id)
+      ? api.removeFromWishlist(destination.id)
+      : api.addToWishlist(destination.id);
+    call.then((result) => {
+      if (result.wishlist) setWishlist(new Set(result.wishlist));
     });
   };
 
@@ -226,7 +207,6 @@ export default function App() {
       state: {
         from: location.pathname,
         label: `Save ${destination.name} to your Wishlist`,
-        wishlistDestinationId: destination.id,
       },
     });
   };
@@ -314,27 +294,14 @@ export default function App() {
     navigate(query ? `/explore?q=${encodeURIComponent(query)}` : '/explore');
   };
 
-  const onSubmitGem = (gem) => {
-    const contribution = {
-      ...gem,
-      id: `gem-${Date.now()}`,
-      status: 'Pending Review',
-      submittedAt: new Date().toISOString(),
-    };
-    const nextContributions = [contribution, ...contributions];
-    const savedContributions = nextContributions.filter(
-      ({ id }) => !INITIAL_CONTRIBUTION_IDS.has(id)
-    );
-
-    try {
-      localStorage.setItem(CONTRIBUTIONS_STORAGE_KEY, JSON.stringify(savedContributions));
-    } catch (error) {
-      console.error('Unable to save the Hidden Gem contribution.', error);
-      setNotification(friendlyUserError(error, 'We could not save your Hidden Gem. Please try again.'));
+  // Saves a Hidden Gem for review. Returns true when the backend kept it.
+  const onSubmitGem = async (gem) => {
+    const result = await api.createContribution(gem);
+    if (result.error) {
+      setNotification(result.error);
       return false;
     }
-
-    setContributions(nextContributions);
+    setContributions((current) => [result.contribution, ...current]);
     return true;
   };
 
@@ -358,11 +325,8 @@ export default function App() {
     pendingActionMessage: location.state?.message,
     onCompleteAuth: (account) => {
       const savedProfile = account?.email ? loadSavedProfile(account.email) : null;
-      setUser(savedProfile ?? account ?? null);
-      const wishlistDestinationId = location.state?.wishlistDestinationId;
-      if (typeof wishlistDestinationId === 'string') {
-        setWishlist((current) => new Set(current).add(wishlistDestinationId));
-      }
+      // Keep the account id and role: the saved profile holds only contact fields.
+      setUser(account ? { ...account, ...savedProfile } : null);
       navigate(safeReturnPath(location.state?.from), {
         replace: true,
         state: location.state?.returnTo
@@ -387,21 +351,15 @@ export default function App() {
     await api.logout();
   };
 
-  // A booking request made from the AI planner, kept next to the sample ones.
-  const onSubmitRequest = (request) => {
-    setRequests((current) => {
-      const next = [request, ...current];
-      const sampleIds = new Set(INITIAL_BOOKING_REQUESTS.map(({ id }) => id));
-      try {
-        localStorage.setItem(
-          REQUESTS_STORAGE_KEY,
-          JSON.stringify(next.filter(({ id }) => !sampleIds.has(id)))
-        );
-      } catch (error) {
-        console.error('Unable to save the booking request.', error);
-      }
-      return next;
-    });
+  // Booking request
+  const onSubmitRequest = async (request) => {
+    const result = await api.createBookingRequest(request);
+    if (result.error) {
+      setNotification(result.error);
+      return null;
+    }
+    setRequests((current) => [result.request, ...current]);
+    return result.request;
   };
 
   const tripProps = {
@@ -412,6 +370,8 @@ export default function App() {
     onThemeChange: setTheme,
     onSubmitRequest,
   };
+
+  if (checkingSession) return null;
 
   return (
     <>

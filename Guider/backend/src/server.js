@@ -6,6 +6,7 @@ import helmet from "helmet"
 import cookieParser from "cookie-parser"
 import planRoutes from "./routes/planning.js"
 import authRoutes from "./routes/authentication.js"
+import meRoutes from "./routes/me.js"
 
 const app = express()
 
@@ -26,6 +27,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/planning", planRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/me", meRoutes);
 
 try {
   await mongoose.connect(process.env.CONNECTION_STRING);

@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Navbar } from '../../components/Navbar';
-import {
-  DESTINATIONS,
-  INITIAL_BOOKING_REQUESTS,
-  INITIAL_CONTRIBUTIONS,
-} from '../../data/guiderData';
+import { DESTINATIONS, INITIAL_BOOKING_REQUESTS } from '../../data/guiderData';
 import { listSavedTrips, removeSavedTrip } from '../../lib/savedTrips';
 import { AccountSidebar } from './AccountSidebar';
 import { AccountOverviewSection } from './AccountOverviewSection';
@@ -20,7 +16,7 @@ import { AccountSettingsSection } from './AccountSettingsSection';
 // Saved guides are not stored in app state yet, so the list starts empty.
 const SAVED_GUIDES = [];
 
-export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = INITIAL_CONTRIBUTIONS, requests = INITIAL_BOOKING_REQUESTS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
+export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = [], requests = INITIAL_BOOKING_REQUESTS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [section, setSection] = useState(() =>
@@ -115,7 +111,8 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
           {section === 'trips' && (
             <AccountTripsSection
               upcomingTrips={upcomingTrips}
-              onViewTrip={(booking) => navigate(`/trips/${booking.targetId}`)}
+              // Catalogue trips have their own page; AI plan bookings do not, so show the request.
+              onViewTrip={(booking) => booking.targetId ? navigate(`/trips/${booking.targetId}`) : setSection('requests')}
             />
           )}
           {section === 'ai-trips' && (
