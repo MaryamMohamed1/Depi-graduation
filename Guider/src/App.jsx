@@ -146,8 +146,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (location.pathname === '/explore') {
+      return;
+    }
     window.scrollTo(0, 0);
-  }, [location.key]);
+  }, [location.key, location.pathname, location.state]);
 
   useEffect(() => {
     const prompt = location.state?.authPrompt;
@@ -300,7 +303,11 @@ export default function App() {
     navigate(`/destinations/${destination.id}`);
 
   const handleExploreCategory = (category) =>
-    navigate('/explore', { state: { initialCategory: category } });
+    navigate(
+      category === 'All'
+        ? '/explore'
+        : `/explore?category=${encodeURIComponent(category)}`
+    );
 
   const handleExploreSearch = (search) => {
     const query = search.trim();
@@ -375,9 +382,9 @@ export default function App() {
   };
 
   const onLogout = async () => {
-    await api.logout();
     setUser(null);
     navigate('/home', { replace: true });
+    await api.logout();
   };
 
   // A booking request made from the AI planner, kept next to the sample ones.
@@ -444,7 +451,15 @@ export default function App() {
         />
         <Route path="/login" element={<Login {...authProps} />} />
         <Route path="/signup" element={<Signup {...authProps} />} />
-        <Route path="/forgot-password" element={<ForgotPassword {...authProps} />} />
+        <Route
+          path="/forgot-password"
+          element={
+            <ForgotPassword
+              {...authProps}
+              initialEmail={location.state?.initialEmail ?? ''}
+            />
+          }
+        />
         <Route path="/create-password" element={<CreatePassword />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/contact-support" element={<Contact {...tripProps} />} />

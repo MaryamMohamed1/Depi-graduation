@@ -7,11 +7,12 @@ import { friendlyAuthError } from '../../lib/authMessages';
 export function ForgotPassword({
   pendingActionLabel,
   pendingActionMessage,
+  initialEmail = '',
   onSwitchMode,
   onCancel,
 }) {
   const [recoveryStep, setRecoveryStep] = useState('email'); // 'email' | 'sent' | 'done'
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialEmail);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 

@@ -24,9 +24,9 @@ export function AccountSettingsSection({ onChangePassword }) {
       <div className={`${PANEL} p-gutter-md lg:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md`}>
         <div>
           <h2 className="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Password &amp; Security</h2>
-          <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Update your Guider account password.</p>
+          <p className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Reset your Guider account password securely by email.</p>
         </div>
-        <Button variant="outline" size="md" onClick={onChangePassword}>Change Password</Button>
+        <Button variant="outline" size="md" onClick={onChangePassword}>Reset Password</Button>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Navbar } from '../../components/Navbar';
 import {
   DESTINATIONS,
@@ -22,6 +22,7 @@ const SAVED_GUIDES = [];
 
 export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, contributions = INITIAL_CONTRIBUTIONS, requests = INITIAL_BOOKING_REQUESTS, onToggleWishlist, onProfileSave, onLogout, onNotify }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [section, setSection] = useState(() =>
     ['contributions', 'ai-trips'].includes(location.state?.section)
       ? location.state.section
@@ -113,11 +114,8 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
           )}
           {section === 'trips' && (
             <AccountTripsSection
-              aiTrips={aiTrips}
               upcomingTrips={upcomingTrips}
-              onViewTrip={(b) => onNavigate('trips')}
-              onEditAi={() => setSection('ai-trips')}
-              onViewAi={() => setSection('ai-trips')}
+              onViewTrip={(booking) => navigate(`/trips/${booking.targetId}`)}
             />
           )}
           {section === 'ai-trips' && (
@@ -160,7 +158,17 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
             <AccountProfileSection initial={profile} onSave={saveProfile} />
           )}
           {section === 'settings' && (
-            <AccountSettingsSection onChangePassword={() => notify('Password changes are coming soon')} />
+            <AccountSettingsSection
+              onChangePassword={() =>
+                navigate('/forgot-password', {
+                  state: {
+                    initialEmail: user.email,
+                    from: '/account',
+                    section: 'settings',
+                  },
+                })
+              }
+            />
           )}
         </div>
       </main>

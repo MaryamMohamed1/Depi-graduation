@@ -58,7 +58,11 @@ export function AllTourGuideProfile({ user, onNavigate, onNotify, theme, onTheme
   };
 
   const scrollToContact = () =>
-    document.getElementById('contact-guide-section')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('contact-guide-section')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
 
   return (
     <>
@@ -93,7 +97,11 @@ export function AllTourGuideProfile({ user, onNavigate, onNotify, theme, onTheme
         </div>
       </main>
 
-      <TourGuideMobileBookCta guide={guide} onBook={handleBook} />
+      <TourGuideMobileBookCta
+        guide={guide}
+        onContact={scrollToContact}
+        onBook={handleBook}
+      />
       <TourGuideSignInDialog
         ref={gateRef}
         guideName={guide.name}

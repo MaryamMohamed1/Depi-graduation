@@ -52,13 +52,7 @@ export function ExploreListingSection({
               >
                 Destinations in Egypt
               </h2>
-              <p
-                id="results-count"
-                className="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
-              >
-                Showing {paginatedDestinations.length} of {filteredCount} destination
-                {filteredCount === 1 ? '' : 's'}
-              </p>
+
             </div>
 
             <div className="flex items-center gap-gutter-sm">
@@ -125,7 +119,7 @@ export function ExploreListingSection({
                 const saved = wishlist.has(d.id);
                 return (
                   <Card key={d.id} variant="action" className="group flex flex-col h-full">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-container dark:bg-dark-surface-container">
+                    <div className="relative aspect-4/3 overflow-hidden bg-surface-container dark:bg-dark-surface-container">
                       <ImageWithFallback
                         src={d.image}
                         alt={`${d.name} in ${d.city}`}

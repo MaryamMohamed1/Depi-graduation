@@ -73,8 +73,15 @@ export function AllTrips({ user, onNavigate, onNotify, theme, onThemeChange }) {
   }, [filters]);
 
   // Clicking the active category again clears it, as in the design.
-  const selectCategory = (cat) =>
+  const selectCategory = (cat) => {
     updateFilters({ category: cat === 'All' || filters.category === cat ? 'All' : cat });
+    window.requestAnimationFrame(() => {
+      document.getElementById('all-trips-section')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  };
 
   return (
     <>
