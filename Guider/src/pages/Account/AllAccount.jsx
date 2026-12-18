@@ -137,7 +137,7 @@ export function AllAccount({ user, onNavigate, theme, onThemeChange, wishlist, c
                 onToggleWishlist(d);
                 notify('Removed from Wishlist');
               }}
-              onViewGuide={(g) => onNavigate('tour-guides')}
+              onViewGuide={() => notify('Saved guide profiles are coming soon')}
               onBrowseGuides={() => onNavigate('tour-guides')}
             />
           )}
